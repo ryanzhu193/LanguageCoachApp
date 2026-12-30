@@ -1,0 +1,95 @@
+{
+  "packId": "de-DE",
+  "cards": [
+    {
+      "id": "de-001",
+      "prompt": "über",
+      "romanization": null,
+      "translation": "over / about",
+      "focusPhonemes": ["yː", "ʁ"],
+      "writingTags": ["umlauts"],
+      "hint": "Say 'ee' while rounding your lips as if whistling."
+    },
+    {
+      "id": "de-002",
+      "prompt": "Mädchen",
+      "romanization": null,
+      "translation": "girl",
+      "focusPhonemes": ["ç"],
+      "writingTags": ["capitalization", "umlauts"],
+      "hint": "Capitalize nouns! Keep the tongue high and close for soft 'ch' (ç)."
+    },
+    {
+      "id": "de-003",
+      "prompt": "schön",
+      "romanization": null,
+      "translation": "beautiful / nice",
+      "focusPhonemes": ["ʃ", "øː"],
+      "writingTags": ["umlauts"],
+      "hint": "Hold a long 'eh' vowel with tightly rounded lips."
+    },
+    {
+      "id": "de-004",
+      "prompt": "Brötchen",
+      "romanization": null,
+      "translation": "bread roll",
+      "focusPhonemes": ["ʁ", "øː", "ç"],
+      "writingTags": ["capitalization", "umlauts"],
+      "hint": "Remember capital B, ö umlaut, and a crisp soft 'ch'."
+    },
+    {
+      "id": "de-005",
+      "prompt": "ich möchte einen Kaffee",
+      "romanization": null,
+      "translation": "I would like a coffee",
+      "focusPhonemes": ["ç", "œ"],
+      "writingTags": ["capitalization", "umlauts"],
+      "hint": "Only 'Kaffee' is capitalized in this phrase."
+    },
+    {
+      "id": "de-006",
+      "prompt": "Pferd",
+      "romanization": null,
+      "translation": "horse",
+      "focusPhonemes": ["pf", "ʁ"],
+      "writingTags": ["capitalization"],
+      "hint": "Start with lips closed for 'p' and release straight into 'f'."
+    },
+    {
+      "id": "de-007",
+      "prompt": "Zeit",
+      "romanization": null,
+      "translation": "time",
+      "focusPhonemes": ["ʦ"],
+      "writingTags": ["capitalization"],
+      "hint": "German 'z' is pronounced crisply as 'ts'."
+    },
+    {
+      "id": "de-008",
+      "prompt": "Buch",
+      "romanization": null,
+      "translation": "book",
+      "focusPhonemes": ["x"],
+      "writingTags": ["capitalization"],
+      "hint": "After back vowel 'u', use the back-throat 'ch' (x)."
+    },
+    {
+      "id": "de-009",
+      "prompt": "fünf Minuten",
+      "romanization": null,
+      "translation": "five minutes",
+      "focusPhonemes": ["ʏ", "yː"],
+      "writingTags": ["capitalization", "umlauts"],
+      "hint": "Keep 'ü' in 'fünf' short and relaxed compared to long 'ü'."
+    },
+    {
+      "id": "de-010",
+      "prompt": "Entschuldigung",
+      "romanization": null,
+      "translation": "excuse me / sorry",
+      "focusPhonemes": ["ʃ", "ŋ"],
+      "writingTags": ["capitalization"],
+      "hint": "Final '-ung' uses a soft nasal 'ng' without a hard 'g' pop."
+    }
+  ]
+}

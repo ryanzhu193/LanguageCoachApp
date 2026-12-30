@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LanguageCoachApp LanguagePack",
+  "description": "Configuration file (<id>.pack.json) that registers a new language in LanguageCoachApp with zero hardcoded per-language screens.",
+  "type": "object",
+  "required": [
+    "id",
+    "displayName",
+    "supportsProsody",
+    "scriptType",
+    "usesPencilCanvas",
+    "coachSystemPrompt",
+    "targetPhonemes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "BCP-47 locale identifier used for Apple Speech and file naming (e.g., de-DE, zh-CN, fr-FR, ja-JP).",
+      "examples": ["de-DE", "zh-CN", "fr-FR", "ja-JP"]
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Human-readable name shown in the language picker."
+    },
+    "azureLocale": {
+      "type": ["string", "null"],
+      "description": "Optional Microsoft Azure AI Speech locale code for Tier 2 pronunciation assessment. Omit or set null if unsupported."
+    },
+    "supportsProsody": {
+      "type": "boolean",
+      "description": "Whether Tier 2 Azure assessment should request prosody scoring (pitch/tone/rhythm)."
+    },
+    "scriptType": {
+      "type": "string",
+      "description": "Writing system identifier (e.g., latin, hanzi, kana_kanji, cyrillic, arabic, hangul)."
+    },
+    "usesPencilCanvas": {
+      "type": "boolean",
+      "description": "When true, enables the iPad PencilKit handwriting canvas in dictation/writing drills."
+    },
+    "coachSystemPrompt": {
+      "type": "string",
+      "description": "System prompt sent to Tier 3 CoachProvider (Gemini) when a word or phoneme scores below threshold."
+    },
+    "targetPhonemes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IPA symbols or language-specific targets (such as tone1..tone4) tracked in AdaptiveStore phoneme_stats."
+    }
+  }
+}

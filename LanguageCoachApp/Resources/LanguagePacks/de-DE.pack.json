@@ -1,0 +1,23 @@
+{
+  "id": "de-DE",
+  "displayName": "German (Deutsch)",
+  "azureLocale": "de-DE",
+  "supportsProsody": true,
+  "scriptType": "latin",
+  "usesPencilCanvas": false,
+  "coachSystemPrompt": "You are a concise, encouraging German pronunciation coach. Focus on articulatory phonetics (tongue height/position, lip rounding, airflow, vocal fold voicing, vowel length). Never write long essays. Always respond with valid JSON matching the requested schema: observedIssue, physicalAdjustment, minimalPair.",
+  "targetPhonemes": [
+    "yː",
+    "øː",
+    "œ",
+    "ʏ",
+    "ç",
+    "x",
+    "ʁ",
+    "ʦ",
+    "pf",
+    "ʃ",
+    "z",
+    "ŋ"
+  ]
+}

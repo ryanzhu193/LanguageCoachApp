@@ -1,0 +1,95 @@
+{
+  "packId": "zh-CN",
+  "cards": [
+    {
+      "id": "zh-001",
+      "prompt": "你好",
+      "romanization": "nǐ hǎo",
+      "translation": "hello",
+      "focusPhonemes": ["tone2", "tone3"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Tone sandhi: spoken 'nǐ hǎo' shifts the first syllable to rising (tone 2)."
+    },
+    {
+      "id": "zh-002",
+      "prompt": "谢谢",
+      "romanization": "xiè xie",
+      "translation": "thank you",
+      "focusPhonemes": ["ɕ", "tone4"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Flatten tongue blade behind lower teeth for 'x' (ɕ) and drop pitch sharply on the first syllable."
+    },
+    {
+      "id": "zh-003",
+      "prompt": "去",
+      "romanization": "qù",
+      "translation": "to go",
+      "focusPhonemes": ["tɕʰ", "y", "tone4"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Release a strong puff of air for 'q' into rounded 'ü'."
+    },
+    {
+      "id": "zh-004",
+      "prompt": "吃饭",
+      "romanization": "chī fàn",
+      "translation": "to eat a meal",
+      "focusPhonemes": ["ʈʂʰ", "tone1", "tone4"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Curl tongue tip back slightly for 'ch' with strong airflow; keep 'chī' high and flat."
+    },
+    {
+      "id": "zh-005",
+      "prompt": "老师",
+      "romanization": "lǎo shī",
+      "translation": "teacher",
+      "focusPhonemes": ["ʂ", "tone3", "tone1"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Keep 'lǎo' low (half-3rd tone) before high flat 'shī'."
+    },
+    {
+      "id": "zh-006",
+      "prompt": "水果",
+      "romanization": "shuǐ guǒ",
+      "translation": "fruit",
+      "focusPhonemes": ["ʂ", "tone2", "tone3"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Tone mark sits on 'i' in 'shuǐ' and 'o' in 'guǒ'."
+    },
+    {
+      "id": "zh-007",
+      "prompt": "知道",
+      "romanization": "zhī dào",
+      "translation": "to know",
+      "focusPhonemes": ["ʈʂ", "tone1", "tone4"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Unlike 'ch', 'zh' is unaspirated — no big puff of air."
+    },
+    {
+      "id": "zh-008",
+      "prompt": "日语",
+      "romanization": "rì yǔ",
+      "translation": "Japanese language",
+      "focusPhonemes": ["ʐ", "y", "tone4", "tone3"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "For 'r' (ʐ), lightly curl the tongue back with buzzing voicing; round lips for 'yǔ'."
+    },
+    {
+      "id": "zh-009",
+      "prompt": "今天",
+      "romanization": "jīn tiān",
+      "translation": "today",
+      "focusPhonemes": ["tɕ", "tone1"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Keep both syllables on a steady high level pitch (tone 1)."
+    },
+    {
+      "id": "zh-010",
+      "prompt": "妈妈",
+      "romanization": "mā ma",
+      "translation": "mom",
+      "focusPhonemes": ["tone1"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "First syllable is high and flat; second syllable is short and neutral."
+    }
+  ]
+}

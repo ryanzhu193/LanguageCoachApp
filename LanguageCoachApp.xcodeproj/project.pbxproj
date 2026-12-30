@@ -1,0 +1,633 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		875FFBE2AE1B7C84066DC102 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC66D9491335E2B05F47372 /* AppDependencies.swift */; };
+		C5AA31B4E0A04F1FE2D4DEAB /* LanguageCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C286DE5DC021A2F8EEF8D4F /* LanguageCoachApp.swift */; };
+		28CF7779194839DC63F61B4D /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B95AE288E8EF1EAC0AF6543 /* RootTabView.swift */; };
+		12A8A0CD0D6129A53A262C57 /* AdaptiveModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89849AE6676E2419F741DCC /* AdaptiveModels.swift */; };
+		2CE86E3EF52BF89293083F26 /* CoachModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606E41921D8281C55477E006 /* CoachModels.swift */; };
+		D1684C8760CE23BA16381A9F /* DeckCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C43D533CA2DA8FA6D005D59E /* DeckCard.swift */; };
+		2E289D8929EEE4772AD40FAD /* LanguagePack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03754F9C0915AF8A322C20F5 /* LanguagePack.swift */; };
+		BC2C74845BF88251F3EBB9E6 /* PronunciationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11ACADD107E9C8873BB9F267 /* PronunciationModels.swift */; };
+		2071AEBF2D75892785390ACB /* CoachProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70540C6B64FFC7FD47CB1A0D /* CoachProvider.swift */; };
+		65C9C51CEE1DC24E68FED68A /* PronunciationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81B37F23E70F579C4D1E9EC1 /* PronunciationEngine.swift */; };
+		E69D8F75285AADFF237A0FCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90DAF184DCD5F5FBAE0F3CB1 /* Assets.xcassets */; };
+		CEC56298911587A0AC297FE7 /* de-DE.deck.json in Resources */ = {isa = PBXBuildFile; fileRef = 65ABB0E32AE4281274013E14 /* de-DE.deck.json */; };
+		9FC7EB605B128FA65A6225FD /* de-DE.pack.json in Resources */ = {isa = PBXBuildFile; fileRef = 9F3F987480D1AEB2F83C64E5 /* de-DE.pack.json */; };
+		C025E17448B28959FE959A13 /* zh-CN.deck.json in Resources */ = {isa = PBXBuildFile; fileRef = FC950EF01DE279B780963B07 /* zh-CN.deck.json */; };
+		7622BA909BF4DB3153B5BF5E /* zh-CN.pack.json in Resources */ = {isa = PBXBuildFile; fileRef = FD0E0914CCD64C363492733E /* zh-CN.pack.json */; };
+		E8D02526A193C8B019E1D076 /* AdaptiveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6620283D1DFD05B97CED56EE /* AdaptiveStore.swift */; };
+		EEE2903031F3E732C64D9F62 /* AppleSpeechEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281A5609B6D77200FB815525 /* AppleSpeechEngine.swift */; };
+		949D342C095BFCE040AC35BE /* AudioRecorderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117939D0D4E5617C92E02E49 /* AudioRecorderService.swift */; };
+		B9C5141B123E2E37E200A1D3 /* AzureSpeechEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1811B15825684671EDE704 /* AzureSpeechEngine.swift */; };
+		AE97DBC6EFE7E94A8596D3D2 /* CharacterDiffService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FCF317226355ED3A2460489 /* CharacterDiffService.swift */; };
+		84D6AA770E54799F1643209B /* GeminiCoachProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493DBDBFC3AC956A09495F8C /* GeminiCoachProvider.swift */; };
+		FB9A413D55A0699EF0609B99 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6A5CFCF8D55665D7E094F8 /* KeychainStore.swift */; };
+		F2A6B151D5EDC991EF726C03 /* LanguagePackLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEC29EDC91E4D0B3FCA75A2F /* LanguagePackLoader.swift */; };
+		08167CA4E965ED9D8608118C /* PronunciationLadderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC2EF3074F834A23C00332A /* PronunciationLadderService.swift */; };
+		8C1D72B40C4F13AB655CA6FA /* QuotaTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A0160B1369875998D9EE07 /* QuotaTracker.swift */; };
+		FA8C48A7F0400C4815D7BC85 /* SRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 960202FF2DEA96EF64F49FCF /* SRSScheduler.swift */; };
+		7901B0976BD1E2F78DB682CF /* WAVEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDCC1BE306D2D748EE9B73B /* WAVEncoder.swift */; };
+		882294F5EA42B5D7A044F9DE /* CoachFeedbackCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */; };
+		703D186A29794651D4E591AE /* QuotaMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */; };
+		C1A978E6B1D993ACB503A9F0 /* ScoreBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */; };
+		180D853789D3AA39DDD30E39 /* DictationWritingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F77FD638FF6249CF2912319 /* DictationWritingView.swift */; };
+		4EFA77ADCAA08F3259D04255 /* PracticeHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4DC93D148D0255C0186ACFE /* PracticeHomeView.swift */; };
+		E40DA271C237353FB6080D3E /* SpeakingDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7CB09C47A42E9740C5FF52 /* SpeakingDrillView.swift */; };
+		A21F91B704F29B9D406121A0 /* ProgressDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E665968C0DDCDF1B632D72 /* ProgressDashboardView.swift */; };
+		D81D81A77A453BBB812F9637 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD9D886E9B07CF678CF1E8C /* SettingsView.swift */; };
+		6FC81632924E8627B808CC54 /* CharacterDiffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B455D5660FEAF88DB64823E2 /* CharacterDiffView.swift */; };
+		C8FDE5B9D7C166332DD50C3C /* PencilCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631454CEC8E06EC209B80C47 /* PencilCanvasView.swift */; };
+		19B19BB3FAC4E022D7E993BF /* CharacterDiffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D3201B35B736A8D4A935E8E /* CharacterDiffTests.swift */; };
+		489FDDE92743417A434AD685 /* LanguagePackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0029FCB9D87408E9D827EF61 /* LanguagePackTests.swift */; };
+		D837367E189876188C5F354E /* PronunciationLadderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5721E15A6C2B26D32889873 /* PronunciationLadderTests.swift */; };
+		02639455F54FE75FF9509FAD /* QuotaTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64A8C1D3626E2FCC4510E90 /* QuotaTrackerTests.swift */; };
+		5D0778DF6FA9DE63FF55BA99 /* SRSSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCDF551EF291359D326FB41 /* SRSSchedulerTests.swift */; };
+		43ACA3C461766A3B1A992E19 /* WAVEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		125F64E625276D1A0CD92534 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 561A89374163E9F390330B73 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 54D738FB5CD1B017D752AA47;
+			remoteInfo = LanguageCoachApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		047397AE8411FCDE626951EB /* LanguageCoachApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LanguageCoachApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F51D192500F8B42AAD9D126 /* LanguageCoachAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LanguageCoachAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACC66D9491335E2B05F47372 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
+		8C286DE5DC021A2F8EEF8D4F /* LanguageCoachApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageCoachApp.swift; sourceTree = "<group>"; };
+		1B95AE288E8EF1EAC0AF6543 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		C89849AE6676E2419F741DCC /* AdaptiveModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveModels.swift; sourceTree = "<group>"; };
+		606E41921D8281C55477E006 /* CoachModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachModels.swift; sourceTree = "<group>"; };
+		C43D533CA2DA8FA6D005D59E /* DeckCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckCard.swift; sourceTree = "<group>"; };
+		03754F9C0915AF8A322C20F5 /* LanguagePack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePack.swift; sourceTree = "<group>"; };
+		11ACADD107E9C8873BB9F267 /* PronunciationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationModels.swift; sourceTree = "<group>"; };
+		70540C6B64FFC7FD47CB1A0D /* CoachProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachProvider.swift; sourceTree = "<group>"; };
+		81B37F23E70F579C4D1E9EC1 /* PronunciationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationEngine.swift; sourceTree = "<group>"; };
+		90DAF184DCD5F5FBAE0F3CB1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		65ABB0E32AE4281274013E14 /* de-DE.deck.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "de-DE.deck.json"; sourceTree = "<group>"; };
+		9F3F987480D1AEB2F83C64E5 /* de-DE.pack.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "de-DE.pack.json"; sourceTree = "<group>"; };
+		FC950EF01DE279B780963B07 /* zh-CN.deck.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "zh-CN.deck.json"; sourceTree = "<group>"; };
+		FD0E0914CCD64C363492733E /* zh-CN.pack.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "zh-CN.pack.json"; sourceTree = "<group>"; };
+		6620283D1DFD05B97CED56EE /* AdaptiveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveStore.swift; sourceTree = "<group>"; };
+		281A5609B6D77200FB815525 /* AppleSpeechEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechEngine.swift; sourceTree = "<group>"; };
+		117939D0D4E5617C92E02E49 /* AudioRecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderService.swift; sourceTree = "<group>"; };
+		0C1811B15825684671EDE704 /* AzureSpeechEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AzureSpeechEngine.swift; sourceTree = "<group>"; };
+		4FCF317226355ED3A2460489 /* CharacterDiffService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDiffService.swift; sourceTree = "<group>"; };
+		493DBDBFC3AC956A09495F8C /* GeminiCoachProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiCoachProvider.swift; sourceTree = "<group>"; };
+		2A6A5CFCF8D55665D7E094F8 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		FEC29EDC91E4D0B3FCA75A2F /* LanguagePackLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePackLoader.swift; sourceTree = "<group>"; };
+		1AC2EF3074F834A23C00332A /* PronunciationLadderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationLadderService.swift; sourceTree = "<group>"; };
+		47A0160B1369875998D9EE07 /* QuotaTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaTracker.swift; sourceTree = "<group>"; };
+		960202FF2DEA96EF64F49FCF /* SRSScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRSScheduler.swift; sourceTree = "<group>"; };
+		4BDCC1BE306D2D748EE9B73B /* WAVEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAVEncoder.swift; sourceTree = "<group>"; };
+		DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachFeedbackCard.swift; sourceTree = "<group>"; };
+		62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaMeterView.swift; sourceTree = "<group>"; };
+		4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreBadgeView.swift; sourceTree = "<group>"; };
+		0F77FD638FF6249CF2912319 /* DictationWritingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationWritingView.swift; sourceTree = "<group>"; };
+		B4DC93D148D0255C0186ACFE /* PracticeHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeHomeView.swift; sourceTree = "<group>"; };
+		BD7CB09C47A42E9740C5FF52 /* SpeakingDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakingDrillView.swift; sourceTree = "<group>"; };
+		29E665968C0DDCDF1B632D72 /* ProgressDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressDashboardView.swift; sourceTree = "<group>"; };
+		3BD9D886E9B07CF678CF1E8C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B455D5660FEAF88DB64823E2 /* CharacterDiffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDiffView.swift; sourceTree = "<group>"; };
+		631454CEC8E06EC209B80C47 /* PencilCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilCanvasView.swift; sourceTree = "<group>"; };
+		9D3201B35B736A8D4A935E8E /* CharacterDiffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDiffTests.swift; sourceTree = "<group>"; };
+		0029FCB9D87408E9D827EF61 /* LanguagePackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePackTests.swift; sourceTree = "<group>"; };
+		D5721E15A6C2B26D32889873 /* PronunciationLadderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationLadderTests.swift; sourceTree = "<group>"; };
+		C64A8C1D3626E2FCC4510E90 /* QuotaTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaTrackerTests.swift; sourceTree = "<group>"; };
+		8FCDF551EF291359D326FB41 /* SRSSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRSSchedulerTests.swift; sourceTree = "<group>"; };
+		9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAVEncoderTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D60D1C483927F20B76D07B3F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6B1BC740F1D8A4B4F50BB879 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		171D6C198AE40ED4A040BB61 = {
+			isa = PBXGroup;
+			children = (
+				60301CA2B4D8B6343F4A0A8C /* LanguageCoachApp */,
+				34F9A72FA636E49AFC29C445 /* LanguageCoachAppTests */,
+				27376E0C7D98A85EF39644D5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		27376E0C7D98A85EF39644D5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				047397AE8411FCDE626951EB /* LanguageCoachApp.app */,
+				9F51D192500F8B42AAD9D126 /* LanguageCoachAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		60301CA2B4D8B6343F4A0A8C /* LanguageCoachApp */ = {
+			isa = PBXGroup;
+			children = (
+				9B7F737962A644FC38C65407 /* App */,
+				94404794858298C7F662C807 /* Models */,
+				BA2FD09EDD3DEC099FCB3549 /* Protocols */,
+				B37F68FF527D3E72AFDB1F66 /* Services */,
+				1E8A841CC3DD31CF7CB42434 /* Views */,
+				C4ECE4B29339BB4DD9E8BD1E /* Resources */,
+			);
+			path = LanguageCoachApp;
+			sourceTree = "<group>";
+		};
+		9B7F737962A644FC38C65407 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				ACC66D9491335E2B05F47372 /* AppDependencies.swift */,
+				8C286DE5DC021A2F8EEF8D4F /* LanguageCoachApp.swift */,
+				1B95AE288E8EF1EAC0AF6543 /* RootTabView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		94404794858298C7F662C807 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C89849AE6676E2419F741DCC /* AdaptiveModels.swift */,
+				606E41921D8281C55477E006 /* CoachModels.swift */,
+				C43D533CA2DA8FA6D005D59E /* DeckCard.swift */,
+				03754F9C0915AF8A322C20F5 /* LanguagePack.swift */,
+				11ACADD107E9C8873BB9F267 /* PronunciationModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BA2FD09EDD3DEC099FCB3549 /* Protocols */ = {
+			isa = PBXGroup;
+			children = (
+				70540C6B64FFC7FD47CB1A0D /* CoachProvider.swift */,
+				81B37F23E70F579C4D1E9EC1 /* PronunciationEngine.swift */,
+			);
+			path = Protocols;
+			sourceTree = "<group>";
+		};
+		C4ECE4B29339BB4DD9E8BD1E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				24DC1D925BD41D4542174057 /* LanguagePacks */,
+				90DAF184DCD5F5FBAE0F3CB1 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		24DC1D925BD41D4542174057 /* LanguagePacks */ = {
+			isa = PBXGroup;
+			children = (
+				65ABB0E32AE4281274013E14 /* de-DE.deck.json */,
+				9F3F987480D1AEB2F83C64E5 /* de-DE.pack.json */,
+				FC950EF01DE279B780963B07 /* zh-CN.deck.json */,
+				FD0E0914CCD64C363492733E /* zh-CN.pack.json */,
+			);
+			path = LanguagePacks;
+			sourceTree = "<group>";
+		};
+		B37F68FF527D3E72AFDB1F66 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				6620283D1DFD05B97CED56EE /* AdaptiveStore.swift */,
+				281A5609B6D77200FB815525 /* AppleSpeechEngine.swift */,
+				117939D0D4E5617C92E02E49 /* AudioRecorderService.swift */,
+				0C1811B15825684671EDE704 /* AzureSpeechEngine.swift */,
+				4FCF317226355ED3A2460489 /* CharacterDiffService.swift */,
+				493DBDBFC3AC956A09495F8C /* GeminiCoachProvider.swift */,
+				2A6A5CFCF8D55665D7E094F8 /* KeychainStore.swift */,
+				FEC29EDC91E4D0B3FCA75A2F /* LanguagePackLoader.swift */,
+				1AC2EF3074F834A23C00332A /* PronunciationLadderService.swift */,
+				47A0160B1369875998D9EE07 /* QuotaTracker.swift */,
+				960202FF2DEA96EF64F49FCF /* SRSScheduler.swift */,
+				4BDCC1BE306D2D748EE9B73B /* WAVEncoder.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		1E8A841CC3DD31CF7CB42434 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7421BB14170A40C2A725DDAE /* Components */,
+				8BEBBEBF89081ACFAAECC22B /* Practice */,
+				C3D63E11BD6C5E3FDE5E86B7 /* Progress */,
+				4581E2A4705FA829452EC9C8 /* Settings */,
+				106DDBA346346C78575119D5 /* Writing */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7421BB14170A40C2A725DDAE /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */,
+				62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */,
+				4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		8BEBBEBF89081ACFAAECC22B /* Practice */ = {
+			isa = PBXGroup;
+			children = (
+				0F77FD638FF6249CF2912319 /* DictationWritingView.swift */,
+				B4DC93D148D0255C0186ACFE /* PracticeHomeView.swift */,
+				BD7CB09C47A42E9740C5FF52 /* SpeakingDrillView.swift */,
+			);
+			path = Practice;
+			sourceTree = "<group>";
+		};
+		C3D63E11BD6C5E3FDE5E86B7 /* Progress */ = {
+			isa = PBXGroup;
+			children = (
+				29E665968C0DDCDF1B632D72 /* ProgressDashboardView.swift */,
+			);
+			path = Progress;
+			sourceTree = "<group>";
+		};
+		4581E2A4705FA829452EC9C8 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				3BD9D886E9B07CF678CF1E8C /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		106DDBA346346C78575119D5 /* Writing */ = {
+			isa = PBXGroup;
+			children = (
+				B455D5660FEAF88DB64823E2 /* CharacterDiffView.swift */,
+				631454CEC8E06EC209B80C47 /* PencilCanvasView.swift */,
+			);
+			path = Writing;
+			sourceTree = "<group>";
+		};
+		34F9A72FA636E49AFC29C445 /* LanguageCoachAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				9D3201B35B736A8D4A935E8E /* CharacterDiffTests.swift */,
+				0029FCB9D87408E9D827EF61 /* LanguagePackTests.swift */,
+				D5721E15A6C2B26D32889873 /* PronunciationLadderTests.swift */,
+				C64A8C1D3626E2FCC4510E90 /* QuotaTrackerTests.swift */,
+				8FCDF551EF291359D326FB41 /* SRSSchedulerTests.swift */,
+				9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */,
+			);
+			path = LanguageCoachAppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		54D738FB5CD1B017D752AA47 /* LanguageCoachApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A74E345637DDDCB6C7F2330 /* Build configuration list for PBXNativeTarget "LanguageCoachApp" */;
+			buildPhases = (
+				6A4A318535D57082EA7E07F3 /* Sources */,
+				D60D1C483927F20B76D07B3F /* Frameworks */,
+				C9E7DB7AE5EC1249E5FE30D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LanguageCoachApp;
+			productName = LanguageCoachApp;
+			productReference = 047397AE8411FCDE626951EB /* LanguageCoachApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F78EAEA255DEE373282A704D /* LanguageCoachAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67E7B9475215A7368ABA3BA2 /* Build configuration list for PBXNativeTarget "LanguageCoachAppTests" */;
+			buildPhases = (
+				E829A11B3CD1F0AB4DA51E30 /* Sources */,
+				6B1BC740F1D8A4B4F50BB879 /* Frameworks */,
+				737E04F1CF2440CA00880A2D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				24333D5B02129DA89536A552 /* PBXTargetDependency */,
+			);
+			name = LanguageCoachAppTests;
+			productName = LanguageCoachAppTests;
+			productReference = 9F51D192500F8B42AAD9D126 /* LanguageCoachAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		561A89374163E9F390330B73 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					54D738FB5CD1B017D752AA47 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					F78EAEA255DEE373282A704D = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 54D738FB5CD1B017D752AA47;
+					};
+				};
+			};
+			buildConfigurationList = 1B9DAA1375A387B9D21031EF /* Build configuration list for PBXProject "LanguageCoachApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 171D6C198AE40ED4A040BB61;
+			productRefGroup = 27376E0C7D98A85EF39644D5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				54D738FB5CD1B017D752AA47 /* LanguageCoachApp */,
+				F78EAEA255DEE373282A704D /* LanguageCoachAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C9E7DB7AE5EC1249E5FE30D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E69D8F75285AADFF237A0FCE /* Assets.xcassets in Resources */,
+				CEC56298911587A0AC297FE7 /* de-DE.deck.json in Resources */,
+				9FC7EB605B128FA65A6225FD /* de-DE.pack.json in Resources */,
+				C025E17448B28959FE959A13 /* zh-CN.deck.json in Resources */,
+				7622BA909BF4DB3153B5BF5E /* zh-CN.pack.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E04F1CF2440CA00880A2D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6A4A318535D57082EA7E07F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				875FFBE2AE1B7C84066DC102 /* AppDependencies.swift in Sources */,
+				C5AA31B4E0A04F1FE2D4DEAB /* LanguageCoachApp.swift in Sources */,
+				28CF7779194839DC63F61B4D /* RootTabView.swift in Sources */,
+				12A8A0CD0D6129A53A262C57 /* AdaptiveModels.swift in Sources */,
+				2CE86E3EF52BF89293083F26 /* CoachModels.swift in Sources */,
+				D1684C8760CE23BA16381A9F /* DeckCard.swift in Sources */,
+				2E289D8929EEE4772AD40FAD /* LanguagePack.swift in Sources */,
+				BC2C74845BF88251F3EBB9E6 /* PronunciationModels.swift in Sources */,
+				2071AEBF2D75892785390ACB /* CoachProvider.swift in Sources */,
+				65C9C51CEE1DC24E68FED68A /* PronunciationEngine.swift in Sources */,
+				E8D02526A193C8B019E1D076 /* AdaptiveStore.swift in Sources */,
+				EEE2903031F3E732C64D9F62 /* AppleSpeechEngine.swift in Sources */,
+				949D342C095BFCE040AC35BE /* AudioRecorderService.swift in Sources */,
+				B9C5141B123E2E37E200A1D3 /* AzureSpeechEngine.swift in Sources */,
+				AE97DBC6EFE7E94A8596D3D2 /* CharacterDiffService.swift in Sources */,
+				84D6AA770E54799F1643209B /* GeminiCoachProvider.swift in Sources */,
+				FB9A413D55A0699EF0609B99 /* KeychainStore.swift in Sources */,
+				F2A6B151D5EDC991EF726C03 /* LanguagePackLoader.swift in Sources */,
+				08167CA4E965ED9D8608118C /* PronunciationLadderService.swift in Sources */,
+				8C1D72B40C4F13AB655CA6FA /* QuotaTracker.swift in Sources */,
+				FA8C48A7F0400C4815D7BC85 /* SRSScheduler.swift in Sources */,
+				7901B0976BD1E2F78DB682CF /* WAVEncoder.swift in Sources */,
+				882294F5EA42B5D7A044F9DE /* CoachFeedbackCard.swift in Sources */,
+				703D186A29794651D4E591AE /* QuotaMeterView.swift in Sources */,
+				C1A978E6B1D993ACB503A9F0 /* ScoreBadgeView.swift in Sources */,
+				180D853789D3AA39DDD30E39 /* DictationWritingView.swift in Sources */,
+				4EFA77ADCAA08F3259D04255 /* PracticeHomeView.swift in Sources */,
+				E40DA271C237353FB6080D3E /* SpeakingDrillView.swift in Sources */,
+				A21F91B704F29B9D406121A0 /* ProgressDashboardView.swift in Sources */,
+				D81D81A77A453BBB812F9637 /* SettingsView.swift in Sources */,
+				6FC81632924E8627B808CC54 /* CharacterDiffView.swift in Sources */,
+				C8FDE5B9D7C166332DD50C3C /* PencilCanvasView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E829A11B3CD1F0AB4DA51E30 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19B19BB3FAC4E022D7E993BF /* CharacterDiffTests.swift in Sources */,
+				489FDDE92743417A434AD685 /* LanguagePackTests.swift in Sources */,
+				D837367E189876188C5F354E /* PronunciationLadderTests.swift in Sources */,
+				02639455F54FE75FF9509FAD /* QuotaTrackerTests.swift in Sources */,
+				5D0778DF6FA9DE63FF55BA99 /* SRSSchedulerTests.swift in Sources */,
+				43ACA3C461766A3B1A992E19 /* WAVEncoderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		24333D5B02129DA89536A552 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 54D738FB5CD1B017D752AA47 /* LanguageCoachApp */;
+			targetProxy = 125F64E625276D1A0CD92534 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		ADBF2A7E925260D30804AD46 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		97EA59459CE2CD2C081B49D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AD2799D082FDA7690FF838DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Language Coach";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Language Coach records short audio clips (up to 30 seconds) for on-device and optional Azure pronunciation checks.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Language Coach uses Apple Speech recognition for unlimited free on-device pronunciation checks.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoachapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B8A5D7FDD1EC7DD92EABDDDE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Language Coach";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Language Coach records short audio clips (up to 30 seconds) for on-device and optional Azure pronunciation checks.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Language Coach uses Apple Speech recognition for unlimited free on-device pronunciation checks.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoachapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E6CA7819A35A88BC2D86FCDC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoachapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LanguageCoachApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LanguageCoachApp";
+			};
+			name = Debug;
+		};
+		278602655514DE8B287A79EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoachapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LanguageCoachApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LanguageCoachApp";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B9DAA1375A387B9D21031EF /* Build configuration list for PBXProject "LanguageCoachApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADBF2A7E925260D30804AD46 /* Debug */,
+				97EA59459CE2CD2C081B49D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0A74E345637DDDCB6C7F2330 /* Build configuration list for PBXNativeTarget "LanguageCoachApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD2799D082FDA7690FF838DD /* Debug */,
+				B8A5D7FDD1EC7DD92EABDDDE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		67E7B9475215A7368ABA3BA2 /* Build configuration list for PBXNativeTarget "LanguageCoachAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6CA7819A35A88BC2D86FCDC /* Debug */,
+				278602655514DE8B287A79EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 561A89374163E9F390330B73 /* Project object */;
+}
