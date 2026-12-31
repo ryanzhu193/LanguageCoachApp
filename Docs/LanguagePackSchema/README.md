@@ -34,7 +34,17 @@
 | `displayName` | string | Label shown in the app language picker |
 | `azureLocale` | string? | Optional Azure AI Speech locale; `null`/omitted falls back to Tier 1 only |
 | `supportsProsody` | bool | Requests Azure prosody assessment when supported |
+| `prosodyMode` | string? | Optional on-device melody check: `tones` (Mandarin) or `stress` (German-style). Omit to turn it off |
 | `scriptType` | string | Writing system label (e.g., `latin`, `hanzi`, `kana_kanji`) |
 | `usesPencilCanvas` | bool | Enables the iPad PencilKit handwriting canvas |
 | `coachSystemPrompt` | string | System prompt for the Tier 3 Gemini coach |
 | `targetPhonemes` | string[] | Phoneme/tone tags tracked in `AdaptiveStore` |
+
+## Optional Card Fields for `"prosodyMode": "stress"`
+
+| Field | Example | Notes |
+| --- | --- | --- |
+| `syllables` | `"Ent-'schul-di-gung"` | `-` splits syllables, `'` goes before the stressed one. Mark two if both are correct |
+| `melody` | `"rising"` | `rising` or `falling`. Only set it when one sentence melody is clearly right |
+
+With `"prosodyMode": "tones"` nothing extra is needed: write `romanization` with tone marks and a space between syllables. Phrases longer than 4 syllables are not tone-checked.

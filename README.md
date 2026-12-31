@@ -14,12 +14,19 @@ A native SwiftUI iOS/iPadOS language-learning app designed to stay strictly **$0
    - **Tier 2 (On-Demand Diagnostic):** Microsoft Azure AI Speech Short Audio REST assessment (16kHz, 16-bit mono PCM WAV, max 30s) when you tap **Score Pronunciation**. Tracks monthly usage in minutes against a **5-hour/month (300 min)** free-tier display cap and falls back safely to Tier 1 if unconfigured or quota-limited.
    - **Tier 3 (Targeted Fix-It Coach):** Gemini API free-tier text coach (`gemini-2.5-flash` default) called **only** when a word or phoneme scores below your configurable threshold (default `< 75`). Returns concise structured feedback: observed issue, physical adjustment, and one minimal pair.
 
-3. **Adaptive Learning, Spelling & Handwriting**
+3. **Tone, Stress & Melody Check (On-Device, Free)**
+   - Every speaking check also measures your pitch and timing on the phone itself: no key, no quota, no upload.
+   - **Mandarin:** names the tone it heard for each syllable (up to 4) and draws your pitch over the target.
+   - **German:** word stress, pace, and whether a sentence rises or falls at the end, compared with Apple's German voice.
+   - Results say *Good / Close / Try again / Not sure* instead of a score, because this is an estimate. German stress is the least certain part.
+   - **Hear It** plays the phrase. For a better model voice, download an *Enhanced* one in iOS Settings (search for "Spoken Content" → Voices).
+
+4. **Adaptive Learning, Spelling & Handwriting**
    - Local JSON persistence (`AdaptiveStore`) tracking `phoneme_stats`, `writing_errors` (with tags like `capitalization`, `umlauts`, `pinyin_spelling`, `tone_mark`, `character_recall`), SM-2 SRS review scheduling, and `session_logs`.
    - Inline character-level diff view for typing/dictation drills.
    - iPad **PencilKit** handwriting canvas enabled automatically whenever a pack sets `"usesPencilCanvas": true` (such as Mandarin Hanzi).
 
-4. **Security First**
+5. **Security First**
    - Zero hardcoded API keys or secrets in this repository.
    - Keys are entered on-device inside the **Settings** tab and stored in the **iOS Keychain**.
 

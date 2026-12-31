@@ -15,6 +15,7 @@
 		D1684C8760CE23BA16381A9F /* DeckCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C43D533CA2DA8FA6D005D59E /* DeckCard.swift */; };
 		2E289D8929EEE4772AD40FAD /* LanguagePack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03754F9C0915AF8A322C20F5 /* LanguagePack.swift */; };
 		BC2C74845BF88251F3EBB9E6 /* PronunciationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11ACADD107E9C8873BB9F267 /* PronunciationModels.swift */; };
+		E4489A4AC1E2F3D455CC4717 /* ProsodyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2BDB13DD2D5565576A4CEB5 /* ProsodyModels.swift */; };
 		2071AEBF2D75892785390ACB /* CoachProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70540C6B64FFC7FD47CB1A0D /* CoachProvider.swift */; };
 		65C9C51CEE1DC24E68FED68A /* PronunciationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81B37F23E70F579C4D1E9EC1 /* PronunciationEngine.swift */; };
 		E69D8F75285AADFF237A0FCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90DAF184DCD5F5FBAE0F3CB1 /* Assets.xcassets */; };
@@ -34,9 +35,19 @@
 		8C1D72B40C4F13AB655CA6FA /* QuotaTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A0160B1369875998D9EE07 /* QuotaTracker.swift */; };
 		FA8C48A7F0400C4815D7BC85 /* SRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 960202FF2DEA96EF64F49FCF /* SRSScheduler.swift */; };
 		7901B0976BD1E2F78DB682CF /* WAVEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDCC1BE306D2D748EE9B73B /* WAVEncoder.swift */; };
+		E2F0B99BF1F3A0B5B41638B9 /* ProsodyCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6159325822C221C456924FB /* ProsodyCoach.swift */; };
+		2AF57750E711C29969474934 /* ReferenceVoiceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA4E780C66FCCD4E9A23BC56 /* ReferenceVoiceService.swift */; };
+		202C556F506350E77E01ECEB /* ProsodyAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79F5609A9EBEB3969A21B11 /* ProsodyAnalyzer.swift */; };
+		CB8831774E47D21667D25005 /* SyllableText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0939F164C40AE46F9C13024F /* SyllableText.swift */; };
+		CAEB78F5B5A7EAE648F341B8 /* StressDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A487F1D0D049D26E49230AE3 /* StressDetector.swift */; };
+		78C6EFBA39A3631B53F34087 /* ToneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AEB8B546DA7C340CA904E9 /* ToneClassifier.swift */; };
+		C4EB16BB7C3B177ED12C69DE /* ToneContour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72F6084012AD9B69A37C22DC /* ToneContour.swift */; };
+		77239E1CFC48723448DA869A /* SyllableSegmenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3BDC55B1C35E1A9CA17CB8 /* SyllableSegmenter.swift */; };
+		A4284C3402CF810405B9FB1D /* PitchTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4021655A3B471BB62CE4C217 /* PitchTracker.swift */; };
 		882294F5EA42B5D7A044F9DE /* CoachFeedbackCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */; };
 		703D186A29794651D4E591AE /* QuotaMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */; };
 		C1A978E6B1D993ACB503A9F0 /* ScoreBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */; };
+		78F5B810008AE498CF0B3703 /* ProsodyCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA4AD2747DAAC1106DBEEB50 /* ProsodyCard.swift */; };
 		180D853789D3AA39DDD30E39 /* DictationWritingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F77FD638FF6249CF2912319 /* DictationWritingView.swift */; };
 		4EFA77ADCAA08F3259D04255 /* PracticeHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4DC93D148D0255C0186ACFE /* PracticeHomeView.swift */; };
 		E40DA271C237353FB6080D3E /* SpeakingDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7CB09C47A42E9740C5FF52 /* SpeakingDrillView.swift */; };
@@ -50,6 +61,8 @@
 		02639455F54FE75FF9509FAD /* QuotaTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64A8C1D3626E2FCC4510E90 /* QuotaTrackerTests.swift */; };
 		5D0778DF6FA9DE63FF55BA99 /* SRSSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCDF551EF291359D326FB41 /* SRSSchedulerTests.swift */; };
 		43ACA3C461766A3B1A992E19 /* WAVEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */; };
+		785B1125260466E352E35E68 /* ProsodyIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA45534D37B1CC7497F6873A /* ProsodyIntegrationTests.swift */; };
+		F3E4EC8706F646B11D9ABE4D /* ProsodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C37C5D33AD6385AD5CF882 /* ProsodyTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +86,7 @@
 		C43D533CA2DA8FA6D005D59E /* DeckCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckCard.swift; sourceTree = "<group>"; };
 		03754F9C0915AF8A322C20F5 /* LanguagePack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePack.swift; sourceTree = "<group>"; };
 		11ACADD107E9C8873BB9F267 /* PronunciationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationModels.swift; sourceTree = "<group>"; };
+		F2BDB13DD2D5565576A4CEB5 /* ProsodyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyModels.swift; sourceTree = "<group>"; };
 		70540C6B64FFC7FD47CB1A0D /* CoachProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachProvider.swift; sourceTree = "<group>"; };
 		81B37F23E70F579C4D1E9EC1 /* PronunciationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationEngine.swift; sourceTree = "<group>"; };
 		90DAF184DCD5F5FBAE0F3CB1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -92,9 +106,19 @@
 		47A0160B1369875998D9EE07 /* QuotaTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaTracker.swift; sourceTree = "<group>"; };
 		960202FF2DEA96EF64F49FCF /* SRSScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRSScheduler.swift; sourceTree = "<group>"; };
 		4BDCC1BE306D2D748EE9B73B /* WAVEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAVEncoder.swift; sourceTree = "<group>"; };
+		C6159325822C221C456924FB /* ProsodyCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyCoach.swift; sourceTree = "<group>"; };
+		EA4E780C66FCCD4E9A23BC56 /* ReferenceVoiceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferenceVoiceService.swift; sourceTree = "<group>"; };
+		C79F5609A9EBEB3969A21B11 /* ProsodyAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyAnalyzer.swift; sourceTree = "<group>"; };
+		0939F164C40AE46F9C13024F /* SyllableText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyllableText.swift; sourceTree = "<group>"; };
+		A487F1D0D049D26E49230AE3 /* StressDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressDetector.swift; sourceTree = "<group>"; };
+		92AEB8B546DA7C340CA904E9 /* ToneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneClassifier.swift; sourceTree = "<group>"; };
+		72F6084012AD9B69A37C22DC /* ToneContour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneContour.swift; sourceTree = "<group>"; };
+		5A3BDC55B1C35E1A9CA17CB8 /* SyllableSegmenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyllableSegmenter.swift; sourceTree = "<group>"; };
+		4021655A3B471BB62CE4C217 /* PitchTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchTracker.swift; sourceTree = "<group>"; };
 		DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachFeedbackCard.swift; sourceTree = "<group>"; };
 		62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaMeterView.swift; sourceTree = "<group>"; };
 		4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreBadgeView.swift; sourceTree = "<group>"; };
+		BA4AD2747DAAC1106DBEEB50 /* ProsodyCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyCard.swift; sourceTree = "<group>"; };
 		0F77FD638FF6249CF2912319 /* DictationWritingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationWritingView.swift; sourceTree = "<group>"; };
 		B4DC93D148D0255C0186ACFE /* PracticeHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeHomeView.swift; sourceTree = "<group>"; };
 		BD7CB09C47A42E9740C5FF52 /* SpeakingDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakingDrillView.swift; sourceTree = "<group>"; };
@@ -108,6 +132,8 @@
 		C64A8C1D3626E2FCC4510E90 /* QuotaTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaTrackerTests.swift; sourceTree = "<group>"; };
 		8FCDF551EF291359D326FB41 /* SRSSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRSSchedulerTests.swift; sourceTree = "<group>"; };
 		9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAVEncoderTests.swift; sourceTree = "<group>"; };
+		EA45534D37B1CC7497F6873A /* ProsodyIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyIntegrationTests.swift; sourceTree = "<group>"; };
+		39C37C5D33AD6385AD5CF882 /* ProsodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -177,6 +203,7 @@
 				C43D533CA2DA8FA6D005D59E /* DeckCard.swift */,
 				03754F9C0915AF8A322C20F5 /* LanguagePack.swift */,
 				11ACADD107E9C8873BB9F267 /* PronunciationModels.swift */,
+				F2BDB13DD2D5565576A4CEB5 /* ProsodyModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -225,6 +252,7 @@
 				47A0160B1369875998D9EE07 /* QuotaTracker.swift */,
 				960202FF2DEA96EF64F49FCF /* SRSScheduler.swift */,
 				4BDCC1BE306D2D748EE9B73B /* WAVEncoder.swift */,
+				E13CBA2E06D3572D2E55D7E7 /* Prosody */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -247,6 +275,7 @@
 				DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */,
 				62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */,
 				4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */,
+				BA4AD2747DAAC1106DBEEB50 /* ProsodyCard.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -295,8 +324,26 @@
 				C64A8C1D3626E2FCC4510E90 /* QuotaTrackerTests.swift */,
 				8FCDF551EF291359D326FB41 /* SRSSchedulerTests.swift */,
 				9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */,
+				EA45534D37B1CC7497F6873A /* ProsodyIntegrationTests.swift */,
+				39C37C5D33AD6385AD5CF882 /* ProsodyTests.swift */,
 			);
 			path = LanguageCoachAppTests;
+			sourceTree = "<group>";
+		};
+		E13CBA2E06D3572D2E55D7E7 /* Prosody */ = {
+			isa = PBXGroup;
+			children = (
+				4021655A3B471BB62CE4C217 /* PitchTracker.swift */,
+				5A3BDC55B1C35E1A9CA17CB8 /* SyllableSegmenter.swift */,
+				72F6084012AD9B69A37C22DC /* ToneContour.swift */,
+				92AEB8B546DA7C340CA904E9 /* ToneClassifier.swift */,
+				A487F1D0D049D26E49230AE3 /* StressDetector.swift */,
+				0939F164C40AE46F9C13024F /* SyllableText.swift */,
+				C79F5609A9EBEB3969A21B11 /* ProsodyAnalyzer.swift */,
+				EA4E780C66FCCD4E9A23BC56 /* ReferenceVoiceService.swift */,
+				C6159325822C221C456924FB /* ProsodyCoach.swift */,
+			);
+			path = Prosody;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -410,6 +457,7 @@
 				D1684C8760CE23BA16381A9F /* DeckCard.swift in Sources */,
 				2E289D8929EEE4772AD40FAD /* LanguagePack.swift in Sources */,
 				BC2C74845BF88251F3EBB9E6 /* PronunciationModels.swift in Sources */,
+				E4489A4AC1E2F3D455CC4717 /* ProsodyModels.swift in Sources */,
 				2071AEBF2D75892785390ACB /* CoachProvider.swift in Sources */,
 				65C9C51CEE1DC24E68FED68A /* PronunciationEngine.swift in Sources */,
 				E8D02526A193C8B019E1D076 /* AdaptiveStore.swift in Sources */,
@@ -424,9 +472,19 @@
 				8C1D72B40C4F13AB655CA6FA /* QuotaTracker.swift in Sources */,
 				FA8C48A7F0400C4815D7BC85 /* SRSScheduler.swift in Sources */,
 				7901B0976BD1E2F78DB682CF /* WAVEncoder.swift in Sources */,
+				E2F0B99BF1F3A0B5B41638B9 /* ProsodyCoach.swift in Sources */,
+				2AF57750E711C29969474934 /* ReferenceVoiceService.swift in Sources */,
+				202C556F506350E77E01ECEB /* ProsodyAnalyzer.swift in Sources */,
+				CB8831774E47D21667D25005 /* SyllableText.swift in Sources */,
+				CAEB78F5B5A7EAE648F341B8 /* StressDetector.swift in Sources */,
+				78C6EFBA39A3631B53F34087 /* ToneClassifier.swift in Sources */,
+				C4EB16BB7C3B177ED12C69DE /* ToneContour.swift in Sources */,
+				77239E1CFC48723448DA869A /* SyllableSegmenter.swift in Sources */,
+				A4284C3402CF810405B9FB1D /* PitchTracker.swift in Sources */,
 				882294F5EA42B5D7A044F9DE /* CoachFeedbackCard.swift in Sources */,
 				703D186A29794651D4E591AE /* QuotaMeterView.swift in Sources */,
 				C1A978E6B1D993ACB503A9F0 /* ScoreBadgeView.swift in Sources */,
+				78F5B810008AE498CF0B3703 /* ProsodyCard.swift in Sources */,
 				180D853789D3AA39DDD30E39 /* DictationWritingView.swift in Sources */,
 				4EFA77ADCAA08F3259D04255 /* PracticeHomeView.swift in Sources */,
 				E40DA271C237353FB6080D3E /* SpeakingDrillView.swift in Sources */,
@@ -447,6 +505,8 @@
 				02639455F54FE75FF9509FAD /* QuotaTrackerTests.swift in Sources */,
 				5D0778DF6FA9DE63FF55BA99 /* SRSSchedulerTests.swift in Sources */,
 				43ACA3C461766A3B1A992E19 /* WAVEncoderTests.swift in Sources */,
+				785B1125260466E352E35E68 /* ProsodyIntegrationTests.swift in Sources */,
+				F3E4EC8706F646B11D9ABE4D /* ProsodyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

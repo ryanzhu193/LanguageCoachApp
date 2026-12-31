@@ -38,7 +38,8 @@ public final class AdaptiveStore {
     public func recordPronunciation(
         pack: LanguagePack,
         card: DeckCard,
-        result: PronunciationAssessmentResult
+        result: PronunciationAssessmentResult,
+        prosody: ProsodyReport? = nil
     ) {
         // Update phoneme_stats from Azure phonemes when present, otherwise card focusPhonemes.
         var updatedPhonemes: Set<String> = []
@@ -49,8 +50,15 @@ public final class AdaptiveStore {
             }
         }
         if updatedPhonemes.isEmpty {
-            for symbol in card.focusPhonemes {
+            // Speech recognition only knows whether the word was understood, so tones are scored by pitch below.
+            for symbol in card.focusPhonemes where prosody == nil || !symbol.hasPrefix("tone") {
                 upsertPhonemeStat(packId: pack.id, phoneme: symbol, score: result.overallScore)
+            }
+        }
+
+        for check in prosody?.checks ?? [] {
+            if let key = check.statKey, let score = check.verdict.statScore {
+                upsertPhonemeStat(packId: pack.id, phoneme: key, score: score)
             }
         }
 

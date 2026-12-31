@@ -90,6 +90,42 @@
       "focusPhonemes": ["tone1"],
       "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
       "hint": "First syllable is high and flat; second syllable is short and neutral."
+    },
+    {
+      "id": "zh-011",
+      "prompt": "妈",
+      "romanization": "mā",
+      "translation": "mom (tone 1)",
+      "focusPhonemes": ["tone1"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "High and flat, like holding one sung note."
+    },
+    {
+      "id": "zh-012",
+      "prompt": "麻",
+      "romanization": "má",
+      "translation": "hemp / numb (tone 2)",
+      "focusPhonemes": ["tone2"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Rises from the middle, like asking 'huh?'."
+    },
+    {
+      "id": "zh-013",
+      "prompt": "马",
+      "romanization": "mǎ",
+      "translation": "horse (tone 3)",
+      "focusPhonemes": ["tone3"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Drops to the bottom of your voice, then lifts slightly."
+    },
+    {
+      "id": "zh-014",
+      "prompt": "骂",
+      "romanization": "mà",
+      "translation": "to scold (tone 4)",
+      "focusPhonemes": ["tone4"],
+      "writingTags": ["pinyin_spelling", "tone_mark", "character_recall"],
+      "hint": "Starts high and falls fast, like a firm 'No!'."
     }
   ]
 }

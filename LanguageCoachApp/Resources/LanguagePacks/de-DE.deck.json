@@ -5,6 +5,7 @@
       "id": "de-001",
       "prompt": "über",
       "romanization": null,
+      "syllables": "'ü-ber",
       "translation": "over / about",
       "focusPhonemes": ["yː", "ʁ"],
       "writingTags": ["umlauts"],
@@ -14,6 +15,7 @@
       "id": "de-002",
       "prompt": "Mädchen",
       "romanization": null,
+      "syllables": "'Mäd-chen",
       "translation": "girl",
       "focusPhonemes": ["ç"],
       "writingTags": ["capitalization", "umlauts"],
@@ -32,6 +34,7 @@
       "id": "de-004",
       "prompt": "Brötchen",
       "romanization": null,
+      "syllables": "'Bröt-chen",
       "translation": "bread roll",
       "focusPhonemes": ["ʁ", "øː", "ç"],
       "writingTags": ["capitalization", "umlauts"],
@@ -41,6 +44,7 @@
       "id": "de-005",
       "prompt": "ich möchte einen Kaffee",
       "romanization": null,
+      "syllables": "ich 'möch-te ei-nen 'Kaf-'fee",
       "translation": "I would like a coffee",
       "focusPhonemes": ["ç", "œ"],
       "writingTags": ["capitalization", "umlauts"],
@@ -77,6 +81,7 @@
       "id": "de-009",
       "prompt": "fünf Minuten",
       "romanization": null,
+      "syllables": "fünf Mi-'nu-ten",
       "translation": "five minutes",
       "focusPhonemes": ["ʏ", "yː"],
       "writingTags": ["capitalization", "umlauts"],
@@ -86,10 +91,63 @@
       "id": "de-010",
       "prompt": "Entschuldigung",
       "romanization": null,
+      "syllables": "Ent-'schul-di-gung",
       "translation": "excuse me / sorry",
       "focusPhonemes": ["ʃ", "ŋ"],
       "writingTags": ["capitalization"],
       "hint": "Final '-ung' uses a soft nasal 'ng' without a hard 'g' pop."
+    },
+    {
+      "id": "de-011",
+      "prompt": "umfahren",
+      "romanization": null,
+      "syllables": "'um-fah-ren",
+      "translation": "to run over / knock down",
+      "focusPhonemes": ["aː"],
+      "writingTags": ["spelling"],
+      "hint": "Stress the first part: UM-fahren. Stressing 'fah' would mean 'to drive around'."
+    },
+    {
+      "id": "de-012",
+      "prompt": "Kartoffel",
+      "romanization": null,
+      "syllables": "Kar-'tof-fel",
+      "translation": "potato",
+      "focusPhonemes": ["ʁ"],
+      "writingTags": ["capitalization"],
+      "hint": "The middle syllable carries the weight: kar-TOF-fel."
+    },
+    {
+      "id": "de-013",
+      "prompt": "Musik",
+      "romanization": null,
+      "syllables": "Mu-'sik",
+      "translation": "music",
+      "focusPhonemes": ["z"],
+      "writingTags": ["capitalization"],
+      "hint": "Unlike English, the stress is on the end: mu-SIK."
+    },
+    {
+      "id": "de-014",
+      "prompt": "Du kommst morgen.",
+      "romanization": null,
+      "syllables": "du kommst 'mor-gen",
+      "melody": "falling",
+      "translation": "You're coming tomorrow.",
+      "focusPhonemes": ["ɔ"],
+      "writingTags": ["capitalization"],
+      "hint": "A statement: let your voice fall on 'morgen'."
+    },
+    {
+      "id": "de-015",
+      "prompt": "Kommst du morgen?",
+      "romanization": null,
+      "syllables": "kommst du 'mor-gen",
+      "melody": "rising",
+      "translation": "Are you coming tomorrow?",
+      "focusPhonemes": ["ɔ"],
+      "writingTags": ["capitalization"],
+      "hint": "A yes/no question: let your voice rise on 'morgen'."
     }
   ]
 }

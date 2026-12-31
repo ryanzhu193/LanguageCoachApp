@@ -11,6 +11,8 @@ public struct LanguagePack: Codable, Identifiable, Hashable, Sendable {
     public let usesPencilCanvas: Bool
     public let coachSystemPrompt: String
     public let targetPhonemes: [String]
+    /// Which on-device melody check fits this language; nil turns the feature off.
+    public let prosodyMode: ProsodyMode?
 
     public init(
         id: String,
@@ -20,7 +22,8 @@ public struct LanguagePack: Codable, Identifiable, Hashable, Sendable {
         scriptType: String,
         usesPencilCanvas: Bool,
         coachSystemPrompt: String,
-        targetPhonemes: [String]
+        targetPhonemes: [String],
+        prosodyMode: ProsodyMode? = nil
     ) {
         self.id = id
         self.displayName = displayName
@@ -30,6 +33,7 @@ public struct LanguagePack: Codable, Identifiable, Hashable, Sendable {
         self.usesPencilCanvas = usesPencilCanvas
         self.coachSystemPrompt = coachSystemPrompt
         self.targetPhonemes = targetPhonemes
+        self.prosodyMode = prosodyMode
     }
 
     /// True when Tier 2 Azure pronunciation assessment can be attempted for this language.
