@@ -100,6 +100,58 @@ final class PronunciationLadderTests: XCTestCase {
     }
 }
 
+final class AzureResponseParsingTests: XCTestCase {
+    /// Shape from Microsoft's short-audio REST docs: scores sit directly on each item.
+    func testReadsScoresFromRESTResponse() throws {
+        let result = try parse("""
+        {"RecognitionStatus": "Success", "DisplayText": "Good morning.", "NBest": [{
+          "Confidence": 0.98, "Display": "Good morning.",
+          "AccuracyScore": 91.0, "FluencyScore": 88.0, "CompletenessScore": 100.0, "PronScore": 90.5,
+          "Words": [
+            {"Word": "good", "AccuracyScore": 95.0, "ErrorType": "None",
+             "Phonemes": [{"Phoneme": "g", "AccuracyScore": 97.0}]},
+            {"Word": "morning", "AccuracyScore": 60, "ErrorType": "Mispronunciation",
+             "Phonemes": [{"Phoneme": "", "AccuracyScore": 40.0}]}
+          ]}]}
+        """)
+
+        XCTAssertEqual(result.overallScore, 90.5)
+        XCTAssertEqual(result.accuracyScore, 91.0)
+        XCTAssertEqual(result.fluencyScore, 88.0)
+        XCTAssertEqual(result.completenessScore, 100.0)
+        XCTAssertEqual(result.words.map(\.accuracyScore), [95.0, 60.0])
+        XCTAssertEqual(result.words.first?.phonemes.first?.accuracyScore, 97.0)
+        XCTAssertEqual(result.words.last?.errorType, "Mispronunciation")
+        XCTAssertEqual(result.words.last?.phonemes.count, 0, "Unnamed phonemes should be skipped")
+        XCTAssertEqual(result.itemsBelowThreshold(75).map(\.word), ["morning"])
+    }
+
+    func testReadsScoresNestedLikeSpeechSDK() throws {
+        let result = try parse("""
+        {"NBest": [{"PronunciationAssessment": {"PronScore": 82.0, "AccuracyScore": 80.0},
+          "Words": [{"Word": "hallo", "PronunciationAssessment": {"AccuracyScore": 81.0}}]}]}
+        """)
+
+        XCTAssertEqual(result.overallScore, 82.0)
+        XCTAssertEqual(result.words.first?.accuracyScore, 81.0)
+    }
+
+    func testThrowsInsteadOfUsingConfidenceWhenScoresAreMissing() {
+        XCTAssertThrowsError(try parse("""
+        {"NBest": [{"Confidence": 0.98, "Display": "Hallo", "Words": []}]}
+        """))
+    }
+
+    private func parse(_ json: String) throws -> PronunciationAssessmentResult {
+        try AzureSpeechEngine().parseAzureResponse(
+            data: Data(json.utf8),
+            locale: "de-DE",
+            referenceText: "test",
+            durationSeconds: 1.0
+        )
+    }
+}
+
 private final class MockEngine: PronunciationEngine, @unchecked Sendable {
     let tier: AssessmentTier
     var isAvailable: Bool { true }

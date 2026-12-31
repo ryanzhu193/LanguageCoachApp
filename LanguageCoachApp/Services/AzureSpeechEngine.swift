@@ -152,7 +152,9 @@ public final class AzureSpeechEngine: PronunciationEngine, @unchecked Sendable {
         return jsonData.base64EncodedString()
     }
 
-    /// Parses Azure Short Audio JSON payload (`NBest[0].PronunciationAssessment` + `Words` + `Phonemes`).
+    /// Parses the Azure Short Audio REST payload.
+    /// The REST API puts scores directly on `NBest[0]`, each word, and each phoneme. The Speech SDK nests
+    /// the same fields under `PronunciationAssessment`, so `scoreFields` accepts both shapes.
     public func parseAzureResponse(
         data: Data,
         locale: String,
@@ -179,8 +181,11 @@ public final class AzureSpeechEngine: PronunciationEngine, @unchecked Sendable {
             )
         }
 
-        let pa = best["PronunciationAssessment"] as? [String: Any] ?? [:]
-        let pronScore = (pa["PronScore"] as? Double) ?? (best["Confidence"] as? Double).map { $0 * 100 } ?? 0
+        // `Confidence` is speech-recognition confidence, not pronunciation quality, so never use it as a score.
+        let pa = Self.scoreFields(of: best)
+        guard let pronScore = (pa["PronScore"] as? Double) ?? (pa["AccuracyScore"] as? Double) else {
+            throw PronunciationEngineError.decodingFailure("Azure Speech returned no pronunciation scores.")
+        }
         let accuracy = (pa["AccuracyScore"] as? Double) ?? pronScore
         let fluency = pa["FluencyScore"] as? Double
         let completeness = pa["CompletenessScore"] as? Double
@@ -189,14 +194,15 @@ public final class AzureSpeechEngine: PronunciationEngine, @unchecked Sendable {
         let rawWords = best["Words"] as? [[String: Any]] ?? []
         let words: [WordAssessment] = rawWords.compactMap { wordDict in
             guard let wordText = wordDict["Word"] as? String else { return nil }
-            let wordPA = wordDict["PronunciationAssessment"] as? [String: Any] ?? [:]
+            let wordPA = Self.scoreFields(of: wordDict)
             let wordScore = (wordPA["AccuracyScore"] as? Double) ?? 0
             let errorType = wordPA["ErrorType"] as? String
 
             let rawPhonemes = wordDict["Phonemes"] as? [[String: Any]] ?? []
             let phonemes: [PhonemeAssessment] = rawPhonemes.compactMap { phDict in
-                guard let symbol = phDict["Phoneme"] as? String else { return nil }
-                let phPA = phDict["PronunciationAssessment"] as? [String: Any] ?? [:]
+                // Azure only names phonemes for some locales (not de-DE); unnamed ones can't be shown or coached.
+                guard let symbol = phDict["Phoneme"] as? String, !symbol.isEmpty else { return nil }
+                let phPA = Self.scoreFields(of: phDict)
                 let phScore = (phPA["AccuracyScore"] as? Double) ?? wordScore
                 return PhonemeAssessment(symbol: symbol, accuracyScore: phScore)
             }
@@ -224,5 +230,9 @@ public final class AzureSpeechEngine: PronunciationEngine, @unchecked Sendable {
             words: words,
             notice: "Detailed phoneme diagnostic via Azure Speech."
         )
+    }
+
+    private static func scoreFields(of item: [String: Any]) -> [String: Any] {
+        item["PronunciationAssessment"] as? [String: Any] ?? item
     }
 }
