@@ -55,6 +55,11 @@ To unlock Tier 2 and Tier 3:
 3. *(Optional — Tier 3)* Paste your **Gemini API Key** (free tier from Google AI Studio).
 4. Tap **Save Keys to Keychain**. Keys stay on your device only.
 
+### 3. See the App Without Installing It (Optional)
+Put `[screenshots]` in a commit message on a `claude/` or `feat/` branch. GitHub runs the app in a simulated iPhone and iPad, photographs each screen, and saves the pictures in `Docs/Screenshots` on that branch.
+
+Pictures with `sample` in the name show **invented scores and coaching**, because a simulator has no learner speaking and no API keys. That sample mode only exists in Debug builds, so it is never in the app you install.
+
 ## Project Structure
 
 ```text
@@ -65,6 +70,7 @@ LanguageCoachApp/
 ├── Services/         # Apple Speech, Azure REST, Gemini coach, Keychain, Quota, WAV, SRS, Diff, AdaptiveStore
 ├── Views/            # Practice, Writing (Diff + PencilKit), Progress, Settings, Components
 └── Resources/        # Assets.xcassets and bundled LanguagePacks/*.json
+LanguageCoachAppUITests/ # Walks through the app to take screenshots
 LanguageCoachAppTests/ # Unit tests for packs, diffing, SRS, WAV, quota, and ladder fallbacks
 Docs/LanguagePackSchema/ # JSON schema and future pack examples (fr-FR, ja-JP)
 ```

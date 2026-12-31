@@ -1,0 +1,71 @@
+name: Screenshots
+
+# Photographs every screen in a simulated iPhone and iPad, then saves the pictures to
+# Docs/Screenshots on the same branch. Runs only when asked: put [screenshots] in a commit
+# message, or press "Run workflow" once this file is on main.
+on:
+  push:
+    branches: [ "feat/**", "claude/**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to save the pictures
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          xcodebuild build-for-testing -quiet \
+            -project LanguageCoachApp.xcodeproj -scheme Screenshots \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/DerivedData
+
+      - name: Photograph iPhone and iPad
+        run: |
+          pick() {
+            xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          runtimes = json.load(sys.stdin)["devices"]
+          names = sys.argv[1:]
+          found = [(names.index(n), d["udid"], d["name"]) for r in sorted(runtimes, reverse=True) if "iOS" in r
+                   for d in runtimes[r] for n in names if d["name"].startswith(n)]
+          best = min(found, key=lambda f: f[0])
+          print(best[1]); print("Using", best[2], file=sys.stderr)' "$@"
+          }
+          status=0
+          for device in iPhone iPad; do
+            if [ "$device" = iPhone ]; then id=$(pick "iPhone 17" "iPhone"); else id=$(pick "iPad Air 11" "iPad"); fi
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
+            xcodebuild test-without-building \
+              -project LanguageCoachApp.xcodeproj -scheme Screenshots \
+              -destination "platform=iOS Simulator,id=$id" \
+              -derivedDataPath build/DerivedData \
+              -resultBundlePath "build/$device.xcresult" || status=1
+            python3 Scripts/collect_screenshots.py "build/$device.xcresult" "Docs/Screenshots/$device"
+            xcrun simctl shutdown "$id"
+          done
+          echo "status=$status" >> "$GITHUB_ENV"
+
+      - name: Save pictures to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Docs/Screenshots
+          git diff --cached --quiet && exit 0
+          git commit -m "Update screenshots"
+          git push
+
+      - name: Fail if a screen could not be reached
+        run: exit "$status"

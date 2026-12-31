@@ -32,6 +32,17 @@ public final class AudioRecorderService: NSObject, AVAudioRecorderDelegate {
 
     public func startRecording() async {
         lastError = nil
+        #if DEBUG
+        if PreviewSupport.isOn {
+            if let sample = await PreviewSupport.sampleRecording() {
+                lastRecordingURL = sample.url
+                lastDurationSeconds = sample.seconds
+            } else {
+                lastError = "The simulator has no voice for the sample recording."
+            }
+            return
+        }
+        #endif
         let granted = await requestPermission()
         guard granted else {
             lastError = "Microphone permission is required for speaking drills."

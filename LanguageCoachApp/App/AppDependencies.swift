@@ -60,7 +60,12 @@ public final class AppDependencies {
 
         self.keychain = keychain
         self.quotaTracker = quotaTracker
+        #if DEBUG
+        self.adaptiveStore = adaptiveStore
+            ?? (PreviewSupport.isOn ? PreviewSupport.sampleStore(packs: loadedPacks) : AdaptiveStore())
+        #else
         self.adaptiveStore = adaptiveStore ?? AdaptiveStore()
+        #endif
         self.recorder = AudioRecorderService()
 
         let tier1 = AppleSpeechEngine()
@@ -71,6 +76,16 @@ public final class AppDependencies {
         self.appleSpeechEngine = tier1
         self.azureSpeechEngine = tier2
         self.geminiCoachProvider = coach
+        #if DEBUG
+        if PreviewSupport.isOn {
+            self.ladder = PronunciationLadderService(
+                tier1Engine: SampleEngine(tier: .tier1OnDevice),
+                tier2Engine: SampleEngine(tier: .tier2AzureDiagnostic),
+                coachProvider: SampleCoach()
+            )
+            return
+        }
+        #endif
         self.ladder = PronunciationLadderService(
             tier1Engine: tier1,
             tier2Engine: tier2,
@@ -84,6 +99,9 @@ public final class AppDependencies {
 
     public var isAzureConfigured: Bool {
         _ = credentialsVersion
+        #if DEBUG
+        if PreviewSupport.isOn { return true }
+        #endif
         return azureSpeechEngine.isAvailable
     }
 

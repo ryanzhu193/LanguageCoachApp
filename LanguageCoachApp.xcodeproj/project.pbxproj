@@ -65,10 +65,19 @@
 		43ACA3C461766A3B1A992E19 /* WAVEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */; };
 		785B1125260466E352E35E68 /* ProsodyIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA45534D37B1CC7497F6873A /* ProsodyIntegrationTests.swift */; };
 		F3E4EC8706F646B11D9ABE4D /* ProsodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C37C5D33AD6385AD5CF882 /* ProsodyTests.swift */; };
+		5C4EE0000000000000000001 /* PreviewSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4EE0000000000000000002 /* PreviewSupport.swift */; };
+		5C4EE0000000000000000003 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4EE0000000000000000004 /* ScreenshotTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		125F64E625276D1A0CD92534 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 561A89374163E9F390330B73 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 54D738FB5CD1B017D752AA47;
+			remoteInfo = LanguageCoachApp;
+		};
+		5C4EE0000000000000000005 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 561A89374163E9F390330B73 /* Project object */;
 			proxyType = 1;
@@ -138,6 +147,9 @@
 		9BB9F0BBBB23A23828713B0A /* WAVEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAVEncoderTests.swift; sourceTree = "<group>"; };
 		EA45534D37B1CC7497F6873A /* ProsodyIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyIntegrationTests.swift; sourceTree = "<group>"; };
 		39C37C5D33AD6385AD5CF882 /* ProsodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsodyTests.swift; sourceTree = "<group>"; };
+		5C4EE0000000000000000002 /* PreviewSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSupport.swift; sourceTree = "<group>"; };
+		5C4EE0000000000000000004 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
+		5C4EE0000000000000000006 /* LanguageCoachAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LanguageCoachAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -163,6 +175,7 @@
 			children = (
 				60301CA2B4D8B6343F4A0A8C /* LanguageCoachApp */,
 				34F9A72FA636E49AFC29C445 /* LanguageCoachAppTests */,
+				5C4EE0000000000000000007 /* LanguageCoachAppUITests */,
 				27376E0C7D98A85EF39644D5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -172,6 +185,7 @@
 			children = (
 				047397AE8411FCDE626951EB /* LanguageCoachApp.app */,
 				9F51D192500F8B42AAD9D126 /* LanguageCoachAppTests.xctest */,
+				5C4EE0000000000000000006 /* LanguageCoachAppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -194,6 +208,7 @@
 			children = (
 				ACC66D9491335E2B05F47372 /* AppDependencies.swift */,
 				8C286DE5DC021A2F8EEF8D4F /* LanguageCoachApp.swift */,
+				5C4EE0000000000000000002 /* PreviewSupport.swift */,
 				1B95AE288E8EF1EAC0AF6543 /* RootTabView.swift */,
 			);
 			path = App;
@@ -352,6 +367,14 @@
 			path = Prosody;
 			sourceTree = "<group>";
 		};
+		5C4EE0000000000000000007 /* LanguageCoachAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5C4EE0000000000000000004 /* ScreenshotTests.swift */,
+			);
+			path = LanguageCoachAppUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -390,6 +413,22 @@
 			productReference = 9F51D192500F8B42AAD9D126 /* LanguageCoachAppTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		5C4EE0000000000000000008 /* LanguageCoachAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C4EE0000000000000000009 /* Build configuration list for PBXNativeTarget "LanguageCoachAppUITests" */;
+			buildPhases = (
+				5C4EE0000000000000000010 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5C4EE0000000000000000011 /* PBXTargetDependency */,
+			);
+			name = LanguageCoachAppUITests;
+			productName = LanguageCoachAppUITests;
+			productReference = 5C4EE0000000000000000006 /* LanguageCoachAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -404,6 +443,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					F78EAEA255DEE373282A704D = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 54D738FB5CD1B017D752AA47;
+					};
+					5C4EE0000000000000000008 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = 54D738FB5CD1B017D752AA47;
 					};
@@ -424,6 +467,7 @@
 			targets = (
 				54D738FB5CD1B017D752AA47 /* LanguageCoachApp */,
 				F78EAEA255DEE373282A704D /* LanguageCoachAppTests */,
+				5C4EE0000000000000000008 /* LanguageCoachAppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -456,6 +500,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				875FFBE2AE1B7C84066DC102 /* AppDependencies.swift in Sources */,
+				5C4EE0000000000000000001 /* PreviewSupport.swift in Sources */,
 				C5AA31B4E0A04F1FE2D4DEAB /* LanguageCoachApp.swift in Sources */,
 				28CF7779194839DC63F61B4D /* RootTabView.swift in Sources */,
 				12A8A0CD0D6129A53A262C57 /* AdaptiveModels.swift in Sources */,
@@ -518,6 +563,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5C4EE0000000000000000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C4EE0000000000000000003 /* ScreenshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -525,6 +578,11 @@
 			isa = PBXTargetDependency;
 			target = 54D738FB5CD1B017D752AA47 /* LanguageCoachApp */;
 			targetProxy = 125F64E625276D1A0CD92534 /* PBXContainerItemProxy */;
+		};
+		5C4EE0000000000000000011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 54D738FB5CD1B017D752AA47 /* LanguageCoachApp */;
+			targetProxy = 5C4EE0000000000000000005 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -665,6 +723,36 @@
 			};
 			name = Release;
 		};
+		5C4EE0000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoachapp.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LanguageCoachApp;
+			};
+			name = Debug;
+		};
+		5C4EE0000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.languagecoachapp.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LanguageCoachApp;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -691,6 +779,15 @@
 			buildConfigurations = (
 				E6CA7819A35A88BC2D86FCDC /* Debug */,
 				278602655514DE8B287A79EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C4EE0000000000000000009 /* Build configuration list for PBXNativeTarget "LanguageCoachAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C4EE0000000000000000012 /* Debug */,
+				5C4EE0000000000000000013 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
