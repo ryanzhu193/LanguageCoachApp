@@ -5,12 +5,12 @@ struct CoachFeedbackCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Tier 3 Fix-It Coach", systemImage: "sparkles")
+            Label("Coach", systemImage: "sparkles")
                 .font(.headline)
                 .foregroundStyle(.indigo)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Observed Issue")
+                Text("What happened")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
                 Text(feedback.observedIssue)
@@ -18,7 +18,7 @@ struct CoachFeedbackCard: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Physical Adjustment")
+                Text("Try this")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
                 Text(feedback.physicalAdjustment)
@@ -26,7 +26,7 @@ struct CoachFeedbackCard: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Minimal Pair Drill")
+                Text("Practise the difference")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
                 Text(feedback.minimalPair)

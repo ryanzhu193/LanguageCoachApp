@@ -16,7 +16,7 @@
 | Tier | Engine | Cost / Quota | When Used | Fallback Behavior |
 | --- | --- | --- | --- | --- |
 | **Tier 1** | On-device Apple Speech (`AppleSpeechEngine`) | Unlimited (\$0) | Default casual drills | Uses standard Apple Speech if on-device model is not downloaded |
-| **Tier 2** | Azure AI Speech Short Audio REST (`AzureSpeechEngine`) | 5 hr/month (300 min) free-tier cap tracked in `QuotaTracker` | On demand when user taps **Score Pronunciation** (16kHz, 16-bit mono PCM WAV, <=30s) | Gracefully falls back to Tier 1 if unconfigured, locale unsupported, cap reached, or HTTP 401/403/429/network error |
+| **Tier 2** | Azure AI Speech Short Audio REST (`AzureSpeechEngine`) | 5 hr/month (300 min) free-tier cap tracked in `QuotaTracker` | On demand when user taps **Detailed Score** (16kHz, 16-bit mono PCM WAV, <=30s) | Gracefully falls back to Tier 1 if unconfigured, locale unsupported, cap reached, or HTTP 401/403/429/network error |
 | **Tier 3** | Gemini API text coach (`GeminiCoachProvider`, default `gemini-2.5-flash`) | Free tier | **Only** when a word or phoneme scores strictly below threshold (default `< 75`) | Skips call to save quota if all items pass; shows notice if unconfigured or rate-limited |
 
 Structured Tier 3 output: `observedIssue`, `physicalAdjustment` (tongue/lip/airflow/tone contour), and `minimalPair`.

@@ -32,7 +32,7 @@ struct CharacterDiffView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Character-Level Diff")
+            Text("Your answer compared")
                 .font(.caption.bold())
                 .foregroundStyle(.secondary)
 
@@ -44,9 +44,9 @@ struct CharacterDiffView: View {
                 .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 12))
 
             HStack(spacing: 14) {
-                Label("Missing / expected", systemImage: "underline")
+                Label("Should be there", systemImage: "underline")
                     .foregroundStyle(.green)
-                Label("Extra / wrong", systemImage: "strikethrough")
+                Label("Shouldn't be there", systemImage: "strikethrough")
                     .foregroundStyle(.red)
             }
             .font(.caption2)

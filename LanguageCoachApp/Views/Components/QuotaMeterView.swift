@@ -20,7 +20,7 @@ struct QuotaMeterView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Azure Monthly Free-Tier Usage")
+                Text("Detailed scoring this month")
                     .font(.subheadline.weight(.medium))
                 Spacer()
                 Text(String(format: "%.1f / %.0f min", usedMinutes, capMinutes))
@@ -29,7 +29,7 @@ struct QuotaMeterView: View {
             }
             ProgressView(value: fraction)
                 .tint(meterColor)
-            Text("5 hours/month free-tier cap. Casual Tier 1 Apple Speech drills never use this quota.")
+            Text("Azure gives you 5 free hours a month. Quick checks never use them.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

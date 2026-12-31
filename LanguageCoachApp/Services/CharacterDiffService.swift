@@ -115,6 +115,10 @@ public enum CharacterDiffService {
             } else {
                 tags.append(.accents)
             }
+            // "madchen" for "Mädchen" is two mistakes: the umlaut and the capital.
+            if !pack.id.hasPrefix("zh"), strippedExp != strippedAct {
+                tags.append(.capitalization)
+            }
         } else {
             if pack.id.hasPrefix("zh") {
                 if containsHanzi(exp) {

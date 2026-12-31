@@ -75,7 +75,7 @@ public final class PronunciationLadderService: @unchecked Sendable {
                 pack: pack,
                 durationSeconds: durationSeconds
             )
-            let mergedNotice = "Fallback to Tier 1: \(error.localizedDescription)"
+            let mergedNotice = "Used the free quick check instead. \(error.localizedDescription)"
             assessment = PronunciationAssessmentResult(
                 tier: fallback.tier,
                 locale: fallback.locale,
@@ -98,7 +98,7 @@ public final class PronunciationLadderService: @unchecked Sendable {
             return LadderOutcome(
                 assessment: assessment,
                 coachFeedback: nil,
-                coachNotice: "All scored items met the threshold (≥ \(Int(coachThreshold))). Tier 3 coach skipped to save quota."
+                coachNotice: "Everything scored \(Int(coachThreshold)) or higher, so there was nothing to coach."
             )
         }
 
@@ -106,7 +106,7 @@ public final class PronunciationLadderService: @unchecked Sendable {
             return LadderOutcome(
                 assessment: assessment,
                 coachFeedback: nil,
-                coachNotice: "Items scored below \(Int(coachThreshold)). Add a Gemini API key in Settings to unlock Tier 3 Fix-It coaching."
+                coachNotice: "Some sounds scored below \(Int(coachThreshold)). Add a Gemini key in Settings to get tips on fixing them."
             )
         }
 
@@ -125,7 +125,7 @@ public final class PronunciationLadderService: @unchecked Sendable {
             return LadderOutcome(
                 assessment: assessment,
                 coachFeedback: nil,
-                coachNotice: "Tier 3 coach unavailable: \(error.localizedDescription)"
+                coachNotice: "Coaching isn't available right now: \(error.localizedDescription)"
             )
         }
     }

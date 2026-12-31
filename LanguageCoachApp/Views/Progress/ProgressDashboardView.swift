@@ -9,16 +9,16 @@ struct ProgressDashboardView: View {
                 if let bundle = deps.activeBundle {
                     let packId = bundle.pack.id
 
-                    Section("Active Pack") {
+                    Section("Overview") {
                         LabeledContent("Language", value: bundle.pack.displayName)
-                        LabeledContent("Cards Due (SRS)", value: "\(deps.adaptiveStore.dueCards(in: bundle).count)")
-                        LabeledContent("Total Sessions", value: "\(deps.adaptiveStore.snapshot.sessionLogs.filter { $0.packId == packId }.count)")
+                        LabeledContent("Cards to review", value: "\(deps.adaptiveStore.dueCards(in: bundle).count)")
+                        LabeledContent("Practice attempts", value: "\(deps.adaptiveStore.snapshot.sessionLogs.filter { $0.packId == packId }.count)")
                     }
 
-                    Section("Weakest Phonemes (phoneme_stats)") {
+                    Section("Sounds to work on") {
                         let stats = deps.adaptiveStore.weakPhonemes(for: packId)
                         if stats.isEmpty {
-                            Text("Complete a speaking drill to populate phoneme statistics.")
+                            Text("Your trickiest sounds will show up here after some speaking practice.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         } else {
@@ -38,10 +38,10 @@ struct ProgressDashboardView: View {
                         }
                     }
 
-                    Section("Writing Error Tags (writing_errors)") {
+                    Section("Writing mistakes") {
                         let counts = deps.adaptiveStore.errorTagCounts(for: packId)
                         if counts.isEmpty {
-                            Text("No writing or dictation mistakes logged yet.")
+                            Text("No writing mistakes yet.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         } else {
@@ -51,17 +51,17 @@ struct ProgressDashboardView: View {
                         }
                     }
 
-                    Section("Recent Sessions (session_logs)") {
+                    Section("Recent practice") {
                         let sessions = deps.adaptiveStore.recentSessions(for: packId)
                         if sessions.isEmpty {
-                            Text("No sessions logged yet.")
+                            Text("No practice yet.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         } else {
                             ForEach(sessions) { session in
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text("\(session.cardId) • \(session.mode.rawValue.capitalized)")
+                                        Text("\(bundle.cards.first { $0.id == session.cardId }?.prompt ?? session.cardId) • \(session.mode.rawValue.capitalized)")
                                             .font(.subheadline.weight(.medium))
                                         Text(session.timestamp, style: .relative)
                                             .font(.caption2)

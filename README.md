@@ -11,7 +11,7 @@ A native SwiftUI iOS/iPadOS language-learning app designed to stay strictly **$0
 
 2. **3-Tier Pronunciation Ladder (Quota-Protected)**
    - **Tier 1 (Default / Unlimited):** On-device Apple Speech (`SFSpeechRecognizer`) check — burns zero cloud quotas.
-   - **Tier 2 (On-Demand Diagnostic):** Microsoft Azure AI Speech Short Audio REST assessment (16kHz, 16-bit mono PCM WAV, max 30s) when you tap **Score Pronunciation**. Tracks monthly usage in minutes against a **5-hour/month (300 min)** free-tier display cap and falls back safely to Tier 1 if unconfigured or quota-limited.
+   - **Tier 2 (On-Demand Diagnostic):** Microsoft Azure AI Speech Short Audio REST assessment (16kHz, 16-bit mono PCM WAV, max 30s) when you tap **Detailed Score**. Tracks monthly usage in minutes against a **5-hour/month (300 min)** free-tier display cap and falls back safely to Tier 1 if unconfigured or quota-limited.
    - **Tier 3 (Targeted Fix-It Coach):** Gemini API free-tier text coach (`gemini-2.5-flash` default) called **only** when a word or phoneme scores below your configurable threshold (default `< 75`). Returns concise structured feedback: observed issue, physical adjustment, and one minimal pair.
 
 3. **Tone, Stress & Melody Check (On-Device, Free)**
@@ -53,7 +53,12 @@ To unlock Tier 2 and Tier 3:
 1. Open the app and tap the **Settings** tab.
 2. *(Optional — Tier 2)* Paste your **Azure AI Speech** Subscription Key and Region (e.g., `eastus` or `westeurope`). The app tracks your minutes against the 5-hour/month free-tier cap.
 3. *(Optional — Tier 3)* Paste your **Gemini API Key** (free tier from Google AI Studio).
-4. Tap **Save Keys to Keychain**. Keys stay on your device only.
+4. Tap **Save keys**. Keys stay on your device only.
+
+### 3. See the App Without Installing It (Optional)
+Put `[screenshots]` in a commit message on a `claude/` or `feat/` branch. GitHub runs the app in a simulated iPhone and iPad, photographs each screen, and saves the pictures in `Docs/Screenshots` on that branch.
+
+Pictures with `sample` in the name show **invented scores and coaching**, because a simulator has no learner speaking and no API keys. That sample mode only exists in Debug builds, so it is never in the app you install.
 
 ## Project Structure
 
@@ -65,6 +70,7 @@ LanguageCoachApp/
 ├── Services/         # Apple Speech, Azure REST, Gemini coach, Keychain, Quota, WAV, SRS, Diff, AdaptiveStore
 ├── Views/            # Practice, Writing (Diff + PencilKit), Progress, Settings, Components
 └── Resources/        # Assets.xcassets and bundled LanguagePacks/*.json
+LanguageCoachAppUITests/ # Walks through the app to take screenshots
 LanguageCoachAppTests/ # Unit tests for packs, diffing, SRS, WAV, quota, and ladder fallbacks
 Docs/LanguagePackSchema/ # JSON schema and future pack examples (fr-FR, ja-JP)
 ```

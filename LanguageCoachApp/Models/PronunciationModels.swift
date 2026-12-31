@@ -4,6 +4,14 @@ import Foundation
 public enum AssessmentTier: String, Codable, Sendable {
     case tier1OnDevice = "Tier 1 (On-Device Apple Speech)"
     case tier2AzureDiagnostic = "Tier 2 (Azure Speech Diagnostic)"
+
+    /// Shown to the learner. The raw values are saved in progress files, so they must not change.
+    public var displayName: String {
+        switch self {
+        case .tier1OnDevice: return "Quick check"
+        case .tier2AzureDiagnostic: return "Detailed score"
+        }
+    }
 }
 
 /// Detailed phoneme-level score (populated primarily by Tier 2 Azure Speech).

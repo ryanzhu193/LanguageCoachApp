@@ -29,7 +29,7 @@ public final class GeminiCoachProvider: CoachProvider, @unchecked Sendable {
         let apiKey = keychain.read(.geminiAPIKey)
         guard !apiKey.isEmpty else {
             throw CoachProviderError.notConfigured(
-                "Gemini API key is not set. Add it in Settings to enable Tier 3 Fix-It coaching."
+                "Gemini API key is not set. Add it in Settings to get coaching tips."
             )
         }
 

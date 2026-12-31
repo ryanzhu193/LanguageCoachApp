@@ -10,7 +10,7 @@ struct PencilCanvasView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label("Handwriting Canvas (PencilKit)", systemImage: "pencil.tip.crop.circle")
+                Label("Write by hand", systemImage: "pencil.tip.crop.circle")
                     .font(.subheadline.weight(.medium))
                 Spacer()
                 Button("Clear", role: .destructive) {
@@ -44,7 +44,7 @@ struct PencilCanvasView: View {
                     .stroke(Color.secondary.opacity(0.3), lineWidth: 1)
             )
 
-            Text("Supports Apple Pencil on iPad and finger drawing on iPhone.")
+            Text("Use an Apple Pencil or your finger.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

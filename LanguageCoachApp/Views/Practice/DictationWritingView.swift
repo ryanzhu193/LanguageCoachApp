@@ -27,7 +27,7 @@ struct DictationWritingView: View {
                     promptCard(card)
 
                     if card.romanization != nil {
-                        Toggle("Type romanization (pinyin) instead of script", isOn: $preferRomanization)
+                        Toggle("Type pinyin instead of characters", isOn: $preferRomanization)
                             .font(.subheadline)
                             .padding(.horizontal, 4)
                     }
@@ -49,7 +49,7 @@ struct DictationWritingView: View {
                         Button {
                             recordHandwritingSelfCheck(card: card, recalled: true)
                         } label: {
-                            Label("I Wrote It Correctly (Log SRS)", systemImage: "checkmark.circle.fill")
+                            Label("I wrote it correctly", systemImage: "checkmark.circle.fill")
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
@@ -58,7 +58,7 @@ struct DictationWritingView: View {
                         Button {
                             recordHandwritingSelfCheck(card: card, recalled: false)
                         } label: {
-                            Label("Needs Character Recall Practice", systemImage: "arrow.counterclockwise")
+                            Label("I need more practice", systemImage: "arrow.counterclockwise")
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
@@ -70,7 +70,7 @@ struct DictationWritingView: View {
             }
             .padding()
         }
-        .navigationTitle(bundle.pack.usesPencilCanvas ? "Dictation & Writing" : "Dictation & Spelling")
+        .navigationTitle(bundle.pack.usesPencilCanvas ? "Writing" : "Spelling")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -86,7 +86,8 @@ struct DictationWritingView: View {
         VStack(spacing: 8) {
             Text(card.translation)
                 .font(.title2.bold())
-            if let hint = card.hint {
+            // Hints often spell out the pinyin, so hold them back while pinyin is the question.
+            if let hint = card.hint, showAnswer || !preferRomanization || card.romanization == nil {
                 Text(hint)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -118,7 +119,7 @@ struct DictationWritingView: View {
             Button {
                 checkAnswer(card: card)
             } label: {
-                Text("Check Spelling & Diff")
+                Text("Check spelling")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
@@ -139,7 +140,7 @@ struct DictationWritingView: View {
                         .foregroundStyle(.green)
                 } else {
                     VStack(alignment: .trailing, spacing: 4) {
-                        Text("Logged tags:")
+                        Text("To work on:")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                         HStack(spacing: 4) {

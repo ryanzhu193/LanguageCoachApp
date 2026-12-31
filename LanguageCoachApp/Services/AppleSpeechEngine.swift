@@ -22,7 +22,7 @@ public final class AppleSpeechEngine: PronunciationEngine, @unchecked Sendable {
         let authorized = await requestAuthorization()
         guard authorized else {
             throw PronunciationEngineError.permissionDenied(
-                "Speech recognition permission is required for on-device Tier 1 checks."
+                "Speech recognition permission is needed for quick checks."
             )
         }
 
