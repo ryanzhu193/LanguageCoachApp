@@ -48,12 +48,19 @@ jobs:
             if [ "$device" = iPhone ]; then id=$(pick "iPhone 17" "iPhone"); else id=$(pick "iPad Air 11" "iPad"); fi
             xcrun simctl bootstatus "$id" -b
             xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
-            xcodebuild test-without-building \
-              -project LanguageCoachApp.xcodeproj -scheme Screenshots \
-              -destination "platform=iOS Simulator,id=$id" \
-              -derivedDataPath build/DerivedData \
-              -resultBundlePath "build/$device.xcresult" || status=1
-            python3 Scripts/collect_screenshots.py "build/$device.xcresult" "Docs/Screenshots/$device"
+            photograph() {
+              xcodebuild test-without-building \
+                -project LanguageCoachApp.xcodeproj -scheme Screenshots \
+                -destination "platform=iOS Simulator,id=$id" \
+                -derivedDataPath build/DerivedData "$@" || status=1
+            }
+            dark=LanguageCoachAppUITests/ScreenshotTests/testDarkMode
+            xcrun simctl ui "$id" appearance light
+            photograph -resultBundlePath "build/$device.xcresult" "-skip-testing:$dark"
+            xcrun simctl ui "$id" appearance dark
+            photograph -resultBundlePath "build/$device-dark.xcresult" "-only-testing:$dark"
+            python3 Scripts/collect_screenshots.py "Docs/Screenshots/$device" \
+              "build/$device.xcresult" "build/$device-dark.xcresult"
             xcrun simctl shutdown "$id"
           done
           echo "status=$status" >> "$GITHUB_ENV"

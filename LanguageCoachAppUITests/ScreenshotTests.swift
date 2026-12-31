@@ -10,12 +10,13 @@ final class ScreenshotTests: XCTestCase {
         // One missing button should not cost us the rest of the pictures.
         continueAfterFailure = true
         XCUIDevice.shared.orientation = .portrait
-        XCUIDevice.shared.appearance = .light
     }
 
     func testGerman() {
         launch("de-DE")
         snap("de-01-practice")
+        app.swipeUp()
+        snap("de-01-practice-scrolled")
         open("Speaking & Pronunciation Ladder")
         snap("de-02-speaking")
         goBack()
@@ -38,21 +39,19 @@ final class ScreenshotTests: XCTestCase {
         snap("zh-03-writing")
         drawPerson()
         snap("zh-04-handwriting")
-        app.swipeDown()
         type("你们")
         snap("zh-05-writing-mistake")
     }
 
-    func testProgressAndSettings() {
+    /// Named to run first, while there is no practice history yet.
+    func testFirstLaunch() {
         launch("de-DE")
         tab("Progress")
         snap("app-01-progress-empty")
         tab("Settings")
         snap("app-02-settings-top")
         app.swipeUp()
-        snap("app-03-settings-middle")
-        app.swipeUp()
-        snap("app-04-settings-bottom")
+        snap("app-03-settings-bottom")
     }
 
     func testSampleResultsGerman() {
@@ -60,7 +59,7 @@ final class ScreenshotTests: XCTestCase {
         showResults(name: "de")
         goBack()
         tab("Progress")
-        snap("app-05-progress-sample")
+        snap("app-04-progress-sample")
     }
 
     /// The pretend learner says "hǎo" with a high flat tone instead of a low one.
@@ -69,16 +68,19 @@ final class ScreenshotTests: XCTestCase {
         showResults(name: "zh")
     }
 
-    func testDarkModeAndLandscape() {
-        XCUIDevice.shared.appearance = .dark
+    /// The workflow switches the simulator to dark mode and then runs only this test.
+    func testDarkMode() {
         launch("zh-CN")
         snap("dark-01-practice")
         open("Dictation & Handwriting")
         snap("dark-02-writing")
-        XCUIDevice.shared.appearance = .light
+    }
+
+    func testLandscape() {
+        launch("zh-CN")
+        open("Dictation & Handwriting")
         XCUIDevice.shared.orientation = .landscapeLeft
         snap("landscape-01-writing")
-        XCUIDevice.shared.orientation = .portrait
     }
 
     // MARK: - Steps
@@ -108,8 +110,6 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Tier 2 (Azure Speech Diagnostic)"].waitForExistence(timeout: 30))
         app.swipeUp()
         snap("\(name)-11-sample-full-score")
-        app.swipeUp()
-        snap("\(name)-12-sample-coach")
     }
 
     private func open(_ title: String) {
