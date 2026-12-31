@@ -15,7 +15,7 @@ enum PreviewSupport {
     static func sampleRecording() async -> (url: URL, seconds: Double)? {
         let environment = ProcessInfo.processInfo.environment
         guard let text = environment["SAMPLE_SPOKEN_TEXT"], let locale = environment["SAMPLE_LOCALE"],
-              let audio = await ReferenceVoiceService().render(text, locale: locale),
+              let audio = await sampleVoice(text, locale: locale),
               let format = AVAudioFormat(standardFormatWithSampleRate: audio.rate, channels: 1),
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(audio.samples.count)),
               let channel = buffer.floatChannelData?[0] else { return nil }
@@ -26,6 +26,14 @@ enum PreviewSupport {
         guard let file = try? AVAudioFile(forWriting: url, settings: format.settings),
               (try? file.write(from: buffer)) != nil else { return nil }
         return (url, Double(audio.samples.count) / audio.rate)
+    }
+
+    /// The first use of a voice on a freshly started simulator can take longer than `render` waits.
+    private static func sampleVoice(_ text: String, locale: String) async -> (samples: [Float], rate: Double)? {
+        for _ in 0..<4 {
+            if let audio = await ReferenceVoiceService().render(text, locale: locale) { return audio }
+        }
+        return nil
     }
 
     /// A temporary store with a little practice history, so the Progress tab has something to show.

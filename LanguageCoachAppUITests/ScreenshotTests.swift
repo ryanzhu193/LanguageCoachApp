@@ -103,7 +103,7 @@ final class ScreenshotTests: XCTestCase {
         button("Record").tap()
         let check = button("Quick Check")
         expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: check)
-        waitForExpectations(timeout: 20)
+        waitForExpectations(timeout: 45)
 
         check.tap()
         XCTAssertTrue(app.staticTexts["Quick check"].waitForExistence(timeout: 30))

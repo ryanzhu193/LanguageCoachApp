@@ -41,7 +41,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Coaching tips with Gemini (optional)")
                 } footer: {
-                    Text("Only used when a word or sound scores below the level set here.")
+                    Text("Only used when a word or sound scores below the coaching level you set.")
                 }
 
                 Section("Coaching level and usage") {
