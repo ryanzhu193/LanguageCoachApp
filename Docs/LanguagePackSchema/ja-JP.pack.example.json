@@ -1,0 +1,21 @@
+{
+  "id": "ja-JP",
+  "displayName": "Japanese (日本語)",
+  "azureLocale": "ja-JP",
+  "supportsProsody": true,
+  "scriptType": "kana_kanji",
+  "usesPencilCanvas": true,
+  "coachSystemPrompt": "You are a concise, encouraging Japanese pronunciation coach. Focus on mora timing, pitch accent drops, tap r (ɾ), voiceless vowels, and unrounded u (ɯ). Always respond with valid JSON matching: observedIssue, physicalAdjustment, minimalPair.",
+  "targetPhonemes": [
+    "ɾ",
+    "ɯ",
+    "ɸ",
+    "ç",
+    "ɕ",
+    "tɕ",
+    "ts",
+    "ɴ",
+    "pitch_drop",
+    "geminate"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "fr-FR",
+  "displayName": "French (Français)",
+  "azureLocale": "fr-FR",
+  "supportsProsody": true,
+  "scriptType": "latin",
+  "usesPencilCanvas": false,
+  "coachSystemPrompt": "You are a concise, encouraging French pronunciation coach. Focus on nasal vowels, lip rounding, uvular r, and silent final letters. Always respond with valid JSON matching: observedIssue, physicalAdjustment, minimalPair.",
+  "targetPhonemes": [
+    "y",
+    "ø",
+    "œ",
+    "ʁ",
+    "ɑ̃",
+    "ɛ̃",
+    "ɔ̃",
+    "œ̃",
+    "ɲ",
+    "ʃ",
+    "ʒ"
+  ]
+}
