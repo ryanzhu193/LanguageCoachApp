@@ -34,6 +34,11 @@ final class CharacterDiffTests: XCTestCase {
         XCTAssertEqual(tags, [.umlauts])
     }
 
+    func testDetectsMissingCapitalAlongsideMissingUmlaut() {
+        let tags = CharacterDiffService.detectTags(expected: "Mädchen", actual: "madchen", pack: germanPack)
+        XCTAssertEqual(tags, [.umlauts, .capitalization])
+    }
+
     func testDetectsToneMarkTagInPinyin() {
         let tags = CharacterDiffService.detectTags(expected: "nǐ hǎo", actual: "ni hao", pack: mandarinPack)
         XCTAssertEqual(tags, [.toneMark])

@@ -26,9 +26,9 @@ struct SettingsView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                 } header: {
-                    Text("Tier 2: Azure AI Speech (Optional)")
+                    Text("Detailed scoring with Azure (optional)")
                 } footer: {
-                    Text("Stored on-device in the iOS Keychain — never committed to git. If blank, \"Score Pronunciation\" falls back safely to free on-device Tier 1.")
+                    Text("Your keys stay on this device. Without an Azure key, you still get the free quick check.")
                 }
 
                 Section {
@@ -39,15 +39,15 @@ struct SettingsView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                 } header: {
-                    Text("Tier 3: Gemini Fix-It Coach (Optional)")
+                    Text("Coaching tips with Gemini (optional)")
                 } footer: {
-                    Text("Called ONLY when a word or phoneme scores below the threshold below. Default model: gemini-2.5-flash (free tier).")
+                    Text("Only used when a word or sound scores below the level set here.")
                 }
 
-                Section("Coaching Threshold & Quota Guard") {
+                Section("Coaching level and usage") {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("Trigger Tier 3 Coach Below")
+                            Text("Give tips below")
                             Spacer()
                             Text("\(Int(deps.coachThreshold))/100")
                                 .monospacedDigit()
@@ -61,7 +61,7 @@ struct SettingsView: View {
                         capMinutes: deps.quotaTracker.monthlyCapMinutes
                     )
 
-                    Button("Reset Monthly Usage Counter") {
+                    Button("Reset usage counter") {
                         deps.quotaTracker.resetCurrentMonth()
                         deps.notifyCredentialsChanged()
                         statusMessage = "Monthly Azure usage counter reset to 0.0 min."
@@ -69,12 +69,12 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Button("Save Keys to Keychain") {
+                    Button("Save keys") {
                         saveKeys()
                     }
                     .font(.headline)
 
-                    Button("Clear Saved API Keys", role: .destructive) {
+                    Button("Remove saved keys", role: .destructive) {
                         deps.keychain.clearAll()
                         azureKey = ""
                         azureRegion = ""
@@ -111,8 +111,8 @@ struct SettingsView: View {
                     Text("Save the file to iCloud Drive or AirDrop it, then restore it on your other device. Restoring adds to the progress already there. API keys are never included, so enter those on each device.")
                 }
 
-                Section("Adaptive Data") {
-                    Button("Reset Local Learning History", role: .destructive) {
+                Section("Learning history") {
+                    Button("Erase learning history", role: .destructive) {
                         showResetConfirm = true
                     }
                 }
@@ -126,13 +126,13 @@ struct SettingsView: View {
                 Text(restoreResult)
             }
             .confirmationDialog(
-                "Reset all local phoneme stats, writing errors, SRS schedules, and session logs?",
+                "Erase all progress, mistakes and review dates on this device?",
                 isPresented: $showResetConfirm,
                 titleVisibility: .visible
             ) {
                 Button("Reset Everything", role: .destructive) {
                     deps.adaptiveStore.resetAllData()
-                    statusMessage = "Cleared local AdaptiveStore history."
+                    statusMessage = "Learning history erased."
                 }
                 Button("Cancel", role: .cancel) {}
             }

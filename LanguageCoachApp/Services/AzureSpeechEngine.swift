@@ -36,13 +36,13 @@ public final class AzureSpeechEngine: PronunciationEngine, @unchecked Sendable {
 
         guard !apiKey.isEmpty, !region.isEmpty else {
             throw PronunciationEngineError.notConfigured(
-                "Azure Speech key or region is not set. Add them in Settings or continue using free Tier 1."
+                "Azure Speech key or region is not set. Add them in Settings to get detailed scores."
             )
         }
 
         guard let azureLocale = pack.azureLocale, !azureLocale.isEmpty else {
             throw PronunciationEngineError.localeUnsupported(
-                "\(pack.displayName) does not specify an azureLocale; using Tier 1 instead."
+                "\(pack.displayName) has no detailed scoring yet."
             )
         }
 
@@ -55,7 +55,7 @@ public final class AzureSpeechEngine: PronunciationEngine, @unchecked Sendable {
 
         guard quotaTracker.canConsume(durationSeconds: durationSeconds) else {
             throw PronunciationEngineError.quotaExceeded(
-                "Monthly free-tier cap (\(Int(quotaTracker.monthlyCapMinutes)) min) reached. Falling back to Tier 1."
+                "This month's \(Int(quotaTracker.monthlyCapMinutes)) free minutes are used up."
             )
         }
 

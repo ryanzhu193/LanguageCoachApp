@@ -54,7 +54,7 @@ struct SpeakingDrillView: View {
             }
             .padding()
         }
-        .navigationTitle("Speaking Drill")
+        .navigationTitle("Speaking")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -126,7 +126,7 @@ struct SpeakingDrillView: View {
                     Text(
                         deps.recorder.isRecording
                             ? String(format: "Stop (%.1fs / 30s)", deps.recorder.elapsedSeconds)
-                            : "Record Audio (16kHz WAV)"
+                            : "Record"
                     )
                     .font(.headline)
                 }
@@ -142,9 +142,9 @@ struct SpeakingDrillView: View {
                     Task { await runTier1(card: card) }
                 } label: {
                     VStack(spacing: 2) {
-                        Text("Check On-Device")
+                        Text("Quick Check")
                             .font(.subheadline.weight(.semibold))
-                        Text("Tier 1 • Unlimited")
+                        Text("Free, no limit")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -158,9 +158,9 @@ struct SpeakingDrillView: View {
                     Task { await runTier2(card: card) }
                 } label: {
                     VStack(spacing: 2) {
-                        Text("Score Pronunciation")
+                        Text("Detailed Score")
                             .font(.subheadline.weight(.semibold))
-                        Text(deps.isAzureConfigured ? "Tier 2 • Azure" : "Fallback → Tier 1")
+                        Text(deps.isAzureConfigured ? "Uses Azure minutes" : "Needs an Azure key")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -183,7 +183,7 @@ struct SpeakingDrillView: View {
         let result = outcome.assessment
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(result.tier.rawValue)
+                Text(result.tier.displayName)
                     .font(.caption.bold())
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
@@ -201,7 +201,7 @@ struct SpeakingDrillView: View {
                     ScoreBadgeView(label: "Fluency", score: fluency)
                 }
                 if let prosody = result.prosodyScore {
-                    ScoreBadgeView(label: "Prosody", score: prosody)
+                    ScoreBadgeView(label: "Melody", score: prosody)
                 }
             }
 
@@ -223,7 +223,7 @@ struct SpeakingDrillView: View {
 
             if !result.words.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Word & Phoneme Breakdown")
+                    Text("Word by word")
                         .font(.caption.bold())
                         .foregroundStyle(.secondary)
                     ForEach(result.words) { word in

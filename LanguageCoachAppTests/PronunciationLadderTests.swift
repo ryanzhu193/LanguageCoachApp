@@ -28,7 +28,7 @@ final class PronunciationLadderTests: XCTestCase {
         )
 
         XCTAssertEqual(outcome.assessment.tier, .tier1OnDevice)
-        XCTAssertTrue(outcome.assessment.notice?.contains("Fallback") == true)
+        XCTAssertTrue(outcome.assessment.notice?.contains("quick check instead") == true)
         XCTAssertNil(outcome.coachFeedback)
         XCTAssertEqual(coach.callCount, 0)
     }

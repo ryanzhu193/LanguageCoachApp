@@ -16,9 +16,9 @@ struct PracticeHomeView: View {
                     languagePickerSection
 
                     if let bundle = deps.activeBundle {
-                        packOverviewSection(bundle)
                         drillsSection(bundle)
                         deckPreviewSection(bundle)
+                        technicalDetailsSection(bundle)
                     }
                 }
             }
@@ -28,8 +28,8 @@ struct PracticeHomeView: View {
 
     private var languagePickerSection: some View {
         @Bindable var bindableDeps = deps
-        return Section("Language Pack") {
-            Picker("Active Language", selection: $bindableDeps.selectedPackId) {
+        return Section("Language") {
+            Picker("I'm learning", selection: $bindableDeps.selectedPackId) {
                 ForEach(deps.packs) { bundle in
                     Text(bundle.pack.displayName).tag(bundle.pack.id)
                 }
@@ -38,34 +38,28 @@ struct PracticeHomeView: View {
         }
     }
 
-    private func packOverviewSection(_ bundle: LanguagePackBundle) -> some View {
-        let dueCount = deps.adaptiveStore.dueCards(in: bundle).count
-        return Section("Pack Capabilities") {
-            LabeledContent("Locale / ID", value: bundle.pack.id)
-            LabeledContent("Script", value: bundle.pack.scriptType)
-            LabeledContent("Azure Tier 2", value: bundle.pack.supportsAzureAssessment ? "Supported" : "Tier 1 only")
-            LabeledContent("Prosody Scoring", value: bundle.pack.supportsProsody ? "Enabled" : "Off")
-            LabeledContent("PencilKit Canvas", value: bundle.pack.usesPencilCanvas ? "Enabled" : "Off")
-            LabeledContent("Cards Due (SRS)", value: "\(dueCount) / \(bundle.cards.count)")
-
-            QuotaMeterView(
-                usedMinutes: deps.quotaTracker.usedMinutes(),
-                capMinutes: deps.quotaTracker.monthlyCapMinutes
-            )
-            .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+    private func technicalDetailsSection(_ bundle: LanguagePackBundle) -> some View {
+        Section {
+            DisclosureGroup("Technical details") {
+                LabeledContent("Language code", value: bundle.pack.id)
+                LabeledContent("Script", value: bundle.pack.scriptType)
+                LabeledContent("Azure scoring", value: bundle.pack.supportsAzureAssessment ? "Supported" : "Off")
+                LabeledContent("Azure melody scoring", value: bundle.pack.supportsProsody ? "Enabled" : "Off")
+                LabeledContent("Handwriting", value: bundle.pack.usesPencilCanvas ? "Enabled" : "Off")
+            }
         }
     }
 
     private func drillsSection(_ bundle: LanguagePackBundle) -> some View {
-        Section("Practice Modes") {
+        Section("Practice") {
             NavigationLink {
                 SpeakingDrillView(bundle: bundle)
             } label: {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Speaking & Pronunciation Ladder")
+                        Text("Speaking")
                             .font(.headline)
-                        Text("Tier 1 on-device • Tier 2 Azure • Tier 3 Gemini Fix-It")
+                        Text("Record yourself and see what to improve")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -80,12 +74,12 @@ struct PracticeHomeView: View {
             } label: {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(bundle.pack.usesPencilCanvas ? "Dictation & Handwriting" : "Dictation & Spelling")
+                        Text(bundle.pack.usesPencilCanvas ? "Writing" : "Spelling")
                             .font(.headline)
                         Text(
                             bundle.pack.usesPencilCanvas
-                                ? "Character diff + PencilKit canvas"
-                                : "Character-level diff + error tagging"
+                                ? "Type or write the characters"
+                                : "Type the word and check it"
                         )
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -99,7 +93,7 @@ struct PracticeHomeView: View {
     }
 
     private func deckPreviewSection(_ bundle: LanguagePackBundle) -> some View {
-        Section("Seed Deck (\(bundle.cards.count) cards)") {
+        Section("Cards (\(deps.adaptiveStore.dueCards(in: bundle).count) of \(bundle.cards.count) to review)") {
             ForEach(bundle.cards.prefix(5)) { card in
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {

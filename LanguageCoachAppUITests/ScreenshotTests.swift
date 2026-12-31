@@ -17,11 +17,11 @@ final class ScreenshotTests: XCTestCase {
         snap("de-01-practice")
         app.swipeUp()
         snap("de-01-practice-scrolled")
-        open("Speaking & Pronunciation Ladder")
+        open("Speaking")
         snap("de-02-speaking")
         goBack()
 
-        open("Dictation & Spelling")
+        open("Spelling")
         snap("de-03-writing")
         app.buttons["Next Card"].tap()
         type("madchen")
@@ -31,14 +31,17 @@ final class ScreenshotTests: XCTestCase {
     func testMandarin() {
         launch("zh-CN")
         snap("zh-01-practice")
-        open("Speaking & Pronunciation Ladder")
+        open("Speaking")
         snap("zh-02-speaking")
         goBack()
 
-        open("Dictation & Handwriting")
+        open("Writing")
         snap("zh-03-writing")
         drawPerson()
         snap("zh-04-handwriting")
+        app.switches.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        snap("zh-04b-pinyin-hides-hint")
+        app.switches.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         type("你们")
         snap("zh-05-writing-mistake")
     }
@@ -72,13 +75,13 @@ final class ScreenshotTests: XCTestCase {
     func testDarkMode() {
         launch("zh-CN")
         snap("dark-01-practice")
-        open("Dictation & Handwriting")
+        open("Writing")
         snap("dark-02-writing")
     }
 
     func testLandscape() {
         launch("zh-CN")
-        open("Dictation & Handwriting")
+        open("Writing")
         XCUIDevice.shared.orientation = .landscapeLeft
         snap("landscape-01-writing")
     }
@@ -96,18 +99,18 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private func showResults(name: String) {
-        open("Speaking & Pronunciation Ladder")
-        button("Record Audio").tap()
-        let check = button("Check On-Device")
+        open("Speaking")
+        button("Record").tap()
+        let check = button("Quick Check")
         expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: check)
         waitForExpectations(timeout: 20)
 
         check.tap()
-        XCTAssertTrue(app.staticTexts["Tier 1 (On-Device Apple Speech)"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["Quick check"].waitForExistence(timeout: 30))
         snap("\(name)-10-sample-free-check")
 
-        button("Score Pronunciation").tap()
-        XCTAssertTrue(app.staticTexts["Tier 2 (Azure Speech Diagnostic)"].waitForExistence(timeout: 30))
+        button("Detailed Score").tap()
+        XCTAssertTrue(app.staticTexts["Detailed score"].waitForExistence(timeout: 30))
         app.swipeUp()
         snap("\(name)-11-sample-full-score")
     }
@@ -134,13 +137,13 @@ final class ScreenshotTests: XCTestCase {
         let field = app.textFields["Type what you recall…"]
         field.tap()
         field.typeText(text + "\n")
-        app.buttons["Check Spelling & Diff"].tap()
-        XCTAssertTrue(app.staticTexts["Character-Level Diff"].waitForExistence(timeout: 10))
+        app.buttons["Check spelling"].tap()
+        XCTAssertTrue(app.staticTexts["Your answer compared"].waitForExistence(timeout: 10))
     }
 
     /// Two strokes of 人 with a finger, to check that the canvas takes ink inside a scrolling page.
     private func drawPerson() {
-        let caption = app.staticTexts["Supports Apple Pencil on iPad and finger drawing on iPhone."]
+        let caption = app.staticTexts["Use an Apple Pencil or your finger."]
         reveal(caption)
         let origin = app.coordinate(withNormalizedOffset: .zero)
         func point(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
