@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(AppDependencies.self) private var deps
@@ -8,6 +9,9 @@ struct SettingsView: View {
     @State private var geminiKey = ""
     @State private var statusMessage: String?
     @State private var showResetConfirm = false
+    @State private var showBackupPicker = false
+    @State private var showRestoreResult = false
+    @State private var restoreResult = ""
 
     var body: some View {
         @Bindable var bindableDeps = deps
@@ -88,6 +92,25 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    ShareLink(
+                        item: ProgressBackupExport(progress: deps.adaptiveStore.snapshot),
+                        preview: SharePreview("Language Coach backup")
+                    ) {
+                        Label("Save or Send Backup", systemImage: "square.and.arrow.up")
+                    }
+
+                    Button {
+                        showBackupPicker = true
+                    } label: {
+                        Label("Restore from Backup", systemImage: "square.and.arrow.down")
+                    }
+                } header: {
+                    Text("Backup & Transfer")
+                } footer: {
+                    Text("Save the file to iCloud Drive or AirDrop it, then restore it on your other device. Restoring adds to the progress already there. API keys are never included, so enter those on each device.")
+                }
+
                 Section("Adaptive Data") {
                     Button("Reset Local Learning History", role: .destructive) {
                         showResetConfirm = true
@@ -96,6 +119,12 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .onAppear(perform: loadKeys)
+            .fileImporter(isPresented: $showBackupPicker, allowedContentTypes: [.json], onCompletion: restoreBackup)
+            .alert("Restore from Backup", isPresented: $showRestoreResult) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(restoreResult)
+            }
             .confirmationDialog(
                 "Reset all local phoneme stats, writing errors, SRS schedules, and session logs?",
                 isPresented: $showResetConfirm,
@@ -107,6 +136,24 @@ struct SettingsView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             }
+        }
+    }
+
+    private func restoreBackup(_ selection: Result<URL, Error>) {
+        Task {
+            do {
+                let url = try selection.get()
+                // Off the main thread: a file in iCloud Drive may still need to download.
+                let backup = try await Task.detached { try ProgressBackup.read(from: url) }.value
+                let added = try deps.adaptiveStore.restore(backup)
+                let date = backup.createdAt.formatted(date: .abbreviated, time: .shortened)
+                restoreResult = added == 0
+                    ? "Restored the backup from \(date). It had no practice sessions that weren't already here."
+                    : "Restored the backup from \(date). Practice sessions added: \(added)."
+            } catch {
+                restoreResult = error.localizedDescription
+            }
+            showRestoreResult = true
         }
     }
 

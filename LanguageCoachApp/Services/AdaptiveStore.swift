@@ -163,6 +163,17 @@ public final class AdaptiveStore {
         persist()
     }
 
+    /// Merges a backup into this device's progress. Returns how many practice sessions were new here.
+    @discardableResult
+    public func restore(_ backup: ProgressBackup) throws -> Int {
+        let merged = snapshot.merging(backup.progress)
+        let added = merged.sessionLogs.count - snapshot.sessionLogs.count
+        // Save first, so a failed save is reported instead of vanishing at the next launch.
+        try write(merged)
+        snapshot = merged
+        return added
+    }
+
     // MARK: - Internal helpers
 
     private func upsertPhonemeStat(packId: String, phoneme: String, score: Double) {
@@ -200,13 +211,16 @@ public final class AdaptiveStore {
 
     private func persist() {
         do {
-            let directory = fileURL.deletingLastPathComponent()
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            let data = try encoder.encode(snapshot)
-            try data.write(to: fileURL, options: .atomic)
+            try write(snapshot)
         } catch {
             // Non-fatal in UI scaffold; keep in-memory state valid.
         }
+    }
+
+    private func write(_ snapshot: AdaptiveSnapshot) throws {
+        let directory = fileURL.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try encoder.encode(snapshot).write(to: fileURL, options: .atomic)
     }
 
     private static func load(from url: URL, decoder: JSONDecoder) -> AdaptiveSnapshot {
