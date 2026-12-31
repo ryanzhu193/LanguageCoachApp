@@ -26,7 +26,12 @@ A native SwiftUI iOS/iPadOS language-learning app designed to stay strictly **$0
    - Inline character-level diff view for typing/dictation drills.
    - iPad **PencilKit** handwriting canvas enabled automatically whenever a pack sets `"usesPencilCanvas": true` (such as Mandarin Hanzi).
 
-5. **Security First**
+5. **Backup & Transfer Between Devices**
+   - **Settings → Save or Send Backup** makes one file with your learning progress. Save it to iCloud Drive or AirDrop it.
+   - **Settings → Restore from Backup** on the other device merges it with the progress already there. Restoring the same file twice is harmless.
+   - Progress does not sync by itself: make a fresh backup when you switch devices. API keys are never in the file.
+
+6. **Security First**
    - Zero hardcoded API keys or secrets in this repository.
    - Keys are entered on-device inside the **Settings** tab and stored in the **iOS Keychain**.
 
