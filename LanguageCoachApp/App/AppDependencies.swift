@@ -32,6 +32,7 @@ public final class AppDependencies {
     public let azureSpeechEngine: AzureSpeechEngine
     public let geminiCoachProvider: GeminiCoachProvider
     public let ladder: PronunciationLadderService
+    public let prosodyCoach: ProsodyCoach
 
     /// Bumped whenever the user saves/clears keys so SwiftUI views refresh status indicators.
     public var credentialsVersion: Int = 0
@@ -66,6 +67,7 @@ public final class AppDependencies {
         let tier2 = AzureSpeechEngine(keychain: keychain, quotaTracker: quotaTracker)
         let coach = GeminiCoachProvider(keychain: keychain)
 
+        self.prosodyCoach = ProsodyCoach()
         self.appleSpeechEngine = tier1
         self.azureSpeechEngine = tier2
         self.geminiCoachProvider = coach

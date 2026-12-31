@@ -3,6 +3,7 @@
   "displayName": "Mandarin Chinese (中文)",
   "azureLocale": "zh-CN",
   "supportsProsody": true,
+  "prosodyMode": "tones",
   "scriptType": "hanzi",
   "usesPencilCanvas": true,
   "coachSystemPrompt": "You are a concise, encouraging Mandarin Chinese pronunciation coach. Focus on pitch/tone contours (tones 1-4 and neutral), tongue retroflex vs. alveolo-palatal position, lip rounding, and aspiration. Never write long essays. Always respond with valid JSON matching the requested schema: observedIssue, physicalAdjustment, minimalPair.",

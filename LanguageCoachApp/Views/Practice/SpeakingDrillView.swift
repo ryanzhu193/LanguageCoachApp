@@ -8,6 +8,7 @@ struct SpeakingDrillView: View {
     @State private var currentIndex = 0
     @State private var isAssessing = false
     @State private var outcome: LadderOutcome?
+    @State private var prosody: ProsodyReport?
     @State private var errorMessage: String?
 
     private var activeCard: DeckCard? {
@@ -31,6 +32,14 @@ struct SpeakingDrillView: View {
                             .background(Color.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                     }
 
+                    if let prosody, let mode = bundle.pack.prosodyMode {
+                        ProsodyCard(
+                            report: prosody,
+                            mode: mode,
+                            wordsMissed: (outcome?.assessment.overallScore ?? 100) < 50
+                        )
+                    }
+
                     if let outcome {
                         assessmentResults(outcome)
                     }
@@ -52,7 +61,7 @@ struct SpeakingDrillView: View {
                 Button("Next Card") {
                     advanceCard()
                 }
-                .disabled(bundle.cards.count <= 1)
+                .disabled(bundle.cards.count <= 1 || isAssessing)
             }
         }
     }
@@ -80,6 +89,13 @@ struct SpeakingDrillView: View {
                     .multilineTextAlignment(.center)
                     .padding(.top, 4)
             }
+            Button {
+                deps.prosodyCoach.referenceVoice.speak(card.prompt, locale: bundle.pack.id)
+            } label: {
+                Label("Hear It", systemImage: "speaker.wave.2.fill")
+            }
+            .buttonStyle(.bordered)
+            .disabled(deps.recorder.isRecording)
         }
         .frame(maxWidth: .infinity)
         .padding()
@@ -94,7 +110,9 @@ struct SpeakingDrillView: View {
                         deps.recorder.stopRecording()
                     } else {
                         outcome = nil
+                        prosody = nil
                         errorMessage = nil
+                        deps.prosodyCoach.referenceVoice.stop()
                         await deps.recorder.startRecording()
                         if let recorderError = deps.recorder.lastError {
                             errorMessage = recorderError
@@ -264,6 +282,10 @@ struct SpeakingDrillView: View {
         errorMessage = nil
         defer { isAssessing = false }
 
+        // Pitch analysis is free and local, so it still helps when word recognition fails.
+        let melody = await deps.prosodyCoach.assess(audioURL: url, card: card, pack: bundle.pack)
+        prosody = melody
+
         do {
             let result = try await deps.ladder.runTier1Check(
                 audioURL: url,
@@ -272,7 +294,7 @@ struct SpeakingDrillView: View {
                 durationSeconds: deps.recorder.lastDurationSeconds
             )
             outcome = result
-            deps.adaptiveStore.recordPronunciation(pack: bundle.pack, card: card, result: result.assessment)
+            deps.adaptiveStore.recordPronunciation(pack: bundle.pack, card: card, result: result.assessment, prosody: melody)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -284,6 +306,10 @@ struct SpeakingDrillView: View {
         errorMessage = nil
         defer { isAssessing = false }
 
+        // Pitch analysis is free and local, so it still helps when word recognition fails.
+        let melody = await deps.prosodyCoach.assess(audioURL: url, card: card, pack: bundle.pack)
+        prosody = melody
+
         do {
             let result = try await deps.ladder.runTier2Diagnostic(
                 audioURL: url,
@@ -293,7 +319,7 @@ struct SpeakingDrillView: View {
                 coachThreshold: deps.coachThreshold
             )
             outcome = result
-            deps.adaptiveStore.recordPronunciation(pack: bundle.pack, card: card, result: result.assessment)
+            deps.adaptiveStore.recordPronunciation(pack: bundle.pack, card: card, result: result.assessment, prosody: melody)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -302,7 +328,9 @@ struct SpeakingDrillView: View {
     private func advanceCard() {
         currentIndex = (currentIndex + 1) % max(1, bundle.cards.count)
         outcome = nil
+        prosody = nil
         errorMessage = nil
+        deps.prosodyCoach.referenceVoice.stop()
         deps.recorder.clearRecording()
     }
 }

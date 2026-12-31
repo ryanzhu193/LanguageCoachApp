@@ -31,6 +31,11 @@
       "type": "boolean",
       "description": "Whether Tier 2 Azure assessment should request prosody scoring (pitch/tone/rhythm)."
     },
+    "prosodyMode": {
+      "type": "string",
+      "enum": ["tones", "stress"],
+      "description": "Optional on-device melody check. 'tones' reads expected Mandarin tones from each card's romanization; 'stress' reads each card's syllables and melody. Omit to turn it off."
+    },
     "scriptType": {
       "type": "string",
       "description": "Writing system identifier (e.g., latin, hanzi, kana_kanji, cyrillic, arabic, hangul)."

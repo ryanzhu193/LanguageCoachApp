@@ -20,6 +20,11 @@ public struct DeckCard: Codable, Identifiable, Hashable, Sendable {
     public let focusPhonemes: [String]
     public let writingTags: [WritingErrorTag]
     public let hint: String?
+    /// Spoken syllables in dictionary style: `-` splits syllables, `'` comes before the stressed one,
+    /// e.g. "Ent-'schul-di-gung". Two marks in one word mean either stress is correct.
+    public let syllables: String?
+    /// Expected sentence melody, only for cards where one melody is clearly right.
+    public let melody: SentenceMelody?
 
     public init(
         id: String,
@@ -28,7 +33,9 @@ public struct DeckCard: Codable, Identifiable, Hashable, Sendable {
         translation: String,
         focusPhonemes: [String] = [],
         writingTags: [WritingErrorTag] = [],
-        hint: String? = nil
+        hint: String? = nil,
+        syllables: String? = nil,
+        melody: SentenceMelody? = nil
     ) {
         self.id = id
         self.prompt = prompt
@@ -37,6 +44,8 @@ public struct DeckCard: Codable, Identifiable, Hashable, Sendable {
         self.focusPhonemes = focusPhonemes
         self.writingTags = writingTags
         self.hint = hint
+        self.syllables = syllables
+        self.melody = melody
     }
 
     /// Best text for typing/dictation comparison (uses romanization if present and requested).
