@@ -21,7 +21,7 @@ final class LiveAudio: @unchecked Sendable {
     /// `onChunk` runs on an audio thread with about a tenth of a second of sound.
     func start(onChunk: @escaping @Sendable (Data) -> Void, onQuiet: @escaping @Sendable () -> Void) throws {
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetooth])
+        try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetoothHFP])
         try session.setActive(true)
 
         lock.withLock { self.onQuiet = onQuiet }
