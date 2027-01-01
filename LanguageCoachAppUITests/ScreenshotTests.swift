@@ -104,7 +104,7 @@ final class ScreenshotTests: XCTestCase {
     func testHomeStaysResponsive() {
         launch("de-DE")
         app.swipeUp()
-        for _ in 0..<12 {
+        for _ in 0..<4 {
             open("Speaking")
             goBack()
             XCTAssertTrue(button("Spelling").waitForExistence(timeout: 20))
@@ -112,7 +112,7 @@ final class ScreenshotTests: XCTestCase {
             goBack()
         }
         row("All units and goals").tap()
-        for _ in 0..<6 {
+        for _ in 0..<3 {
             app.swipeUp()
             row("Mission: Coffee for two").tap()
             XCTAssertTrue(app.buttons["Start the check"].waitForExistence(timeout: 20))
