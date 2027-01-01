@@ -106,6 +106,7 @@ public struct Course: Sendable {
     }
 
     public func goal(_ id: String) -> CourseGoal? { goalsById[id] }
+    public func unit(_ number: Int) -> CourseUnit? { units.first { $0.unit == number } }
 
     /// Every goal that has to come before this one, directly or not.
     public func prerequisites(of id: String) -> Set<String> {

@@ -40,6 +40,7 @@ struct LiveConversationView: View {
         .safeAreaInset(edge: .bottom) { if live.phase == .listening || live.phase == .speaking { controls } }
         .navigationTitle(scenario.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear(perform: showSampleIfNeeded)
         .onDisappear { live.stop() }
         .onChange(of: scenePhase) { if scenePhase == .background { live.stop() } }

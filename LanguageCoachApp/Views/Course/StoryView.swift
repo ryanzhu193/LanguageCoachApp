@@ -41,6 +41,7 @@ struct StoryView: View {
         }
         .navigationTitle("Story")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onDisappear { voice.stop() }
     }
 

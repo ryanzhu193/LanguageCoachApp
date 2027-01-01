@@ -115,7 +115,8 @@ struct ExerciseView: View {
         let words = GermanText.words(phrase.text)
         let taught = Set(course.goal(exercise.goalId)?.words.flatMap(\.forms) ?? [])
         let once = words.filter { word in phrase.text.components(separatedBy: word).count == 2 }
-        let best = once.filter { taught.contains($0.lowercased()) }
+        // Not the first word: it gives the least to go on, and is often just a greeting.
+        let best = once.filter { taught.contains($0.lowercased()) && $0 != words.first }
         return (best.isEmpty ? once : best).max { $0.count < $1.count } ?? words.last ?? phrase.text
     }
 

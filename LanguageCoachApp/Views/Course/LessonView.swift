@@ -29,6 +29,7 @@ struct LessonView: View {
         }
         .navigationTitle("Lesson")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear(perform: begin)
         .onDisappear { voice.stop() }
     }
@@ -185,7 +186,6 @@ struct SceneView: View {
 /// The exchange that ends each lesson: with the app's voice, or live with the AI when there's a key.
 struct LessonConversationView: View {
     @Environment(AppDependencies.self) private var deps
-    @AppStorage("live_correction_style") private var correctionStyle = CorrectionStyle.balanced
 
     let goal: CourseGoal
     let course: Course
@@ -198,7 +198,6 @@ struct LessonConversationView: View {
     @State private var heard: String?
     @State private var misses = 0
     @State private var showsLine = false
-    @State private var isLive = false
 
     private var lines: [CourseLine] { goal.scene.lines }
     private var current: CourseLine? { lines.indices.contains(position) ? lines[position] : nil }
@@ -208,7 +207,7 @@ struct LessonConversationView: View {
             Text("Your turn to talk").font(.title2.bold())
             Text(goal.speakingTask).foregroundStyle(.secondary)
             if deps.isGeminiConfigured && !speakingIsOff {
-                Button { isLive = true } label: {
+                NavigationLink(value: PracticeRoute.goalChat(goalId: goal.id)) {
                     Label("Have this conversation live with the AI", systemImage: "bubble.left.and.bubble.right.fill")
                 }
                 .buttonStyle(.bordered)
@@ -222,9 +221,6 @@ struct LessonConversationView: View {
             WideButton(title: current == nil ? "Finish" : "Skip to the end", action: onContinue)
         }
         .onAppear(perform: playPartner)
-        .navigationDestination(isPresented: $isLive) {
-            LiveConversationView(scenario: .goal(goal, course: course, style: correctionStyle), course: course)
-        }
     }
 
     @ViewBuilder private func turn(_ line: CourseLine) -> some View {

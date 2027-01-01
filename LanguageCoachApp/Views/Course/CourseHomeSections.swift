@@ -3,31 +3,23 @@ import SwiftUI
 /// The course part of the home screen: what to do next, live conversation, and the whole map.
 struct CourseHomeSections: View {
     @Environment(AppDependencies.self) private var deps
-    @AppStorage("live_correction_style") private var correctionStyle = CorrectionStyle.balanced
 
     let course: Course
-    let pack: LanguagePack
 
     private var progress: CourseProgress { deps.adaptiveStore.courseProgress(for: course.packId) }
 
     var body: some View {
         Section("Your course") {
             nextStep
-            NavigationLink {
-                CourseMapView(course: course, pack: pack)
-            } label: {
+            NavigationLink(value: PracticeRoute.courseMap) {
                 Label("All units and goals", systemImage: "map")
             }
         }
         Section {
-            NavigationLink {
-                LiveConversationView(scenario: .freeChat(course: course, progress: progress, style: correctionStyle), course: course)
-            } label: {
+            NavigationLink(value: PracticeRoute.freeChat) {
                 row("Chat with Lena", "A spoken conversation at your level", "bubble.left.and.bubble.right.fill", .purple)
             }
-            NavigationLink {
-                LiveConversationView(scenario: .mistakeTest(course: course), course: course)
-            } label: {
+            NavigationLink(value: PracticeRoute.mistakeTest) {
                 row("Test the AI's ear", "See how many mistakes it notices", "ear.fill", .orange)
             }
         } header: {
@@ -40,20 +32,18 @@ struct CourseHomeSections: View {
     @ViewBuilder private var nextStep: some View {
         switch CoursePlanner.next(course: course, progress: progress) {
         case .lesson(let plan):
-            NavigationLink {
-                LessonView(course: course, pack: pack, goalId: plan.goalId)
-            } label: {
+            NavigationLink(value: PracticeRoute.lesson(goalId: plan.goalId)) {
                 row("Next lesson", "\(course.goal(plan.goalId)?.can.sentenceCased ?? "")\n\(plan.reason)", "play.circle.fill", .blue)
             }
         case .story(let number):
-            if let unit = course.units.first(where: { $0.unit == number }) {
-                NavigationLink { StoryView(unit: unit, pack: pack) } label: {
+            if let unit = course.unit(number) {
+                NavigationLink(value: PracticeRoute.story(unit: unit.unit)) {
                     row("Read: \(unit.story.titleTranslation)", "A short story with what you've learned in this unit", "book.fill", .blue)
                 }
             }
         case .mission(let number):
-            if let unit = course.units.first(where: { $0.unit == number }) {
-                NavigationLink { MissionView(unit: unit, course: course, pack: pack) } label: {
+            if let unit = course.unit(number) {
+                NavigationLink(value: PracticeRoute.mission(unit: unit.unit)) {
                     row("Mission: \(unit.mission.title)", unit.mission.problem, "flag.checkered", .blue)
                 }
             }
@@ -82,7 +72,6 @@ struct CourseMapView: View {
     @Environment(AppDependencies.self) private var deps
 
     let course: Course
-    let pack: LanguagePack
 
     private var progress: CourseProgress { deps.adaptiveStore.courseProgress(for: course.packId) }
 
@@ -91,9 +80,7 @@ struct CourseMapView: View {
             Section {
                 ForEach(unit.goals) { goal in
                     let canStart = course.prerequisites(of: goal.id).allSatisfy { CoursePlanner.isOpen($0, course, progress) }
-                    NavigationLink {
-                        LessonView(course: course, pack: pack, goalId: goal.id)
-                    } label: {
+                    NavigationLink(value: PracticeRoute.lesson(goalId: goal.id)) {
                         Label {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(goal.can.sentenceCased)
@@ -105,10 +92,10 @@ struct CourseMapView: View {
                     }
                     .disabled(!canStart)
                 }
-                NavigationLink { StoryView(unit: unit, pack: pack) } label: {
+                NavigationLink(value: PracticeRoute.story(unit: unit.unit)) {
                     Label("Story: \(unit.story.titleTranslation)", systemImage: progress.readStories.contains(unit.unit) ? "book.closed.fill" : "book")
                 }
-                NavigationLink { MissionView(unit: unit, course: course, pack: pack) } label: {
+                NavigationLink(value: PracticeRoute.mission(unit: unit.unit)) {
                     let passed = progress.passedMissions.contains(unit.unit)
                     Label("Mission: \(unit.mission.title)", systemImage: passed ? "checkmark.seal.fill" : "flag.checkered")
                 }

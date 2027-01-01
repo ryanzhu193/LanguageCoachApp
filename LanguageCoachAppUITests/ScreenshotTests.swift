@@ -100,6 +100,19 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    /// Going back to the home screen once froze the app on iPad.
+    func testHomeStaysResponsive() {
+        launch("de-DE")
+        app.swipeUp()
+        for _ in 0..<12 {
+            open("Speaking")
+            goBack()
+            XCTAssertTrue(app.staticTexts["Spelling"].waitForExistence(timeout: 20))
+            open("Spelling")
+            goBack()
+        }
+    }
+
     /// The workflow switches the simulator to dark mode and then runs only this test.
     func testDarkMode() {
         launch("zh-CN")

@@ -3,7 +3,6 @@ import SwiftUI
 /// Ends a unit, or skips it: one sentence from memory for each goal, then the real conversation.
 struct MissionView: View {
     @Environment(AppDependencies.self) private var deps
-    @AppStorage("live_correction_style") private var correctionStyle = CorrectionStyle.balanced
 
     let unit: CourseUnit
     let course: Course
@@ -36,6 +35,7 @@ struct MissionView: View {
         }
         .navigationTitle("Mission")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onDisappear { voice.stop() }
     }
 
@@ -73,9 +73,7 @@ struct MissionView: View {
             Text("Check passed").font(.title.bold())
             Text("Unit \(unit.unit) is done. Now try the real thing: \(unit.mission.problem)")
             if deps.isGeminiConfigured {
-                NavigationLink {
-                    LiveConversationView(scenario: .mission(unit, course: course, style: correctionStyle), course: course)
-                } label: {
+                NavigationLink(value: PracticeRoute.missionChat(unit: unit.unit)) {
                     Label("Talk it through live", systemImage: "bubble.left.and.bubble.right.fill").font(.headline)
                 }
                 .buttonStyle(.borderedProminent)
@@ -91,7 +89,7 @@ struct MissionView: View {
                     CoursePlanner.isOpen($0, course, deps.adaptiveStore.courseProgress(for: course.packId))
                 }
                 if canStart {
-                    NavigationLink(goal.can.sentenceCased) { LessonView(course: course, pack: pack, goalId: goal.id) }
+                    NavigationLink(goal.can.sentenceCased, value: PracticeRoute.lesson(goalId: goal.id))
                 } else {
                     Text(goal.can.sentenceCased)
                 }
