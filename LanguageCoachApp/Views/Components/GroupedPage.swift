@@ -70,7 +70,7 @@ struct GroupedLink<Content: View>: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(RowButtonStyle())
     }
 }
 
@@ -81,5 +81,12 @@ private struct RowLabelStyle: LabelStyle {
             configuration.icon.foregroundStyle(Color.accentColor).frame(width: 30)
             configuration.title
         }
+    }
+}
+
+/// Unlike `.plain`, it leaves locked rows alone: fading the whole row would let the separator colour through.
+private struct RowButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.6 : 1)
     }
 }

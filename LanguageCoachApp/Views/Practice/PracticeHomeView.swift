@@ -88,6 +88,7 @@ struct PracticeHomeView: View {
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
+                    .fixedSize()
                 }
             }
         }
