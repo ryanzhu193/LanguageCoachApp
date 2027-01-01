@@ -16,6 +16,9 @@ struct PracticeHomeView: View {
                     languagePickerSection
 
                     if let bundle = deps.activeBundle {
+                        if let course = deps.courses[bundle.pack.id] {
+                            CourseHomeSections(course: course, pack: bundle.pack)
+                        }
                         drillsSection(bundle)
                         deckPreviewSection(bundle)
                         technicalDetailsSection(bundle)

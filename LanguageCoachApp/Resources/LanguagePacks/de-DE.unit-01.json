@@ -1,0 +1,1225 @@
+{
+  "packId": "de-DE",
+  "unit": 1,
+  "title": "Meeting Lena",
+  "setting": "You have just moved into a shared flat in Berlin.",
+  "goals": [
+    {
+      "id": "1.1",
+      "can": "say hello, give your name and ask someone else's",
+      "needs": [],
+      "words": [
+        {
+          "text": "Hallo!",
+          "translation": "Hello!",
+          "forms": [
+            "hallo"
+          ],
+          "picture": "👋"
+        },
+        {
+          "text": "Guten Tag!",
+          "translation": "Hello! (more formal)",
+          "forms": [
+            "guten",
+            "tag"
+          ]
+        },
+        {
+          "text": "Guten Morgen!",
+          "translation": "Good morning!",
+          "forms": [
+            "morgen"
+          ]
+        },
+        {
+          "text": "Guten Abend!",
+          "translation": "Good evening!",
+          "forms": [
+            "abend"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "Tschüss!",
+          "translation": "Bye!",
+          "forms": [
+            "tschüss"
+          ]
+        },
+        {
+          "text": "bis bald",
+          "translation": "see you soon",
+          "forms": [
+            "bis",
+            "bald"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "bis morgen",
+          "translation": "see you tomorrow",
+          "forms": [
+            "morgen"
+          ]
+        },
+        {
+          "text": "ich",
+          "translation": "I",
+          "forms": [
+            "ich"
+          ]
+        },
+        {
+          "text": "du",
+          "translation": "you (to a friend)",
+          "forms": [
+            "du"
+          ]
+        },
+        {
+          "text": "heißen",
+          "translation": "to be called",
+          "forms": [
+            "heiße",
+            "heißt"
+          ]
+        },
+        {
+          "text": "sein",
+          "translation": "to be",
+          "forms": [
+            "bin",
+            "bist",
+            "ist"
+          ]
+        },
+        {
+          "text": "wie",
+          "translation": "how, what",
+          "forms": [
+            "wie"
+          ]
+        },
+        {
+          "text": "wer",
+          "translation": "who",
+          "forms": [
+            "wer"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "das",
+          "translation": "that, this",
+          "forms": [
+            "das"
+          ]
+        },
+        {
+          "text": "und",
+          "translation": "and",
+          "forms": [
+            "und"
+          ]
+        },
+        {
+          "text": "ja",
+          "translation": "yes",
+          "forms": [
+            "ja"
+          ]
+        },
+        {
+          "text": "nein",
+          "translation": "no",
+          "forms": [
+            "nein"
+          ]
+        },
+        {
+          "text": "Freut mich!",
+          "translation": "Nice to meet you!",
+          "forms": [
+            "freut",
+            "mich"
+          ]
+        },
+        {
+          "text": "Mein Name ist …",
+          "translation": "My name is …",
+          "forms": [
+            "mein",
+            "name"
+          ],
+          "recognizeOnly": true
+        }
+      ],
+      "pattern": {
+        "title": "The verb changes with the person",
+        "note": "The ending tells you who: ich heiße, du heißt. \"To be\" is irregular: ich bin, du bist, das ist.",
+        "examples": [
+          "Hallo! Ich heiße Tom.",
+          "Wie heißt du?",
+          "Das ist Tom."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hallo! Ich heiße Tom.",
+          "translation": "Hello! My name is Tom."
+        },
+        {
+          "text": "Wie heißt du?",
+          "translation": "What's your name?"
+        },
+        {
+          "text": "Ich heiße Tom. Und du?",
+          "translation": "My name is Tom. And you?"
+        },
+        {
+          "text": "Ich bin Tom. Und du?",
+          "translation": "I'm Tom. And you?"
+        },
+        {
+          "text": "Bist du Tom?",
+          "translation": "Are you Tom?"
+        },
+        {
+          "text": "Ja, ich heiße Tom.",
+          "translation": "Yes, my name is Tom."
+        },
+        {
+          "text": "Wer bist du?",
+          "translation": "Who are you?"
+        },
+        {
+          "text": "Wer ist das?",
+          "translation": "Who is that?"
+        },
+        {
+          "text": "Das ist Tom.",
+          "translation": "That's Tom."
+        },
+        {
+          "text": "Das ist Maria.",
+          "translation": "That's Maria."
+        },
+        {
+          "text": "Ist das Maria?",
+          "translation": "Is that Maria?"
+        },
+        {
+          "text": "Das bin ich!",
+          "translation": "That's me!"
+        },
+        {
+          "text": "Freut mich.",
+          "translation": "Nice to meet you."
+        },
+        {
+          "text": "Guten Tag!",
+          "translation": "Hello!"
+        },
+        {
+          "text": "Guten Morgen, Tom.",
+          "translation": "Good morning, Tom."
+        },
+        {
+          "text": "Guten Abend, Tom.",
+          "translation": "Good evening, Tom."
+        },
+        {
+          "text": "Bis bald, Tom!",
+          "translation": "See you soon, Tom!"
+        },
+        {
+          "text": "Tschüss, bis morgen.",
+          "translation": "Bye, see you tomorrow."
+        },
+        {
+          "text": "Mein Name ist Tom.",
+          "translation": "My name is Tom."
+        },
+        {
+          "text": "Hallo, bist du Tom?",
+          "translation": "Hello, are you Tom?"
+        }
+      ],
+      "sound": "ch in ich: say \"yes\" in a whisper and hold the first sound",
+      "culture": "Use du with friends, family, children and flatmates. Use Sie with adults you don't know in shops, offices and other formal places.",
+      "mistakes": [
+        {
+          "wrong": "Ich heißt Tom.",
+          "right": "Ich heiße Tom.",
+          "reason": "After ich, this verb ends in -e."
+        },
+        {
+          "wrong": "Wie du heißt?",
+          "right": "Wie heißt du?",
+          "reason": "In a question with wie, the verb comes second."
+        }
+      ],
+      "scene": {
+        "title": "The wrong name",
+        "question": "Who does Lena think you are?",
+        "answer": "Tom",
+        "lines": [
+          {
+            "speaker": "Lena",
+            "text": "Hallo! Bist du Tom?",
+            "translation": "Hello! Are you Tom?"
+          },
+          {
+            "speaker": "You",
+            "text": "Nein, ich heiße [name]. Und du?",
+            "translation": "No, my name is [name]. And you?"
+          },
+          {
+            "speaker": "Lena",
+            "text": "Ich bin Lena. Freut mich!",
+            "translation": "I'm Lena. Nice to meet you!"
+          },
+          {
+            "speaker": "You",
+            "text": "Freut mich!",
+            "translation": "Nice to meet you!"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Hallo! Ich bin Tom.",
+            "translation": "Hello! I'm Tom."
+          },
+          {
+            "speaker": "Lena",
+            "text": "Hallo, Tom! Ich bin Lena.",
+            "translation": "Hello, Tom! I'm Lena."
+          }
+        ]
+      },
+      "speakingTask": "Introduce yourself and ask the other person's name.",
+      "writingTask": "Write a short note to your new flatmates: say hello and give your name."
+    },
+    {
+      "id": "1.2",
+      "can": "say where you're from and ask about others",
+      "needs": [
+        "1.1"
+      ],
+      "words": [
+        {
+          "text": "woher",
+          "translation": "where from",
+          "forms": [
+            "woher"
+          ]
+        },
+        {
+          "text": "kommen",
+          "translation": "to come",
+          "forms": [
+            "komme",
+            "kommst",
+            "kommt"
+          ]
+        },
+        {
+          "text": "aus",
+          "translation": "from",
+          "forms": [
+            "aus"
+          ]
+        },
+        {
+          "text": "er",
+          "translation": "he",
+          "forms": [
+            "er"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "sie",
+          "translation": "she",
+          "forms": [
+            "sie"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "nicht",
+          "translation": "not",
+          "forms": [
+            "nicht"
+          ]
+        },
+        {
+          "text": "auch",
+          "translation": "also",
+          "forms": [
+            "auch"
+          ]
+        },
+        {
+          "text": "aber",
+          "translation": "but",
+          "forms": [
+            "aber"
+          ]
+        },
+        {
+          "text": "Deutschland",
+          "translation": "Germany",
+          "forms": [
+            "deutschland"
+          ],
+          "picture": "🇩🇪"
+        },
+        {
+          "text": "Österreich",
+          "translation": "Austria",
+          "forms": [
+            "österreich"
+          ],
+          "picture": "🇦🇹"
+        },
+        {
+          "text": "Berlin",
+          "translation": "Berlin",
+          "forms": [
+            "berlin"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "China",
+          "translation": "China",
+          "forms": [
+            "china"
+          ],
+          "recognizeOnly": true,
+          "picture": "🇨🇳"
+        },
+        {
+          "text": "Kanada",
+          "translation": "Canada",
+          "forms": [
+            "kanada"
+          ],
+          "recognizeOnly": true,
+          "picture": "🇨🇦"
+        },
+        {
+          "text": "England",
+          "translation": "England",
+          "forms": [
+            "england"
+          ],
+          "recognizeOnly": true,
+          "picture": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+        },
+        {
+          "text": "aus den USA",
+          "translation": "from the USA",
+          "forms": [
+            "den",
+            "usa"
+          ],
+          "recognizeOnly": true,
+          "picture": "🇺🇸"
+        },
+        {
+          "text": "aus der Schweiz",
+          "translation": "from Switzerland",
+          "forms": [
+            "der",
+            "schweiz"
+          ],
+          "recognizeOnly": true,
+          "picture": "🇨🇭"
+        }
+      ],
+      "pattern": {
+        "title": "Talking about someone else",
+        "note": "With er or sie, most verbs end in -t: er kommt, sie kommt. Most countries follow aus directly. A few need a small word: aus den USA, aus der Schweiz.",
+        "examples": [
+          "Ich komme aus China.",
+          "Woher kommst du?",
+          "Er kommt aus Deutschland."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Woher kommst du?",
+          "translation": "Where are you from?"
+        },
+        {
+          "text": "Ich komme aus China.",
+          "translation": "I'm from China."
+        },
+        {
+          "text": "Ich komme aus Kanada.",
+          "translation": "I'm from Canada."
+        },
+        {
+          "text": "Ich komme aus England.",
+          "translation": "I'm from England."
+        },
+        {
+          "text": "Ich komme aus Österreich.",
+          "translation": "I'm from Austria."
+        },
+        {
+          "text": "Ich bin aus Deutschland.",
+          "translation": "I'm from Germany."
+        },
+        {
+          "text": "Ich komme aus den USA.",
+          "translation": "I'm from the USA."
+        },
+        {
+          "text": "Ich bin aus der Schweiz.",
+          "translation": "I'm from Switzerland."
+        },
+        {
+          "text": "Kommst du aus Berlin?",
+          "translation": "Are you from Berlin?"
+        },
+        {
+          "text": "Kommst du aus England?",
+          "translation": "Are you from England?"
+        },
+        {
+          "text": "Woher kommt er?",
+          "translation": "Where is he from?"
+        },
+        {
+          "text": "Er kommt aus Deutschland.",
+          "translation": "He's from Germany."
+        },
+        {
+          "text": "Woher kommt sie?",
+          "translation": "Where is she from?"
+        },
+        {
+          "text": "Sie kommt aus Österreich.",
+          "translation": "She's from Austria."
+        },
+        {
+          "text": "Er kommt aus der Schweiz.",
+          "translation": "He's from Switzerland."
+        },
+        {
+          "text": "Wie heißt er?",
+          "translation": "What's his name?"
+        },
+        {
+          "text": "Er heißt Tom.",
+          "translation": "His name is Tom."
+        },
+        {
+          "text": "Wie heißt sie?",
+          "translation": "What's her name?"
+        },
+        {
+          "text": "Ich bin nicht Tom.",
+          "translation": "I'm not Tom."
+        },
+        {
+          "text": "Ich heiße auch Tom.",
+          "translation": "My name is Tom too."
+        },
+        {
+          "text": "Ich bin auch aus Kanada.",
+          "translation": "I'm from Canada too."
+        },
+        {
+          "text": "Nein, ich bin nicht aus den USA.",
+          "translation": "No, I'm not from the USA."
+        }
+      ],
+      "sound": "w in woher sounds like an English v",
+      "culture": "People often ask where you live now as well as where you come from, so have both answers ready.",
+      "mistakes": [
+        {
+          "wrong": "Ich kommst aus China.",
+          "right": "Ich komme aus China.",
+          "reason": "-st goes with du. After ich the verb ends in -e."
+        },
+        {
+          "wrong": "Ich komme aus USA.",
+          "right": "Ich komme aus den USA.",
+          "reason": "A few countries need a small word after aus."
+        }
+      ],
+      "scene": {
+        "title": "In the kitchen",
+        "question": "Where is Lena from?",
+        "answer": "Berlin",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "text": "Woher kommst du?",
+            "translation": "Where are you from?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ich komme aus [Kanada]. Und du?",
+            "translation": "I'm from [Canada]. And you?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Ich komme aus Österreich.",
+            "translation": "I'm from Austria."
+          },
+          {
+            "speaker": "You",
+            "text": "Kommt Lena auch aus Österreich?",
+            "translation": "Is Lena from Austria too?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Nein, sie kommt aus Berlin.",
+            "translation": "No, she's from Berlin."
+          }
+        ]
+      },
+      "speakingTask": "Say where you're from and ask back.",
+      "writingTask": "Write one line about where Tom is from."
+    },
+    {
+      "id": "1.3",
+      "can": "say where you live and which languages you speak",
+      "needs": [
+        "1.2"
+      ],
+      "words": [
+        {
+          "text": "wo",
+          "translation": "where",
+          "forms": [
+            "wo"
+          ]
+        },
+        {
+          "text": "wohnen",
+          "translation": "to live",
+          "forms": [
+            "wohne",
+            "wohnst",
+            "wohnt"
+          ]
+        },
+        {
+          "text": "in",
+          "translation": "in",
+          "forms": [
+            "in"
+          ]
+        },
+        {
+          "text": "hier",
+          "translation": "here",
+          "forms": [
+            "hier"
+          ]
+        },
+        {
+          "text": "jetzt",
+          "translation": "now",
+          "forms": [
+            "jetzt"
+          ]
+        },
+        {
+          "text": "sprechen",
+          "translation": "to speak",
+          "forms": [
+            "spreche",
+            "sprichst",
+            "spricht"
+          ]
+        },
+        {
+          "text": "die Sprache",
+          "translation": "language",
+          "forms": [
+            "sprachen"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "welche",
+          "translation": "which",
+          "forms": [
+            "welche"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "Deutsch",
+          "translation": "German",
+          "forms": [
+            "deutsch"
+          ]
+        },
+        {
+          "text": "Englisch",
+          "translation": "English",
+          "forms": [
+            "englisch"
+          ]
+        },
+        {
+          "text": "Chinesisch",
+          "translation": "Chinese",
+          "forms": [
+            "chinesisch"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "lernen",
+          "translation": "to learn",
+          "forms": [
+            "lerne",
+            "lernst",
+            "lernt"
+          ]
+        },
+        {
+          "text": "gut",
+          "translation": "good, well",
+          "forms": [
+            "gut"
+          ]
+        },
+        {
+          "text": "ein bisschen",
+          "translation": "a little",
+          "forms": [
+            "ein",
+            "bisschen"
+          ]
+        }
+      ],
+      "pattern": {
+        "title": "Verbs that change their vowel",
+        "note": "Some common verbs change their vowel with du, er and sie: ich spreche, du sprichst, sie spricht. Regular ones don't: ich wohne, du wohnst, er wohnt.",
+        "examples": [
+          "Ich spreche Englisch.",
+          "Sprichst du Deutsch?",
+          "Sie spricht Englisch und Deutsch."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Wo wohnst du?",
+          "translation": "Where do you live?"
+        },
+        {
+          "text": "Ich wohne in Berlin.",
+          "translation": "I live in Berlin."
+        },
+        {
+          "text": "Wo wohnst du jetzt?",
+          "translation": "Where do you live now?"
+        },
+        {
+          "text": "Ich wohne jetzt hier.",
+          "translation": "I live here now."
+        },
+        {
+          "text": "Wohnst du in Deutschland?",
+          "translation": "Do you live in Germany?"
+        },
+        {
+          "text": "Ich wohne in Deutschland.",
+          "translation": "I live in Germany."
+        },
+        {
+          "text": "Er wohnt hier.",
+          "translation": "He lives here."
+        },
+        {
+          "text": "Wo ist Tom?",
+          "translation": "Where is Tom?"
+        },
+        {
+          "text": "Tom ist nicht hier.",
+          "translation": "Tom isn't here."
+        },
+        {
+          "text": "Berlin ist in Deutschland.",
+          "translation": "Berlin is in Germany."
+        },
+        {
+          "text": "Sprichst du Deutsch?",
+          "translation": "Do you speak German?"
+        },
+        {
+          "text": "Ich spreche Englisch.",
+          "translation": "I speak English."
+        },
+        {
+          "text": "Ich spreche ein bisschen Deutsch.",
+          "translation": "I speak a little German."
+        },
+        {
+          "text": "Ich spreche nicht gut Deutsch.",
+          "translation": "I don't speak German well."
+        },
+        {
+          "text": "Ich spreche Chinesisch.",
+          "translation": "I speak Chinese."
+        },
+        {
+          "text": "Sie spricht Englisch und Deutsch.",
+          "translation": "She speaks English and German."
+        },
+        {
+          "text": "Spricht er gut Deutsch?",
+          "translation": "Does he speak German well?"
+        },
+        {
+          "text": "Welche Sprachen sprichst du?",
+          "translation": "Which languages do you speak?"
+        },
+        {
+          "text": "Ich lerne Deutsch.",
+          "translation": "I'm learning German."
+        },
+        {
+          "text": "Ich lerne jetzt Deutsch.",
+          "translation": "I'm learning German now."
+        },
+        {
+          "text": "Welche Sprachen lernst du?",
+          "translation": "Which languages are you learning?"
+        },
+        {
+          "text": "Er lernt auch Chinesisch.",
+          "translation": "He's learning Chinese too."
+        }
+      ],
+      "sound": "sp at the start of a word sounds like shp",
+      "culture": "If someone switches to English to help you, you can say: Deutsch, bitte! Ich lerne Deutsch.",
+      "mistakes": [
+        {
+          "wrong": "Du sprechst Deutsch.",
+          "right": "Du sprichst Deutsch.",
+          "reason": "sprechen changes its vowel after du."
+        },
+        {
+          "wrong": "Ich lerne Deutsch jetzt.",
+          "right": "Ich lerne jetzt Deutsch.",
+          "reason": "jetzt usually comes before the language."
+        }
+      ],
+      "scene": {
+        "title": "A neighbour on the stairs",
+        "question": "Is Lena at home?",
+        "answer": "No",
+        "lines": [
+          {
+            "speaker": "Maria",
+            "text": "Hallo! Wohnst du jetzt hier?",
+            "translation": "Hello! Do you live here now?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ja, ich wohne jetzt hier.",
+            "translation": "Yes, I live here now."
+          },
+          {
+            "speaker": "Maria",
+            "text": "Sprichst du Deutsch?",
+            "translation": "Do you speak German?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ein bisschen. Ich lerne jetzt Deutsch.",
+            "translation": "A little. I'm learning German now."
+          },
+          {
+            "speaker": "Maria",
+            "text": "Gut! Ich spreche auch Englisch. Wo ist Lena?",
+            "translation": "Good! I speak English too. Where is Lena?"
+          },
+          {
+            "speaker": "You",
+            "text": "Lena ist nicht hier.",
+            "translation": "Lena isn't here."
+          }
+        ]
+      },
+      "speakingTask": "Say where you live and which languages you speak.",
+      "writingTask": "Write two sentences about yourself for the flat's group chat."
+    },
+    {
+      "id": "1.4",
+      "can": "ask how someone is, and get help when you don't understand",
+      "needs": [
+        "1.3"
+      ],
+      "words": [
+        {
+          "text": "Wie geht's?",
+          "translation": "How are you?",
+          "forms": [
+            "geht's"
+          ]
+        },
+        {
+          "text": "Und dir?",
+          "translation": "And you? (after \"how are you\")",
+          "forms": [
+            "dir"
+          ]
+        },
+        {
+          "text": "danke",
+          "translation": "thank you",
+          "forms": [
+            "danke"
+          ]
+        },
+        {
+          "text": "sehr",
+          "translation": "very",
+          "forms": [
+            "sehr"
+          ]
+        },
+        {
+          "text": "so",
+          "translation": "so",
+          "forms": [
+            "so"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "Es geht.",
+          "translation": "So-so.",
+          "forms": [
+            "es",
+            "geht"
+          ]
+        },
+        {
+          "text": "müde",
+          "translation": "tired",
+          "forms": [
+            "müde"
+          ],
+          "picture": "😴"
+        },
+        {
+          "text": "schlecht",
+          "translation": "bad",
+          "forms": [
+            "schlecht"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "Entschuldigung!",
+          "translation": "Sorry! Excuse me!",
+          "forms": [
+            "entschuldigung"
+          ]
+        },
+        {
+          "text": "bitte",
+          "translation": "please",
+          "forms": [
+            "bitte"
+          ]
+        },
+        {
+          "text": "noch einmal",
+          "translation": "once more",
+          "forms": [
+            "noch",
+            "einmal"
+          ]
+        },
+        {
+          "text": "langsam",
+          "translation": "slow, slowly",
+          "forms": [
+            "langsam"
+          ]
+        },
+        {
+          "text": "verstehen",
+          "translation": "to understand",
+          "forms": [
+            "verstehe",
+            "verstehst"
+          ]
+        },
+        {
+          "text": "was",
+          "translation": "what",
+          "forms": [
+            "was"
+          ]
+        },
+        {
+          "text": "bedeuten",
+          "translation": "to mean",
+          "forms": [
+            "bedeutet"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "auf Deutsch",
+          "translation": "in German",
+          "forms": [
+            "auf"
+          ]
+        },
+        {
+          "text": "Kein Problem!",
+          "translation": "No problem!",
+          "forms": [
+            "kein",
+            "problem"
+          ]
+        }
+      ],
+      "pattern": {
+        "title": "Asking back",
+        "note": "After \"How are you?\" ask back with Und dir? After your name or country, ask Und du?",
+        "examples": [
+          "Wie geht's?",
+          "Gut, danke. Und dir?",
+          "Ich bin Tom. Und du?"
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Wie geht's?",
+          "translation": "How are you?"
+        },
+        {
+          "text": "Gut, danke. Und dir?",
+          "translation": "Good, thanks. And you?"
+        },
+        {
+          "text": "Danke, sehr gut!",
+          "translation": "Very well, thank you!"
+        },
+        {
+          "text": "Nicht so gut.",
+          "translation": "Not so good."
+        },
+        {
+          "text": "Es geht.",
+          "translation": "So-so."
+        },
+        {
+          "text": "Geht's dir gut?",
+          "translation": "Are you OK?"
+        },
+        {
+          "text": "Ich bin müde.",
+          "translation": "I'm tired."
+        },
+        {
+          "text": "Ich bin sehr müde.",
+          "translation": "I'm very tired."
+        },
+        {
+          "text": "Nicht schlecht.",
+          "translation": "Not bad."
+        },
+        {
+          "text": "Entschuldigung!",
+          "translation": "Excuse me!"
+        },
+        {
+          "text": "Wie bitte?",
+          "translation": "Pardon?"
+        },
+        {
+          "text": "Noch einmal, bitte.",
+          "translation": "Once more, please."
+        },
+        {
+          "text": "Langsam, bitte.",
+          "translation": "Slowly, please."
+        },
+        {
+          "text": "Ich verstehe nicht.",
+          "translation": "I don't understand."
+        },
+        {
+          "text": "Ja, ich verstehe.",
+          "translation": "Yes, I understand."
+        },
+        {
+          "text": "Verstehst du das?",
+          "translation": "Do you understand that?"
+        },
+        {
+          "text": "Was ist das?",
+          "translation": "What's that?"
+        },
+        {
+          "text": "Was heißt das?",
+          "translation": "What does that mean?"
+        },
+        {
+          "text": "Was bedeutet das?",
+          "translation": "What does that mean?"
+        },
+        {
+          "text": "Wie heißt das auf Deutsch?",
+          "translation": "What's that called in German?"
+        },
+        {
+          "text": "Kein Problem!",
+          "translation": "No problem!"
+        }
+      ],
+      "sound": "v in verstehe sounds like an English f",
+      "culture": "In German, Wie geht's? is often a real question. A short honest answer like Es geht is fine.",
+      "mistakes": [
+        {
+          "wrong": "Gut, danke. Und du?",
+          "right": "Gut, danke. Und dir?",
+          "reason": "After \"How are you?\" you ask back with dir."
+        },
+        {
+          "wrong": "Ich nicht verstehe.",
+          "right": "Ich verstehe nicht.",
+          "reason": "The verb comes second, and nicht goes after it here."
+        }
+      ],
+      "scene": {
+        "title": "Tom is tired",
+        "question": "How is Tom?",
+        "answer": "Not so good, he's tired",
+        "lines": [
+          {
+            "speaker": "You",
+            "text": "Hallo, Tom! Wie geht's?",
+            "translation": "Hello, Tom! How are you?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Nicht so gut. Ich bin sehr müde.",
+            "translation": "Not so good. I'm very tired."
+          },
+          {
+            "speaker": "You",
+            "text": "Wie bitte? Langsam, bitte.",
+            "translation": "Pardon? Slowly, please."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Ich bin müde.",
+            "translation": "I'm tired."
+          },
+          {
+            "speaker": "You",
+            "text": "Was bedeutet das?",
+            "translation": "What does that mean?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "„Müde“ heißt „tired“.",
+            "translation": "\"Müde\" means \"tired\"."
+          },
+          {
+            "speaker": "You",
+            "text": "Ja, ich verstehe. Danke!",
+            "translation": "Yes, I understand. Thanks!"
+          }
+        ]
+      },
+      "speakingTask": "Ask how someone is, answer, and ask them to repeat.",
+      "writingTask": "Text Tom to ask how he is."
+    }
+  ],
+  "story": {
+    "title": "Lenas Nachricht",
+    "titleTranslation": "Lena's message",
+    "text": "Liebe Maria! Wie geht's? Mir geht's gut, aber ich bin müde. Sam wohnt jetzt hier. Sam kommt aus Kanada und spricht Englisch. Sam lernt jetzt Deutsch und spricht gut, aber langsam. Tom ist auch hier. Er kommt aus Österreich. Kommst du morgen? Bis bald! Lena",
+    "glossary": [
+      {
+        "text": "Nachricht",
+        "translation": "message"
+      },
+      {
+        "text": "Mir geht's gut",
+        "translation": "I'm well"
+      },
+      {
+        "text": "Liebe",
+        "translation": "dear"
+      }
+    ],
+    "claims": [
+      {
+        "text": "Sam kommt aus England.",
+        "isTrue": false
+      },
+      {
+        "text": "Sam spricht Englisch.",
+        "isTrue": true
+      },
+      {
+        "text": "Tom kommt aus Österreich.",
+        "isTrue": true
+      },
+      {
+        "text": "Lena ist nicht müde.",
+        "isTrue": false
+      }
+    ],
+    "replyTask": "Answer as Maria: say hello, say how you are and say whether you're coming."
+  },
+  "mission": {
+    "title": "The flat party",
+    "problem": "Lena's friend Paul gets your name wrong and talks too fast.",
+    "goals": [
+      "greet Paul",
+      "correct your name",
+      "say where you're from and where you live",
+      "ask him one question back",
+      "ask him to slow down or repeat"
+    ],
+    "lines": [
+      {
+        "speaker": "Paul",
+        "text": "Hallo! Du bist Tom, ja?",
+        "translation": "Hello! You're Tom, right?"
+      },
+      {
+        "speaker": "Paul",
+        "text": "Entschuldigung! Ich bin Paul. Woher kommst du?",
+        "translation": "Sorry! I'm Paul. Where are you from?"
+      },
+      {
+        "speaker": "Paul",
+        "text": "Ich komme aus Berlin. Und wo wohnst du jetzt?",
+        "translation": "I'm from Berlin. And where do you live now?"
+      },
+      {
+        "speaker": "Paul",
+        "text": "Gut! Und welche Sprachen sprichst du?",
+        "translation": "Good! And which languages do you speak?"
+      },
+      {
+        "speaker": "Paul",
+        "text": "Ich spreche auch Englisch. Tschüss, bis bald!",
+        "translation": "I speak English too. Bye, see you soon!"
+      }
+    ]
+  }
+}

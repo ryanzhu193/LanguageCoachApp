@@ -126,7 +126,10 @@ extension AdaptiveSnapshot {
                 (theirs.lastReviewed ?? .distantPast) > (mine.lastReviewed ?? .distantPast) ? theirs : mine
             },
             sessionLogs: Self.combine(sessionLogs, other.sessionLogs) { mine, _ in mine }
-                .sorted { $0.timestamp < $1.timestamp }
+                .sorted { $0.timestamp < $1.timestamp },
+            courses: courses == nil && other.courses == nil
+                ? nil
+                : (courses ?? [:]).merging(other.courses ?? [:]) { $0.merging($1) }
         )
     }
 

@@ -115,6 +115,17 @@ public final class AdaptiveStore {
         persist()
     }
 
+    // MARK: - Course
+
+    public func courseProgress(for packId: String) -> CourseProgress {
+        snapshot.courses?[packId] ?? CourseProgress()
+    }
+
+    public func saveCourseProgress(_ progress: CourseProgress, for packId: String) {
+        snapshot.courses = (snapshot.courses ?? [:]).merging([packId: progress]) { $1 }
+        persist()
+    }
+
     // MARK: - Queries
 
     public func dueCards(in bundle: LanguagePackBundle, asOf now: Date = Date()) -> [DeckCard] {

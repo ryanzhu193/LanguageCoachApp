@@ -157,17 +157,21 @@ public struct AdaptiveSnapshot: Codable, Sendable {
     public var writingErrors: [WritingErrorRecord]
     public var srsStates: [SRSCardState]
     public var sessionLogs: [SessionLogEntry]
+    /// Course progress per language. Optional, so files from before the course still open.
+    public var courses: [String: CourseProgress]?
 
     public init(
         phonemeStats: [PhonemeStat] = [],
         writingErrors: [WritingErrorRecord] = [],
         srsStates: [SRSCardState] = [],
-        sessionLogs: [SessionLogEntry] = []
+        sessionLogs: [SessionLogEntry] = [],
+        courses: [String: CourseProgress]? = nil
     ) {
         self.phonemeStats = phonemeStats
         self.writingErrors = writingErrors
         self.srsStates = srsStates
         self.sessionLogs = sessionLogs
+        self.courses = courses
     }
 
     enum CodingKeys: String, CodingKey {
@@ -175,5 +179,6 @@ public struct AdaptiveSnapshot: Codable, Sendable {
         case writingErrors = "writing_errors"
         case srsStates = "srs_states"
         case sessionLogs = "session_logs"
+        case courses
     }
 }
