@@ -21,6 +21,15 @@
 
 Structured Tier 3 output: `observedIssue`, `physicalAdjustment` (tongue/lip/airflow/tone contour), and `minimalPair`.
 
+## German Course
+
+- One file per unit: `Resources/LanguagePacks/de-DE.unit-NN.json`, decoded by `CourseModels.swift`. A new unit must also be added to `project.pbxproj`.
+- `LessonEngine.swift` picks each exercise from the learner's results. Its rules are tested on simulated learners in `CourseTests.swift`, so run those after any change.
+- A goal opens the next one once it has been both said and written from memory. Each goal needs about 20 sentences, a scene, a pattern and two typical mistakes with reasons.
+- The owner can't judge the German. Check every sentence against Tatoeba and a dictionary before adding it, and never ask them to confirm it.
+- Later: generated lessons should use the same unit format, so they can be saved for offline use.
+- `Services/Live` talks to Gemini's live voice. `LiveConversationService.models` lists the models it tries, in order. These names change, so check Google's documentation.
+
 ## Open Items
 - [ ] Choose preferred sideloading tool (**Xcode**, **AltStore**, or **SideStore**) and verify installation of `LanguageCoachApp-unsigned.ipa` on target iPhone/iPad.
 - [ ] Verify initial GitHub Actions `macos-latest` CI run passes unit tests and uploads `LanguageCoachApp-unsigned-ipa`.
