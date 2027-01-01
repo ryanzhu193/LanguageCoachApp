@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        code: [ before, after ]
+        code: [ after, before ]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -42,7 +42,8 @@ jobs:
           # A hang without CPU use shows up as the long wait message.
           while kill -0 $tests 2>/dev/null; do sleep 3
             if grep -q "idle notification not received" /tmp/test.log; then touch /tmp/want; fi; done
-          kill $watcher; wait $tests; status=$?
+          kill $watcher || true; status=0; wait $tests || status=$?
           grep -E "error:|Test Case.*(passed|failed)|idle notification" /tmp/test.log || true
-          for f in /tmp/busy.txt /tmp/first.txt; do [ -f $f ] && { echo "== $f"; head -150 $f; }; done
+          tail -40 /tmp/watch.log
+          for f in /tmp/busy.txt /tmp/first.txt; do [ -f $f ] && { echo "== $f"; head -400 $f; }; done
           exit $status
