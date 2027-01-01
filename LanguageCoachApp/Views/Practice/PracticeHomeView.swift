@@ -14,7 +14,7 @@ struct PracticeHomeView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            GroupedPage {
                 if deps.packs.isEmpty {
                     ContentUnavailableView(
                         "No Language Packs Found",
@@ -76,31 +76,38 @@ struct PracticeHomeView: View {
 
     private var languagePickerSection: some View {
         @Bindable var bindableDeps = deps
-        return Section("Language") {
-            Picker("I'm learning", selection: $bindableDeps.selectedPackId) {
-                ForEach(deps.packs) { bundle in
-                    Text(bundle.pack.displayName).tag(bundle.pack.id)
+        return GroupedSection(title: "Language") {
+            GroupedRow {
+                HStack {
+                    Text("I'm learning")
+                    Spacer()
+                    Picker("I'm learning", selection: $bindableDeps.selectedPackId) {
+                        ForEach(deps.packs) { bundle in
+                            Text(bundle.pack.displayName).tag(bundle.pack.id)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
                 }
             }
-            .pickerStyle(.menu)
         }
     }
 
     private func technicalDetailsSection(_ bundle: LanguagePackBundle) -> some View {
-        Section {
-            DisclosureGroup("Technical details") {
+        GroupedSection(title: "") {
+            GroupedRow { DisclosureGroup("Technical details") {
                 LabeledContent("Language code", value: bundle.pack.id)
                 LabeledContent("Script", value: bundle.pack.scriptType)
                 LabeledContent("Azure scoring", value: bundle.pack.supportsAzureAssessment ? "Supported" : "Off")
                 LabeledContent("Azure melody scoring", value: bundle.pack.supportsProsody ? "Enabled" : "Off")
                 LabeledContent("Handwriting", value: bundle.pack.usesPencilCanvas ? "Enabled" : "Off")
-            }
+            } }
         }
     }
 
     private func drillsSection(_ bundle: LanguagePackBundle) -> some View {
-        Section("Practice") {
-            NavigationLink(value: PracticeRoute.speaking) {
+        GroupedSection(title: "Practice") {
+            GroupedLink(route: .speaking) {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Speaking")
@@ -115,7 +122,7 @@ struct PracticeHomeView: View {
                 }
             }
 
-            NavigationLink(value: PracticeRoute.writing) {
+            GroupedLink(route: .writing) {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(bundle.pack.usesPencilCanvas ? "Writing" : "Spelling")
@@ -137,9 +144,9 @@ struct PracticeHomeView: View {
     }
 
     private func deckPreviewSection(_ bundle: LanguagePackBundle) -> some View {
-        Section("Cards (\(deps.adaptiveStore.dueCards(in: bundle).count) of \(bundle.cards.count) to review)") {
+        GroupedSection(title: "Cards (\(deps.adaptiveStore.dueCards(in: bundle).count) of \(bundle.cards.count) to review)") {
             ForEach(bundle.cards.prefix(5)) { card in
-                VStack(alignment: .leading, spacing: 2) {
+                GroupedRow { VStack(alignment: .leading, spacing: 2) {
                     HStack {
                         Text(card.prompt)
                             .font(.body.weight(.semibold))
@@ -152,7 +159,7 @@ struct PracticeHomeView: View {
                     Text(card.translation)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                }
+                } }
             }
         }
     }

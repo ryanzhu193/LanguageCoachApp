@@ -107,10 +107,18 @@ final class ScreenshotTests: XCTestCase {
         for _ in 0..<12 {
             open("Speaking")
             goBack()
-            XCTAssertTrue(app.staticTexts["Spelling"].waitForExistence(timeout: 20))
+            XCTAssertTrue(button("Spelling").waitForExistence(timeout: 20))
             open("Spelling")
             goBack()
         }
+        row("All units and goals").tap()
+        for _ in 0..<6 {
+            app.swipeUp()
+            row("Mission: Coffee for two").tap()
+            XCTAssertTrue(app.buttons["Start the check"].waitForExistence(timeout: 20))
+            goBack()
+        }
+        XCTAssertTrue(button("Mission: Coffee for two").waitForExistence(timeout: 20))
     }
 
     /// The workflow switches the simulator to dark mode and then runs only this test.
@@ -159,9 +167,7 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private func open(_ title: String) {
-        let row = app.staticTexts[title]
-        reveal(row)
-        row.tap()
+        row(title).tap()
         XCTAssertTrue(app.buttons["Next Card"].waitForExistence(timeout: 10))
     }
 
@@ -207,7 +213,7 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private func row(_ title: String) -> XCUIElement {
-        let found = app.staticTexts[title].firstMatch
+        let found = button(title)
         _ = found.waitForExistence(timeout: 10)
         reveal(found)
         return found

@@ -85,6 +85,7 @@
 		A209AE4D21D433DAA811A369 /* de-DE.unit-02.json in Resources */ = {isa = PBXBuildFile; fileRef = AE80164DD6E621E4B37E5C13 /* de-DE.unit-02.json */; };
 		E315F15E3EC0892C3BC0C92A /* CourseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF150941D81634046F50ED6 /* CourseTests.swift */; };
 		A942BC35B0439B885097EC68 /* LiveConversationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */; };
+		431FB5202B5B1F41C8D5C9A0 /* GroupedPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -186,6 +187,7 @@
 		AE80164DD6E621E4B37E5C13 /* de-DE.unit-02.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "de-DE.unit-02.json"; sourceTree = "<group>"; };
 		0EF150941D81634046F50ED6 /* CourseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CourseTests.swift"; sourceTree = "<group>"; };
 		A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveConversationTests.swift"; sourceTree = "<group>"; };
+		C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GroupedPage.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -334,6 +336,7 @@
 		7421BB14170A40C2A725DDAE /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */,
 				DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */,
 				62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */,
 				4F09F2276F74543C1DFA6F96 /* ScoreBadgeView.swift */,
@@ -579,6 +582,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				431FB5202B5B1F41C8D5C9A0 /* GroupedPage.swift in Sources */,
 				2B3E53E8E71803716497994F /* StoryView.swift in Sources */,
 				E8C101E72F24743C0F8E03BA /* MissionView.swift in Sources */,
 				982A29A86C76A37CC8AFDE3E /* LiveConversationView.swift in Sources */,
