@@ -66,9 +66,11 @@ final class LiveAudio: @unchecked Sendable {
     var status: Status {
         let session = AVAudioSession.sharedInstance()
         let output = session.currentRoute.outputs.map(\.portName).joined(separator: ", ")
+        // Outside the lock, which the audio threads may be holding while the engine waits for them.
+        let isRunning = engine.isRunning
         return lock.withLock {
             var copy = state
-            copy.isRunning = engine.isRunning
+            copy.isRunning = isRunning
             copy.output = output.isEmpty ? "none" : output
             copy.volume = Double(session.outputVolume)
             return copy
@@ -217,18 +219,24 @@ final class LiveAudio: @unchecked Sendable {
 
     private func schedule(_ id: Int, _ buffer: AVAudioPCMBuffer) {
         let current = lock.withLock { generation }
-        player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self, weak engine] _ in
-            // When the engine stops, everything still waiting is reported as played. Keep it for the restart.
-            guard let self, engine?.isRunning == true else { return }
-            let isQuiet: Bool = self.lock.withLock {
-                // Stopping the player also ends up here, without the speech having been heard.
-                guard current == self.generation else { return false }
-                self.waiting.removeAll { $0.id == id }
-                self.state.played += Double(buffer.frameLength) / buffer.format.sampleRate
-                return self.waiting.isEmpty
-            }
-            if isQuiet { DispatchQueue.main.async { [weak self] in self?.onQuiet?() } }
+        let seconds = Double(buffer.frameLength) / buffer.format.sampleRate
+        player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self] _ in
+            // Never touch the engine or player here: stopping them waits for this to return, which would freeze the app.
+            DispatchQueue.main.async { self?.didPlay(id, seconds: seconds, generation: current) }
         }
+    }
+
+    private func didPlay(_ id: Int, seconds: Double, generation current: Int) {
+        // When the engine stops, everything still waiting is reported as played. Keep it for the restart.
+        guard engine.isRunning else { return }
+        let isQuiet: Bool = lock.withLock {
+            // Stopping the player also ends up here, without the speech having been heard.
+            guard current == generation else { return false }
+            waiting.removeAll { $0.id == id }
+            state.played += seconds
+            return waiting.isEmpty
+        }
+        if isQuiet { onQuiet?() }
     }
 
     private func observe() {
