@@ -19,6 +19,12 @@ public final class LiveConversationService {
     public private(set) var corrections: [LiveCorrection] = []
     public private(set) var endingSoon = false
     public private(set) var modelInUse: String?
+    /// Something the learner can act on, while the talk goes on.
+    public private(set) var hint: String?
+    /// How loud the learner is, from 0 to 1.
+    public private(set) var level = 0.0
+    /// What happened and when, without the key or anything that was said.
+    public private(set) var details: [String] = []
     public var isMuted = false { didSet { audio?.isMuted = isMuted } }
 
     /// Newest first. If a key can't use one, the next is tried. Names checked against Google's pages on 2027-01-01.
@@ -30,6 +36,9 @@ public final class LiveConversationService {
     private var audio: LiveAudio?
     private var runner: Task<Void, Never>?
     private var startNewTurn = true
+    private var monitor: Task<Void, Never>?
+    private var startedAt = Date()
+    private var didReceiveAudio = false
 
     public init(keychain: KeychainStore = .shared) { self.keychain = keychain }
 
@@ -41,12 +50,18 @@ public final class LiveConversationService {
         corrections = []
         endingSoon = false
         isMuted = false
+        hint = nil
+        level = 0
+        details = []
+        startedAt = Date()
+        didReceiveAudio = false
         phase = .connecting
         runner = Task { await run(scenario) }
     }
 
     public func stop() {
         guard isActive else { return }
+        log("Ended by the learner")
         close()
         phase = .ended
     }
@@ -69,15 +84,18 @@ public final class LiveConversationService {
                 guard !Task.isCancelled else { return socket.cancel() }
                 self.socket = socket
                 modelInUse = model
+                log("Connected to \(model)")
                 try startAudio(on: socket)
                 phase = .listening
+                watchSound()
                 try await socket.send(.string(Self.string(LiveMessages.text(scenario.opening))))
                 await listen(to: socket)
                 return
             } catch let error as LiveError {
                 lastError = error
-                // Another model won't help with these.
-                if error != .noModel { break }
+                log("\(model): \(error.localizedDescription)")
+                // Another model won't help with these. Limits and refused settings can differ between models.
+                if [.badKey, .noConnection, .noMicrophone].contains(error) || self.socket != nil { break }
             } catch {
                 lastError = .noConnection
                 break
@@ -129,8 +147,51 @@ public final class LiveConversationService {
                 }
             )
         } catch {
+            log("Sound failed: \(error.localizedDescription)")
             throw LiveError.noMicrophone
         }
+    }
+
+    /// Keeps the sound going, and says so when it isn't.
+    private func watchSound() {
+        monitor = Task { [weak self] in
+            var seconds = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard let self, !Task.isCancelled, let audio = self.audio else { return }
+                seconds += 1
+                audio.checkHealth()
+                let status = audio.status
+                self.level = status.level
+                self.hint = Self.hint(for: status, seconds: seconds, didReceiveAudio: self.didReceiveAudio)
+                if seconds % 5 == 0 { self.log(Self.describe(status)) }
+            }
+        }
+    }
+
+    nonisolated static func hint(for status: LiveAudio.Status, seconds: Int, didReceiveAudio: Bool) -> String? {
+        if status.volume < 0.05 { return "The volume is almost off. Turn it up with the side buttons." }
+        if seconds >= 10 && !didReceiveAudio { return "Google is connected but hasn't spoken yet. Say “Hallo!” to start." }
+        if seconds >= 8 && status.received > status.played + 20 { return "The voice has arrived but isn't playing. End the talk and send me the details." }
+        if seconds >= 6 && status.heardChunks == 0 { return "The microphone isn't picking anything up." }
+        return nil
+    }
+
+    nonisolated static func describe(_ status: LiveAudio.Status) -> String {
+        var parts = [
+            status.isRunning ? "sound on" : "sound off",
+            status.hasEchoRemoval ? "echo removal on" : "echo removal off",
+            "restarts \(status.restarts)",
+            "mic \(status.microphone), chunks \(status.heardChunks), level \(String(format: "%.2f", status.level))",
+            String(format: "voice received %.1f s, played %.1f s", status.received, status.played),
+            "output \(status.output), volume \(Int(status.volume * 100))%"
+        ]
+        if let problem = status.lastProblem { parts.append(problem) }
+        return parts.joined(separator: "; ")
+    }
+
+    private func log(_ text: String) {
+        details.append(String(format: "%.0f s: ", Date().timeIntervalSince(startedAt)) + text)
     }
 
     private func listen(to socket: URLSessionWebSocketTask) async {
@@ -155,6 +216,8 @@ public final class LiveConversationService {
         switch event {
         case .ready: break
         case .audio(let data):
+            if !didReceiveAudio { log("First voice from Google") }
+            didReceiveAudio = true
             audio?.play(data)
             phase = .speaking
         case .learnerText(let text): add(text, isLearner: true)
@@ -168,7 +231,9 @@ public final class LiveConversationService {
             if !corrections.contains(where: { $0.id == correction.id }) { corrections.append(correction) }
             answer(id, LiveMessages.correctionTool, socket)
         case .otherToolCall(let id, let name): answer(id, name, socket)
-        case .closingSoon: endingSoon = true
+        case .closingSoon:
+            log("Google is about to close")
+            endingSoon = true
         }
     }
 
@@ -187,11 +252,16 @@ public final class LiveConversationService {
     }
 
     private func fail(_ error: LiveError) {
+        log("Stopped: \(error.localizedDescription)")
         close()
         phase = .failed(error.localizedDescription)
     }
 
     private func close() {
+        monitor?.cancel()
+        monitor = nil
+        if let audio { log(Self.describe(audio.status)) }
+        hint = nil
         audio?.stop()
         audio = nil
         socket?.cancel(with: .normalClosure, reason: nil)

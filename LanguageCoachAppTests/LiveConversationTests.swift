@@ -74,4 +74,46 @@ final class LiveConversationTests: XCTestCase {
         XCTAssertEqual(progress.sentences[key]?.dueDay, 20)
         XCTAssertEqual(progress.sentences.count, 1)
     }
+
+    // MARK: - Sound
+
+    /// Half a second of a quiet tone, as Google would send it.
+    private var speech: Data {
+        var data = Data()
+        for index in 0..<12_000 {
+            withUnsafeBytes(of: Int16(1_000 * sin(Double(index) * 0.1)).littleEndian) { data.append(contentsOf: $0) }
+        }
+        return data
+    }
+
+    /// iOS stops the engine when echo removal switches on. The voice used to be thrown away from then on.
+    @MainActor
+    func testVoiceContinuesAfterTheHardwareChanges() throws {
+        let audio = LiveAudio(usesMicrophone: false)
+        let quiet = expectation(description: "everything was played")
+        quiet.assertForOverFulfill = false
+        try audio.start(onChunk: { _ in }, onQuiet: { quiet.fulfill() })
+        defer { audio.stop() }
+        audio.play(speech)
+        audio.simulateHardwareChange()
+        audio.play(speech)
+        wait(for: [quiet], timeout: 20)
+        XCTAssertTrue(audio.status.isRunning)
+        XCTAssertGreaterThanOrEqual(audio.status.restarts, 1)
+        XCTAssertEqual(audio.status.received, 1, accuracy: 0.01)
+        XCTAssertEqual(audio.status.played, 1, accuracy: 0.01)
+    }
+
+    func testHintsNameTheProblem() {
+        func hint(_ change: (inout LiveAudio.Status) -> Void, heard: Bool = true) -> String? {
+            var status = LiveAudio.Status()
+            status.heardChunks = 100
+            change(&status)
+            return LiveConversationService.hint(for: status, seconds: 12, didReceiveAudio: heard)
+        }
+        XCTAssertNil(hint { _ in })
+        XCTAssertEqual(hint { $0.volume = 0 }?.contains("volume"), true)
+        XCTAssertEqual(hint { $0.heardChunks = 0 }?.contains("microphone"), true)
+        XCTAssertEqual(hint({ _ in }, heard: false)?.contains("Google"), true)
+    }
 }

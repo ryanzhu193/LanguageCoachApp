@@ -24,7 +24,7 @@ struct LiveConversationView: View {
                     case .ended: review
                     case .failed(let message):
                         Label(message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
-                        if !live.turns.isEmpty { review }
+                        if !live.turns.isEmpty { review } else { detailsSection }
                         WideButton(title: "Try again", action: begin)
                     }
                     Color.clear.frame(height: 1).id("end")
@@ -85,6 +85,9 @@ struct LiveConversationView: View {
     // MARK: - During
 
     @ViewBuilder private var conversation: some View {
+        if let hint = live.hint {
+            Label(hint, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+        }
         if live.endingSoon {
             Label("Google will end this talk in a moment. You can start another one.", systemImage: "clock").foregroundStyle(.orange)
         }
@@ -119,6 +122,9 @@ struct LiveConversationView: View {
                 systemImage: live.phase == .speaking ? "waveform" : "ear"
             )
             .font(.subheadline)
+            ProgressView(value: live.isMuted ? 0 : live.level)
+                .frame(maxWidth: 220)
+                .accessibilityLabel("Microphone level")
             HStack {
                 Button { live.isMuted.toggle() } label: {
                     Label(live.isMuted ? "Unmute" : "Mute", systemImage: live.isMuted ? "mic.slash.fill" : "mic.fill")
@@ -159,7 +165,26 @@ struct LiveConversationView: View {
         if let model = live.modelInUse {
             Text("Voice model: \(model)").font(.caption).foregroundStyle(.secondary)
         }
+        detailsSection
         if live.phase == .ended { WideButton(title: "Talk again", action: begin) }
+    }
+
+    /// For finding out what went wrong on a device we can't see.
+    @ViewBuilder private var detailsSection: some View {
+        if !live.details.isEmpty {
+            DisclosureGroup("Problem with the voice?") {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Copy these details and send them with your report. They don't contain your key or anything you said.")
+                        .font(.footnote)
+                    Button("Copy details", systemImage: "doc.on.doc") {
+                        UIPasteboard.general.string = live.details.joined(separator: "\n")
+                    }
+                    .buttonStyle(.bordered)
+                    Text(live.details.suffix(12).joined(separator: "\n")).font(.caption.monospaced())
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
     }
 
     private func correctionCard(_ item: LiveCorrection) -> some View {
