@@ -1,0 +1,1185 @@
+{
+  "packId": "de-DE",
+  "unit": 2,
+  "title": "At the café",
+  "setting": "Lena takes you to her favourite café.",
+  "goals": [
+    {
+      "id": "2.1",
+      "can": "say what you'd like to drink or eat",
+      "needs": [
+        "1.4"
+      ],
+      "words": [
+        {
+          "text": "möchte",
+          "translation": "would like",
+          "forms": [
+            "möchte",
+            "möchtest"
+          ]
+        },
+        {
+          "text": "nehmen",
+          "translation": "to take",
+          "forms": [
+            "nehme",
+            "nimmst",
+            "nimmt"
+          ]
+        },
+        {
+          "text": "der Kaffee",
+          "translation": "coffee",
+          "forms": [
+            "kaffee"
+          ],
+          "picture": "☕️"
+        },
+        {
+          "text": "der Tee",
+          "translation": "tea",
+          "forms": [
+            "tee"
+          ],
+          "picture": "🍵"
+        },
+        {
+          "text": "der Kuchen",
+          "translation": "cake",
+          "forms": [
+            "kuchen"
+          ],
+          "picture": "🍰"
+        },
+        {
+          "text": "die Cola",
+          "translation": "cola",
+          "forms": [
+            "cola"
+          ],
+          "recognizeOnly": true,
+          "picture": "🥤"
+        },
+        {
+          "text": "das Wasser",
+          "translation": "water",
+          "forms": [
+            "wasser"
+          ],
+          "picture": "💧"
+        },
+        {
+          "text": "das Bier",
+          "translation": "beer",
+          "forms": [
+            "bier"
+          ],
+          "recognizeOnly": true,
+          "picture": "🍺"
+        },
+        {
+          "text": "die Milch",
+          "translation": "milk",
+          "forms": [
+            "milch"
+          ],
+          "picture": "🥛"
+        },
+        {
+          "text": "der Zucker",
+          "translation": "sugar",
+          "forms": [
+            "zucker"
+          ]
+        },
+        {
+          "text": "die Tasse",
+          "translation": "cup",
+          "forms": [
+            "tasse"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "das Glas",
+          "translation": "glass",
+          "forms": [
+            "glas"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "ein, eine, einen",
+          "translation": "a, an",
+          "forms": [
+            "ein",
+            "eine",
+            "einen"
+          ]
+        },
+        {
+          "text": "mit",
+          "translation": "with",
+          "forms": [
+            "mit"
+          ]
+        },
+        {
+          "text": "ohne",
+          "translation": "without",
+          "forms": [
+            "ohne"
+          ]
+        },
+        {
+          "text": "oder",
+          "translation": "or",
+          "forms": [
+            "oder"
+          ]
+        },
+        {
+          "text": "für",
+          "translation": "for",
+          "forms": [
+            "für",
+            "den"
+          ],
+          "recognizeOnly": true
+        }
+      ],
+      "pattern": {
+        "title": "einen, eine or ein",
+        "note": "When you order, der words take einen, die words take eine and das words take ein: einen Kaffee, eine Cola, ein Wasser.",
+        "examples": [
+          "Ich möchte einen Kaffee.",
+          "Eine Cola, bitte!",
+          "Ein Bier, bitte."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Was möchtest du?",
+          "translation": "What would you like?"
+        },
+        {
+          "text": "Ich möchte einen Kaffee.",
+          "translation": "I'd like a coffee."
+        },
+        {
+          "text": "Einen Kaffee, bitte!",
+          "translation": "A coffee, please!"
+        },
+        {
+          "text": "Eine Cola, bitte!",
+          "translation": "A cola, please!"
+        },
+        {
+          "text": "Ein Bier, bitte.",
+          "translation": "A beer, please."
+        },
+        {
+          "text": "Ich möchte Tee.",
+          "translation": "I'd like tea."
+        },
+        {
+          "text": "Möchtest du Kaffee?",
+          "translation": "Would you like coffee?"
+        },
+        {
+          "text": "Kaffee oder Tee?",
+          "translation": "Coffee or tea?"
+        },
+        {
+          "text": "Möchtest du einen Tee?",
+          "translation": "Would you like a tea?"
+        },
+        {
+          "text": "Möchtest du ein Bier?",
+          "translation": "Would you like a beer?"
+        },
+        {
+          "text": "Ein Glas Wasser, bitte!",
+          "translation": "A glass of water, please!"
+        },
+        {
+          "text": "Eine Tasse Tee, bitte.",
+          "translation": "A cup of tea, please."
+        },
+        {
+          "text": "Was nimmst du?",
+          "translation": "What are you having?"
+        },
+        {
+          "text": "Ich nehme das hier.",
+          "translation": "I'll take this one."
+        },
+        {
+          "text": "Möchtest du Kuchen?",
+          "translation": "Would you like some cake?"
+        },
+        {
+          "text": "Mit oder ohne Zucker?",
+          "translation": "With or without sugar?"
+        },
+        {
+          "text": "Danke für den Kaffee!",
+          "translation": "Thanks for the coffee!"
+        },
+        {
+          "text": "Ist das für mich?",
+          "translation": "Is that for me?"
+        },
+        {
+          "text": "Noch eine Tasse Kaffee?",
+          "translation": "Another cup of coffee?"
+        },
+        {
+          "text": "Tom möchte einen Kaffee.",
+          "translation": "Tom would like a coffee."
+        }
+      ],
+      "sound": "ö in möchte: say the short e in \"bet\" and round your lips",
+      "culture": "In many cafés you sit down first and the waiter comes to you.",
+      "mistakes": [
+        {
+          "wrong": "Ich möchte ein Kaffee.",
+          "right": "Ich möchte einen Kaffee.",
+          "reason": "Kaffee is a der word, so here it needs einen."
+        },
+        {
+          "wrong": "Ich möchte einen Cola.",
+          "right": "Ich möchte eine Cola.",
+          "reason": "Cola is a die word, so it takes eine."
+        }
+      ],
+      "scene": {
+        "title": "Lena orders for you",
+        "question": "How do you want your coffee?",
+        "answer": "With milk, without sugar",
+        "lines": [
+          {
+            "speaker": "Lena",
+            "text": "Was möchtest du?",
+            "translation": "What would you like?"
+          },
+          {
+            "speaker": "You",
+            "text": "Einen Kaffee, bitte.",
+            "translation": "A coffee, please."
+          },
+          {
+            "speaker": "Lena",
+            "text": "Mit Milch?",
+            "translation": "With milk?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ja, mit Milch, aber ohne Zucker.",
+            "translation": "Yes, with milk, but without sugar."
+          },
+          {
+            "speaker": "Lena",
+            "text": "Möchtest du auch Kuchen?",
+            "translation": "Would you like some cake too?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ja, bitte! Was nimmst du?",
+            "translation": "Yes, please! What are you having?"
+          },
+          {
+            "speaker": "Lena",
+            "text": "Ich nehme einen Tee.",
+            "translation": "I'll have a tea."
+          }
+        ]
+      },
+      "speakingTask": "Order a drink the way you like it.",
+      "writingTask": "Text Lena what you'd like."
+    },
+    {
+      "id": "2.2",
+      "can": "talk to the waiter and ask what they have",
+      "needs": [
+        "2.1"
+      ],
+      "words": [
+        {
+          "text": "Sie",
+          "translation": "you (formal)",
+          "forms": [
+            "sie"
+          ]
+        },
+        {
+          "text": "haben",
+          "translation": "to have",
+          "forms": [
+            "habe",
+            "hast",
+            "hat",
+            "haben"
+          ]
+        },
+        {
+          "text": "der Hunger",
+          "translation": "hunger",
+          "forms": [
+            "hunger"
+          ]
+        },
+        {
+          "text": "der Durst",
+          "translation": "thirst",
+          "forms": [
+            "durst"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "wir",
+          "translation": "we",
+          "forms": [
+            "wir"
+          ]
+        },
+        {
+          "text": "möchten",
+          "translation": "would like (with wir, Sie)",
+          "forms": [
+            "möchten"
+          ]
+        },
+        {
+          "text": "etwas",
+          "translation": "something",
+          "forms": [
+            "etwas"
+          ]
+        },
+        {
+          "text": "essen",
+          "translation": "to eat",
+          "forms": [
+            "essen"
+          ]
+        },
+        {
+          "text": "trinken",
+          "translation": "to drink",
+          "forms": [
+            "trinken"
+          ]
+        },
+        {
+          "text": "die Suppe",
+          "translation": "soup",
+          "forms": [
+            "suppe"
+          ],
+          "picture": "🍲"
+        },
+        {
+          "text": "die Karte",
+          "translation": "menu, card",
+          "forms": [
+            "karte",
+            "die"
+          ]
+        },
+        {
+          "text": "frei",
+          "translation": "free, not taken",
+          "forms": [
+            "frei"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "heute",
+          "translation": "today",
+          "forms": [
+            "heute"
+          ]
+        },
+        {
+          "text": "leider",
+          "translation": "unfortunately",
+          "forms": [
+            "leider"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "gern",
+          "translation": "gladly",
+          "forms": [
+            "gern"
+          ]
+        },
+        {
+          "text": "sonst noch",
+          "translation": "else",
+          "forms": [
+            "sonst",
+            "noch"
+          ],
+          "recognizeOnly": true
+        }
+      ],
+      "pattern": {
+        "title": "Sie and wir",
+        "note": "With Sie and wir, almost every verb ends in -en, just like the dictionary form: Was möchten Sie? Wir haben Hunger.",
+        "examples": [
+          "Was möchten Sie?",
+          "Haben Sie Kaffee?",
+          "Wir haben Hunger."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Was möchten Sie?",
+          "translation": "What would you like?"
+        },
+        {
+          "text": "Was trinken Sie?",
+          "translation": "What are you drinking?"
+        },
+        {
+          "text": "Möchten Sie Kaffee?",
+          "translation": "Would you like coffee?"
+        },
+        {
+          "text": "Sonst noch etwas?",
+          "translation": "Anything else?"
+        },
+        {
+          "text": "Ja, gern.",
+          "translation": "Yes, please."
+        },
+        {
+          "text": "Haben Sie Kaffee?",
+          "translation": "Do you have coffee?"
+        },
+        {
+          "text": "Haben Sie Zucker?",
+          "translation": "Do you have sugar?"
+        },
+        {
+          "text": "Haben Sie Hunger?",
+          "translation": "Are you hungry?"
+        },
+        {
+          "text": "Ich habe Hunger.",
+          "translation": "I'm hungry."
+        },
+        {
+          "text": "Hast du Hunger?",
+          "translation": "Are you hungry?"
+        },
+        {
+          "text": "Hast du Durst?",
+          "translation": "Are you thirsty?"
+        },
+        {
+          "text": "Ich habe Durst.",
+          "translation": "I'm thirsty."
+        },
+        {
+          "text": "Wir haben Hunger.",
+          "translation": "We're hungry."
+        },
+        {
+          "text": "Tom hat Hunger.",
+          "translation": "Tom is hungry."
+        },
+        {
+          "text": "Möchtest du etwas trinken?",
+          "translation": "Would you like something to drink?"
+        },
+        {
+          "text": "Ich möchte etwas essen.",
+          "translation": "I'd like to eat something."
+        },
+        {
+          "text": "Heute nicht!",
+          "translation": "Not today!"
+        },
+        {
+          "text": "Leider nicht.",
+          "translation": "Unfortunately not."
+        },
+        {
+          "text": "Ist hier noch frei?",
+          "translation": "Is this seat free?"
+        },
+        {
+          "text": "Die Karte, bitte!",
+          "translation": "The menu, please!"
+        }
+      ],
+      "sound": "u in Suppe is short, u in gut is long",
+      "culture": "In a busy café you can share a table. Ask first: Ist hier noch frei?",
+      "mistakes": [
+        {
+          "wrong": "Ich bin Hunger.",
+          "right": "Ich habe Hunger.",
+          "reason": "In German you have hunger."
+        },
+        {
+          "wrong": "Was möchtest Sie?",
+          "right": "Was möchten Sie?",
+          "reason": "With Sie the verb ends in -en."
+        }
+      ],
+      "scene": {
+        "title": "No cake today",
+        "question": "What does the café not have?",
+        "answer": "Cake",
+        "lines": [
+          {
+            "speaker": "Waiter",
+            "text": "Guten Tag! Was möchten Sie?",
+            "translation": "Hello! What would you like?"
+          },
+          {
+            "speaker": "You",
+            "text": "Guten Tag! Haben Sie Kuchen?",
+            "translation": "Hello! Do you have cake?"
+          },
+          {
+            "speaker": "Waiter",
+            "text": "Nein, heute leider nicht.",
+            "translation": "No, unfortunately not today."
+          },
+          {
+            "speaker": "You",
+            "text": "Haben Sie Suppe?",
+            "translation": "Do you have soup?"
+          },
+          {
+            "speaker": "Waiter",
+            "text": "Ja, die Suppe ist sehr gut.",
+            "translation": "Yes, the soup is very good."
+          },
+          {
+            "speaker": "You",
+            "text": "Ich nehme eine Suppe und ein Wasser, bitte.",
+            "translation": "I'll have a soup and a water, please."
+          },
+          {
+            "speaker": "Waiter",
+            "text": "Sonst noch etwas?",
+            "translation": "Anything else?"
+          },
+          {
+            "speaker": "You",
+            "text": "Nein, danke.",
+            "translation": "No, thank you."
+          }
+        ]
+      },
+      "speakingTask": "Ask what the café has, then order.",
+      "writingTask": "Write a note asking Tom if he's hungry."
+    },
+    {
+      "id": "2.3",
+      "can": "say what you like and how it tastes",
+      "needs": [
+        "2.2"
+      ],
+      "words": [
+        {
+          "text": "schmecken",
+          "translation": "to taste",
+          "forms": [
+            "schmeckt"
+          ]
+        },
+        {
+          "text": "lecker",
+          "translation": "delicious",
+          "forms": [
+            "lecker"
+          ]
+        },
+        {
+          "text": "heiß",
+          "translation": "hot",
+          "forms": [
+            "heiß"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "kalt",
+          "translation": "cold",
+          "forms": [
+            "kalt"
+          ]
+        },
+        {
+          "text": "süß",
+          "translation": "sweet",
+          "forms": [
+            "süß"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "zu",
+          "translation": "too",
+          "forms": [
+            "zu"
+          ]
+        },
+        {
+          "text": "viel",
+          "translation": "much, a lot",
+          "forms": [
+            "viel"
+          ]
+        },
+        {
+          "text": "trinken",
+          "translation": "to drink",
+          "forms": [
+            "trinke",
+            "trinkst",
+            "trinkt"
+          ]
+        },
+        {
+          "text": "essen",
+          "translation": "to eat",
+          "forms": [
+            "esse",
+            "isst"
+          ]
+        },
+        {
+          "text": "mögen",
+          "translation": "to like",
+          "forms": [
+            "mag",
+            "magst"
+          ]
+        },
+        {
+          "text": "das Brot",
+          "translation": "bread",
+          "forms": [
+            "brot"
+          ],
+          "picture": "🍞"
+        },
+        {
+          "text": "der, die, das",
+          "translation": "the",
+          "forms": [
+            "der",
+            "die",
+            "das"
+          ]
+        }
+      ],
+      "pattern": {
+        "title": "Saying you like something",
+        "note": "Use mag for things: Ich mag Kaffee. Add gern to a verb for things you like doing: Ich esse gern.",
+        "examples": [
+          "Ich mag Kaffee.",
+          "Magst du Kaffee?",
+          "Ich esse gern."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Schmeckt es?",
+          "translation": "Does it taste good?"
+        },
+        {
+          "text": "Schmeckt es gut?",
+          "translation": "Does it taste good?"
+        },
+        {
+          "text": "Das ist lecker!",
+          "translation": "That's delicious!"
+        },
+        {
+          "text": "Das Brot ist lecker.",
+          "translation": "The bread is delicious."
+        },
+        {
+          "text": "Der Kaffee ist kalt.",
+          "translation": "The coffee is cold."
+        },
+        {
+          "text": "Der Tee ist heiß.",
+          "translation": "The tea is hot."
+        },
+        {
+          "text": "Die Suppe ist heiß.",
+          "translation": "The soup is hot."
+        },
+        {
+          "text": "Die Suppe ist kalt.",
+          "translation": "The soup is cold."
+        },
+        {
+          "text": "Es ist zu kalt.",
+          "translation": "It's too cold."
+        },
+        {
+          "text": "Das ist viel zu süß!",
+          "translation": "That's much too sweet!"
+        },
+        {
+          "text": "Trinkst du Kaffee?",
+          "translation": "Do you drink coffee?"
+        },
+        {
+          "text": "Ich trinke Tee.",
+          "translation": "I drink tea."
+        },
+        {
+          "text": "Was trinkst du?",
+          "translation": "What are you drinking?"
+        },
+        {
+          "text": "Er trinkt Tee.",
+          "translation": "He drinks tea."
+        },
+        {
+          "text": "Was isst du?",
+          "translation": "What are you eating?"
+        },
+        {
+          "text": "Ich esse Brot.",
+          "translation": "I'm eating bread."
+        },
+        {
+          "text": "Ich esse gern.",
+          "translation": "I like eating."
+        },
+        {
+          "text": "Magst du Kaffee?",
+          "translation": "Do you like coffee?"
+        },
+        {
+          "text": "Ich mag Kaffee.",
+          "translation": "I like coffee."
+        },
+        {
+          "text": "Sie mag Kuchen.",
+          "translation": "She likes cake."
+        }
+      ],
+      "sound": "ß always sounds like ss: heiß, süß",
+      "culture": "Before eating, people say Guten Appetit! Answer with Danke, gleichfalls!",
+      "mistakes": [
+        {
+          "wrong": "Ich magst Kaffee.",
+          "right": "Ich mag Kaffee.",
+          "reason": "After ich it's mag, with no ending."
+        },
+        {
+          "wrong": "Was esst du?",
+          "right": "Was isst du?",
+          "reason": "essen changes its vowel after du."
+        }
+      ],
+      "scene": {
+        "title": "Cold soup",
+        "question": "What's wrong with the soup?",
+        "answer": "It's cold",
+        "lines": [
+          {
+            "speaker": "Lena",
+            "text": "Schmeckt es?",
+            "translation": "Does it taste good?"
+          },
+          {
+            "speaker": "You",
+            "text": "Nein, die Suppe ist kalt.",
+            "translation": "No, the soup is cold."
+          },
+          {
+            "speaker": "Lena",
+            "text": "Oh nein! Der Tee ist heiß. Magst du Tee?",
+            "translation": "Oh no! The tea is hot. Do you like tea?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ja, ich trinke gern Tee.",
+            "translation": "Yes, I like drinking tea."
+          },
+          {
+            "speaker": "Lena",
+            "text": "Möchtest du auch Brot?",
+            "translation": "Would you like some bread too?"
+          },
+          {
+            "speaker": "You",
+            "text": "Ja, gern. Das Brot ist lecker!",
+            "translation": "Yes, please. The bread is delicious!"
+          }
+        ]
+      },
+      "speakingTask": "Say what you like and what something tastes like.",
+      "writingTask": "Write a one-line café review."
+    },
+    {
+      "id": "2.4",
+      "can": "ask the price and pay",
+      "needs": [
+        "2.2"
+      ],
+      "words": [
+        {
+          "text": "zahlen",
+          "translation": "to pay",
+          "forms": [
+            "zahlen"
+          ]
+        },
+        {
+          "text": "die Rechnung",
+          "translation": "bill",
+          "forms": [
+            "rechnung"
+          ],
+          "picture": "🧾"
+        },
+        {
+          "text": "zusammen",
+          "translation": "together",
+          "forms": [
+            "zusammen"
+          ]
+        },
+        {
+          "text": "getrennt",
+          "translation": "separately",
+          "forms": [
+            "getrennt"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "wie viel",
+          "translation": "how much",
+          "forms": [
+            "viel"
+          ]
+        },
+        {
+          "text": "zu viel",
+          "translation": "too much",
+          "forms": [
+            "zu",
+            "viel"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "kosten",
+          "translation": "to cost",
+          "forms": [
+            "kostet",
+            "kosten"
+          ]
+        },
+        {
+          "text": "Das macht …",
+          "translation": "That comes to …",
+          "forms": [
+            "macht"
+          ]
+        },
+        {
+          "text": "der Euro",
+          "translation": "euro",
+          "forms": [
+            "euro"
+          ],
+          "picture": "💶"
+        },
+        {
+          "text": "stimmen",
+          "translation": "to be right",
+          "forms": [
+            "stimmt"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "Stimmt so.",
+          "translation": "Keep the change.",
+          "forms": [
+            "so"
+          ]
+        },
+        {
+          "text": "bar",
+          "translation": "in cash",
+          "forms": [
+            "bar"
+          ],
+          "recognizeOnly": true
+        },
+        {
+          "text": "mit Karte",
+          "translation": "by card",
+          "forms": [
+            "karte"
+          ]
+        },
+        {
+          "text": "eins bis zwölf",
+          "translation": "one to twelve",
+          "forms": [
+            "eins",
+            "zwei",
+            "drei",
+            "vier",
+            "fünf",
+            "sechs",
+            "sieben",
+            "acht",
+            "neun",
+            "zehn",
+            "elf",
+            "zwölf"
+          ]
+        }
+      ],
+      "pattern": {
+        "title": "Prices and numbers",
+        "note": "Ask Was kostet das? The waiter often answers with Das macht … Euro. Euro stays the same after a number: zwei Euro, zehn Euro. One euro is ein Euro, not eins Euro.",
+        "examples": [
+          "Was kostet das?",
+          "Das macht drei Euro.",
+          "Das kostet zwei Euro."
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Ich möchte zahlen.",
+          "translation": "I'd like to pay."
+        },
+        {
+          "text": "Zahlen, bitte!",
+          "translation": "The bill, please!"
+        },
+        {
+          "text": "Die Rechnung, bitte!",
+          "translation": "The bill, please!"
+        },
+        {
+          "text": "Hier ist die Rechnung.",
+          "translation": "Here's the bill."
+        },
+        {
+          "text": "Zusammen oder getrennt?",
+          "translation": "Together or separately?"
+        },
+        {
+          "text": "Was kostet das?",
+          "translation": "What does that cost?"
+        },
+        {
+          "text": "Wie viel kostet das?",
+          "translation": "How much does that cost?"
+        },
+        {
+          "text": "Was kostet ein Bier?",
+          "translation": "How much is a beer?"
+        },
+        {
+          "text": "Was kostet der Kaffee?",
+          "translation": "How much is the coffee?"
+        },
+        {
+          "text": "Das kostet zwei Euro.",
+          "translation": "That costs two euros."
+        },
+        {
+          "text": "Das macht drei Euro.",
+          "translation": "That comes to three euros."
+        },
+        {
+          "text": "Es kostet zehn Euro.",
+          "translation": "It costs ten euros."
+        },
+        {
+          "text": "Bar oder mit Karte?",
+          "translation": "Cash or card?"
+        },
+        {
+          "text": "Zahlen Sie in bar?",
+          "translation": "Are you paying in cash?"
+        },
+        {
+          "text": "Stimmt so.",
+          "translation": "Keep the change."
+        },
+        {
+          "text": "Das stimmt nicht.",
+          "translation": "That's not right."
+        },
+        {
+          "text": "Das stimmt!",
+          "translation": "That's right!"
+        },
+        {
+          "text": "Das ist zu viel.",
+          "translation": "That's too much."
+        },
+        {
+          "text": "Drei Kaffee, bitte.",
+          "translation": "Three coffees, please."
+        },
+        {
+          "text": "Zwei Bier, bitte!",
+          "translation": "Two beers, please!"
+        }
+      ],
+      "sound": "z sounds like ts: zwei, zehn, zahlen",
+      "culture": "Tell the waiter the total you want to pay, including the tip, or say Stimmt so. Some places only take cash.",
+      "mistakes": [
+        {
+          "wrong": "Das kostet zwei Euros.",
+          "right": "Das kostet zwei Euro.",
+          "reason": "After a number, Euro has no -s."
+        },
+        {
+          "wrong": "Ich zahlen möchte.",
+          "right": "Ich möchte zahlen.",
+          "reason": "möchte comes second and the other verb goes to the end."
+        }
+      ],
+      "scene": {
+        "title": "The wrong bill",
+        "question": "What's the right total?",
+        "answer": "Nine euros",
+        "lines": [
+          {
+            "speaker": "You",
+            "text": "Zahlen, bitte!",
+            "translation": "The bill, please!"
+          },
+          {
+            "speaker": "Waiter",
+            "text": "Zusammen oder getrennt?",
+            "translation": "Together or separately?"
+          },
+          {
+            "speaker": "You",
+            "text": "Zusammen, bitte.",
+            "translation": "Together, please."
+          },
+          {
+            "speaker": "Waiter",
+            "text": "Das macht zwölf Euro.",
+            "translation": "That comes to twelve euros."
+          },
+          {
+            "speaker": "You",
+            "text": "Entschuldigung, das stimmt nicht. Was kostet der Tee?",
+            "translation": "Excuse me, that's not right. How much is the tea?"
+          },
+          {
+            "speaker": "Waiter",
+            "text": "Der Tee kostet drei Euro. Oh, Entschuldigung! Das macht neun Euro.",
+            "translation": "The tea costs three euros. Oh, sorry! That comes to nine euros."
+          },
+          {
+            "speaker": "You",
+            "text": "Hier, zehn Euro. Stimmt so.",
+            "translation": "Here, ten euros. Keep the change."
+          }
+        ]
+      },
+      "speakingTask": "Ask for the bill, check it and pay.",
+      "writingTask": "Text Lena how much the coffee costs."
+    }
+  ],
+  "story": {
+    "title": "Tom hat Hunger",
+    "titleTranslation": "Tom is hungry",
+    "text": "Tom ist im Café. Er hat Hunger und Durst. Er möchte einen Kaffee und eine Suppe. Der Kaffee ist gut, aber die Suppe ist kalt. Tom isst Brot. Das Brot ist lecker! Jetzt möchte er zahlen. Das macht acht Euro. Aber Tom hat kein Geld! Lena kommt und zahlt. „Danke, Lena!“ – „Kein Problem. Morgen zahlst du!“",
+    "glossary": [
+      {
+        "text": "im Café",
+        "translation": "in the café"
+      },
+      {
+        "text": "kein Geld",
+        "translation": "no money"
+      },
+      {
+        "text": "zahlt / zahlst",
+        "translation": "pays / pay"
+      }
+    ],
+    "claims": [
+      {
+        "text": "Die Suppe ist heiß.",
+        "isTrue": false
+      },
+      {
+        "text": "Das Brot ist lecker.",
+        "isTrue": true
+      },
+      {
+        "text": "Tom zahlt heute.",
+        "isTrue": false
+      },
+      {
+        "text": "Lena kommt.",
+        "isTrue": true
+      }
+    ],
+    "replyTask": "Write Tom's thank-you text to Lena."
+  },
+  "mission": {
+    "title": "Coffee for two",
+    "problem": "The cake has run out, and the bill is wrong.",
+    "goals": [
+      "order for yourself and Lena",
+      "choose something else when there's no cake",
+      "ask for the bill",
+      "say it's wrong and ask what the coffee costs",
+      "pay"
+    ],
+    "lines": [
+      {
+        "speaker": "Waiter",
+        "text": "Guten Tag! Was möchten Sie?",
+        "translation": "Hello! What would you like?"
+      },
+      {
+        "speaker": "Waiter",
+        "text": "Kuchen haben wir heute leider nicht. Möchten Sie eine Suppe?",
+        "translation": "Unfortunately we have no cake today. Would you like a soup?"
+      },
+      {
+        "speaker": "Waiter",
+        "text": "Gern. Sonst noch etwas?",
+        "translation": "Certainly. Anything else?"
+      },
+      {
+        "speaker": "Waiter",
+        "text": "Hier ist die Rechnung. Das macht zwölf Euro.",
+        "translation": "Here's the bill. That comes to twelve euros."
+      },
+      {
+        "speaker": "Waiter",
+        "text": "Oh, Entschuldigung! Der Kaffee kostet drei Euro. Das macht neun Euro. Bar oder mit Karte?",
+        "translation": "Oh, sorry! The coffee costs three euros. That comes to nine euros. Cash or card?"
+      }
+    ]
+  }
+}

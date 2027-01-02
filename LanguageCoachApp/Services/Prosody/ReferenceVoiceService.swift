@@ -9,10 +9,12 @@ public final class ReferenceVoiceService {
 
     public init() {}
 
-    public func speak(_ text: String, locale: String) {
+    public func speak(_ text: String, locale: String, slowly: Bool = false) {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         speaker.stopSpeaking(at: .immediate)
-        speaker.speak(Self.utterance(text, locale: locale))
+        let utterance = Self.utterance(text, locale: locale)
+        if slowly { utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.6 }
+        speaker.speak(utterance)
     }
 
     public func stop() { speaker.stopSpeaking(at: .immediate) }

@@ -4,6 +4,9 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @Environment(AppDependencies.self) private var deps
 
+    @AppStorage(LiveConversationService.modelSettingKey) private var liveModel = ""
+    @AppStorage("live_correction_style") private var correctionStyle = CorrectionStyle.balanced
+
     @State private var azureKey = ""
     @State private var azureRegion = ""
     @State private var geminiKey = ""
@@ -42,6 +45,19 @@ struct SettingsView: View {
                     Text("Coaching tips with Gemini (optional)")
                 } footer: {
                     Text("Only used when a word or sound scores below the coaching level you set.")
+                }
+
+                Section {
+                    Picker("Corrections", selection: $correctionStyle) {
+                        ForEach(CorrectionStyle.allCases) { Text($0.label).tag($0) }
+                    }
+                    TextField("Live model (blank = automatic)", text: $liveModel)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                } header: {
+                    Text("Live conversation")
+                } footer: {
+                    Text("Uses your Gemini key. Your voice goes to Google while you talk. On the free plan Google may use it to improve its products, and people may review it.")
                 }
 
                 Section("Coaching level and usage") {
@@ -111,10 +127,14 @@ struct SettingsView: View {
                     Text("Save the file to iCloud Drive or AirDrop it, then restore it on your other device. Restoring adds to the progress already there. API keys are never included, so enter those on each device.")
                 }
 
-                Section("Learning history") {
+                Section {
                     Button("Erase learning history", role: .destructive) {
                         showResetConfirm = true
                     }
+                } header: {
+                    Text("Learning history")
+                } footer: {
+                    Text("Most practice sentences in the German course come from [Tatoeba](https://tatoeba.org), shared under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).")
                 }
             }
             .navigationTitle("Settings")

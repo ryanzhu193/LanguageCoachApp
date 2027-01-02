@@ -71,6 +71,56 @@ final class ScreenshotTests: XCTestCase {
         showResults(name: "zh")
     }
 
+    func testCourse() {
+        launch("de-DE")
+        row("Next lesson").tap()
+        XCTAssertTrue(app.staticTexts["The wrong name"].waitForExistence(timeout: 10))
+        snap("course-01-scene")
+        button("Continue", scrolling: true).tap()
+        snap("course-02-note")
+        button("Continue", scrolling: true).tap()
+        snap("course-03-new-sentence")
+        button("Try it", scrolling: true).tap()
+        snap("course-04-exercise")
+        goBack()
+        row("All units and goals").tap()
+        snap("course-05-map")
+        row("Mission: The flat party").tap()
+        snap("course-06-mission")
+    }
+
+    func testLiveConversation() {
+        launch("de-DE")
+        row("Chat with Lena").tap()
+        snap("live-01-start")
+        for (number, state) in [("02", "talking"), ("03", "ended")] {
+            launch("de-DE", extra: ["SAMPLE_LIVE": state])
+            row("Chat with Lena").tap()
+            snap("live-\(number)-sample-\(state)")
+        }
+    }
+
+    /// Going back to the home screen once froze the app on iPad.
+    func testHomeStaysResponsive() {
+        launch("de-DE")
+        app.swipeUp()
+        for _ in 0..<4 {
+            open("Speaking")
+            goBack()
+            XCTAssertTrue(button("Spelling").waitForExistence(timeout: 20))
+            open("Spelling")
+            goBack()
+        }
+        row("All units and goals").tap()
+        for _ in 0..<3 {
+            app.swipeUp()
+            row("Mission: Coffee for two").tap()
+            XCTAssertTrue(app.buttons["Start the check"].waitForExistence(timeout: 20))
+            goBack()
+        }
+        XCTAssertTrue(button("Mission: Coffee for two").waitForExistence(timeout: 20))
+    }
+
     /// The workflow switches the simulator to dark mode and then runs only this test.
     func testDarkMode() {
         launch("zh-CN")
@@ -88,9 +138,10 @@ final class ScreenshotTests: XCTestCase {
 
     // MARK: - Steps
 
-    private func launch(_ language: String, spoken: String? = nil) {
+    private func launch(_ language: String, spoken: String? = nil, extra: [String: String] = [:]) {
         app = XCUIApplication()
         app.launchArguments = ["-selected_language_pack_id", language]
+        app.launchEnvironment = extra
         if let spoken {
             app.launchEnvironment = ["SAMPLE_SPOKEN_TEXT": spoken, "SAMPLE_LOCALE": language]
         }
@@ -116,9 +167,7 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private func open(_ title: String) {
-        let row = app.staticTexts[title]
-        reveal(row)
-        row.tap()
+        row(title).tap()
         XCTAssertTrue(app.buttons["Next Card"].waitForExistence(timeout: 10))
     }
 
@@ -155,6 +204,19 @@ final class ScreenshotTests: XCTestCase {
 
     private func button(_ start: String) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+    }
+
+    private func button(_ title: String, scrolling: Bool) -> XCUIElement {
+        let found = app.buttons[title]
+        if scrolling { reveal(found) }
+        return found
+    }
+
+    private func row(_ title: String) -> XCUIElement {
+        let found = button(title)
+        _ = found.waitForExistence(timeout: 10)
+        reveal(found)
+        return found
     }
 
     private func reveal(_ element: XCUIElement) {

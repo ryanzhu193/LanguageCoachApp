@@ -6,6 +6,8 @@ import Observation
 @Observable
 public final class AppDependencies {
     public let packs: [LanguagePackBundle]
+    /// Courses by pack id, for the languages that have one.
+    public let courses: [String: Course]
     public var selectedPackId: String {
         didSet {
             UserDefaults.standard.set(selectedPackId, forKey: "selected_language_pack_id")
@@ -45,6 +47,9 @@ public final class AppDependencies {
     ) {
         let loadedPacks = LanguagePackLoader.loadBundledPacks(from: bundle)
         self.packs = loadedPacks
+        self.courses = Dictionary(uniqueKeysWithValues: loadedPacks.compactMap { loaded in
+            Course.load(packId: loaded.pack.id, from: bundle).map { (loaded.pack.id, $0) }
+        })
 
         let savedPackId = UserDefaults.standard.string(forKey: "selected_language_pack_id")
         if let savedPackId, loadedPacks.contains(where: { $0.pack.id == savedPackId }) {
@@ -95,6 +100,19 @@ public final class AppDependencies {
 
     public var activeBundle: LanguagePackBundle? {
         packs.first { $0.pack.id == selectedPackId } ?? packs.first
+    }
+
+    /// What the learner said in the last recording, as free on-device speech recognition hears it.
+    func wordsHeard(expecting line: String, pack: LanguagePack) async throws -> String {
+        guard let url = recorder.lastRecordingURL else { return "" }
+        #if DEBUG
+        if PreviewSupport.isOn { return line }
+        #endif
+        let result = try await appleSpeechEngine.assess(
+            audioURL: url, referenceText: line, pack: pack, durationSeconds: recorder.lastDurationSeconds
+        )
+        recorder.clearRecording()
+        return result.recognizedText
     }
 
     public var isAzureConfigured: Bool {
