@@ -217,8 +217,9 @@ final class LiveAudio: @unchecked Sendable {
 
     private func schedule(_ id: Int, _ buffer: AVAudioPCMBuffer) {
         let current = lock.withLock { generation }
-        player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self] _ in
-            guard let self else { return }
+        player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self, weak engine] _ in
+            // When the engine stops, everything still waiting is reported as played. Keep it for the restart.
+            guard let self, engine?.isRunning == true else { return }
             let isQuiet: Bool = self.lock.withLock {
                 // Stopping the player also ends up here, without the speech having been heard.
                 guard current == self.generation else { return false }

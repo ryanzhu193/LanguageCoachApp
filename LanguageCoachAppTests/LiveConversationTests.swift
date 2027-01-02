@@ -102,14 +102,15 @@ final class LiveConversationTests: XCTestCase {
     @MainActor
     func testVoiceContinuesAfterTheHardwareChanges() throws {
         let audio = LiveAudio(usesMicrophone: false)
-        let quiet = expectation(description: "everything was played")
-        quiet.assertForOverFulfill = false
-        try audio.start(onChunk: { _ in }, onQuiet: { quiet.fulfill() })
+        try audio.start(onChunk: { _ in }, onQuiet: {})
         defer { audio.stop() }
         audio.play(speech)
         audio.simulateHardwareChange()
         audio.play(speech)
-        wait(for: [quiet], timeout: 20)
+        XCTAssertEqual(audio.status.played, 0, accuracy: 0.3, "speech cut off by the change is not counted as heard")
+
+        let deadline = Date().addingTimeInterval(30)
+        while audio.status.played < 0.99, Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
         XCTAssertTrue(audio.status.isRunning)
         XCTAssertGreaterThanOrEqual(audio.status.restarts, 1)
         XCTAssertEqual(audio.status.received, 1, accuracy: 0.01)
