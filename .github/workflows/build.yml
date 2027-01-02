@@ -74,6 +74,11 @@ jobs:
           echo "udid=$SIM_ID" >> "$GITHUB_OUTPUT"
           echo "Selected simulator UDID: $SIM_ID"
 
+      - name: Let the live conversation test use the simulator's microphone
+        run: |
+          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+          xcrun simctl privacy "${{ steps.sim.outputs.udid }}" grant microphone com.example.languagecoachapp || true
+
       - name: Run unit tests (iOS Simulator)
         run: |
           xcodebuild test \

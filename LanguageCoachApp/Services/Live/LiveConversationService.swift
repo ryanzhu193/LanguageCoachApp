@@ -29,9 +29,18 @@ public final class LiveConversationService {
     public static let models = ["gemini-4-live", "gemini-live-1", "gemini-3.8-live"]
     public static let modelSettingKey = "gemini_live_model"
 
-    private let keychain: KeychainStore
-    private var socket: URLSessionWebSocketTask?
-    private var audio: LiveAudio?
+    /// The parts a test replaces.
+    struct Setup {
+        var key: () -> String
+        var open: (String) -> any LiveSocket = { GoogleLiveSocket(key: $0) }
+        var usesMicrophone = true
+        /// One step of the sound check, in seconds.
+        var tick = 1.0
+    }
+
+    private let parts: Setup
+    private var socket: (any LiveSocket)?
+    private(set) var audio: LiveAudio?
     private var runner: Task<Void, Never>?
     private var startNewTurn = true
     private var monitor: Task<Void, Never>?
@@ -42,7 +51,9 @@ public final class LiveConversationService {
     private var messagesLogged = 0
     @ObservationIgnored private var isSample = false
 
-    public init(keychain: KeychainStore = .shared) { self.keychain = keychain }
+    public init(keychain: KeychainStore = .shared) { parts = Setup(key: { keychain.read(.geminiAPIKey) }) }
+
+    init(parts: Setup) { self.parts = parts }
 
     /// Loudness right now, for the wave. Read it often: it isn't observed.
     var soundLevel: Double {
@@ -81,9 +92,11 @@ public final class LiveConversationService {
     // MARK: - Connection
 
     private func run(_ scenario: LiveScenario) async {
-        let key = keychain.read(.geminiAPIKey)
+        let key = parts.key()
         guard !key.isEmpty else { return fail(.noKey) }
-        guard await AVAudioApplication.requestRecordPermission() else { return fail(.microphoneDenied) }
+        if parts.usesMicrophone {
+            guard await AVAudioApplication.requestRecordPermission() else { return fail(.microphoneDenied) }
+        }
 
         let preferred = UserDefaults.standard.string(forKey: Self.modelSettingKey)?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -93,12 +106,12 @@ public final class LiveConversationService {
             if Task.isCancelled { return }
             do {
                 let socket = try await connect(model: model, key: key, scenario: scenario)
-                guard !Task.isCancelled else { return socket.cancel() }
+                guard !Task.isCancelled else { return socket.close() }
                 self.socket = socket
                 modelInUse = model
                 log("Connected to \(model)")
                 // Before the microphone starts, so background noise can't get in the way of the first line.
-                try await socket.send(.string(Self.string(LiveMessages.turn(scenario.opening))))
+                try await socket.send(LiveMessages.turn(scenario.opening))
                 try startAudio(on: socket)
                 phase = .listening
                 watchSound(opening: scenario.opening, canSwitch: model != candidates.last)
@@ -124,39 +137,32 @@ public final class LiveConversationService {
     }
 
     /// Opens a socket and waits until the model says it's ready.
-    private func connect(model: String, key: String, scenario: LiveScenario) async throws -> URLSessionWebSocketTask {
-        let address = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
-        var request = URLRequest(url: URL(string: address)!)
-        request.timeoutInterval = 20
-        // In a header rather than the address, so the key can't end up in a log of web addresses.
-        request.setValue(key, forHTTPHeaderField: "x-goog-api-key")
-        let socket = URLSession.shared.webSocketTask(with: request)
-        socket.maximumMessageSize = 16 * 1024 * 1024
-        socket.resume()
+    private func connect(model: String, key: String, scenario: LiveScenario) async throws -> any LiveSocket {
+        let socket = parts.open(key)
         let timeout = Task {
             try await Task.sleep(nanoseconds: 15_000_000_000)
-            socket.cancel(with: .goingAway, reason: nil)
+            socket.close()
         }
         defer { timeout.cancel() }
         do {
             let setup = try LiveMessages.setup(model: model, instructions: scenario.instructions, voice: scenario.voice)
-            try await socket.send(.string(Self.string(setup)))
+            try await socket.send(setup)
             while true {
-                if LiveMessages.events(from: Self.data(try await socket.receive())).contains(.ready) { return socket }
+                if LiveMessages.events(from: try await socket.receive()).contains(.ready) { return socket }
             }
         } catch {
-            throw Self.explain(socket, error)
+            throw socket.explain(error)
         }
     }
 
-    private func startAudio(on socket: URLSessionWebSocketTask) throws {
-        let audio = LiveAudio()
+    private func startAudio(on socket: any LiveSocket) throws {
+        let audio = LiveAudio(usesMicrophone: parts.usesMicrophone)
         self.audio = audio
         do {
             try audio.start(
                 onChunk: { chunk in
                     guard let message = try? LiveMessages.audio(chunk) else { return }
-                    socket.send(.string(Self.string(message))) { _ in }
+                    socket.post(message)
                 },
                 onQuiet: { [weak self] in
                     Task { @MainActor [weak self] in
@@ -173,10 +179,11 @@ public final class LiveConversationService {
 
     /// Keeps the sound going, and says so when it isn't.
     private func watchSound(opening: String, canSwitch: Bool) {
+        let tick = UInt64(parts.tick * 1_000_000_000)
         monitor = Task { [weak self] in
             var seconds = 0
             while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                try? await Task.sleep(nanoseconds: tick)
                 guard let self, !Task.isCancelled, let audio = self.audio else { return }
                 seconds += 1
                 audio.checkHealth()
@@ -185,12 +192,12 @@ public final class LiveConversationService {
                 if seconds % 5 == 0 { self.log(Self.describe(status)) }
                 if !self.didReceiveAudio && seconds == 6, let socket = self.socket, let message = try? LiveMessages.turn(opening) {
                     self.log("Asking for the first line again")
-                    socket.send(.string(Self.string(message))) { _ in }
+                    socket.post(message)
                 }
                 // Some models have been reported to answer with text and silent audio.
                 if !self.didReceiveAudio && seconds >= 14 && canSwitch {
                     self.isSwitching = true
-                    self.socket?.cancel(with: .normalClosure, reason: nil)
+                    self.socket?.close()
                     return
                 }
             }
@@ -222,10 +229,10 @@ public final class LiveConversationService {
         details.append(String(format: "%.0f s: ", Date().timeIntervalSince(startedAt)) + text)
     }
 
-    private func listen(to socket: URLSessionWebSocketTask) async {
+    private func listen(to socket: any LiveSocket) async {
         do {
             while !Task.isCancelled {
-                let data = Self.data(try await socket.receive())
+                let data = try await socket.receive()
                 if messagesLogged < 8 {
                     messagesLogged += 1
                     log("Google sent \(LiveMessages.kinds(in: data))")
@@ -239,12 +246,12 @@ public final class LiveConversationService {
                 close()
                 phase = .ended
             } else {
-                fail(Self.explain(socket, error))
+                fail(socket.explain(error))
             }
         }
     }
 
-    private func handle(_ event: LiveEvent, _ socket: URLSessionWebSocketTask) {
+    private func handle(_ event: LiveEvent, _ socket: any LiveSocket) {
         guard isActive else { return }
         switch event {
         case .ready: break
@@ -272,9 +279,9 @@ public final class LiveConversationService {
         }
     }
 
-    private func answer(_ id: String, _ name: String, _ socket: URLSessionWebSocketTask) {
+    private func answer(_ id: String, _ name: String, _ socket: any LiveSocket) {
         guard let message = try? LiveMessages.toolResult(callId: id, name: name) else { return }
-        socket.send(.string(Self.string(message))) { _ in }
+        socket.post(message)
     }
 
     private func add(_ text: String, isLearner: Bool) {
@@ -305,35 +312,8 @@ public final class LiveConversationService {
         hint = nil
         audio?.stop()
         audio = nil
-        socket?.cancel(with: .normalClosure, reason: nil)
+        socket?.close()
         socket = nil
-    }
-
-    // MARK: - Helpers
-
-    /// Google gives the cause as the reason for closing the socket, or as the HTTP status when it refuses outright.
-    private nonisolated static func explain(_ socket: URLSessionWebSocketTask, _ error: Error) -> LiveError {
-        let reason = socket.closeReason.flatMap { String(data: $0, encoding: .utf8) } ?? ""
-        let status = (socket.response as? HTTPURLResponse)?.statusCode ?? 0
-        return classify(reason: reason, status: status, didClose: socket.closeCode != .invalid)
-    }
-
-    nonisolated static func classify(reason: String, status: Int, didClose: Bool) -> LiveError {
-        let text = reason.lowercased()
-        if text.contains("api key") || [401, 403].contains(status) { return .badKey }
-        if text.contains("quota") || text.contains("exhausted") || text.contains("rate limit") || status == 429 { return .busy }
-        if text.contains("not found") || text.contains("not supported") || status == 404 { return .noModel }
-        return didClose ? .closed(reason) : .noConnection
-    }
-
-    private nonisolated static func string(_ data: Data) -> String { String(decoding: data, as: UTF8.self) }
-
-    private nonisolated static func data(_ message: URLSessionWebSocketTask.Message) -> Data {
-        switch message {
-        case .data(let data): return data
-        case .string(let text): return Data(text.utf8)
-        @unknown default: return Data()
-        }
     }
 
     #if DEBUG

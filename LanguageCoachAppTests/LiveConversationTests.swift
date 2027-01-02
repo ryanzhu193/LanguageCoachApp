@@ -53,7 +53,7 @@ final class LiveConversationTests: XCTestCase {
 
     func testFailuresAreExplained() {
         func cause(_ reason: String, _ status: Int = 101) -> LiveError {
-            LiveConversationService.classify(reason: reason, status: status, didClose: !reason.isEmpty)
+            LiveError.classify(reason: reason, status: status, didClose: !reason.isEmpty)
         }
         XCTAssertEqual(cause("API key not valid. Please pass a valid API key."), .badKey)
         XCTAssertEqual(cause("models/x is not found for API version v1beta"), .noModel)

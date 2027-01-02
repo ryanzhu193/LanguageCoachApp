@@ -87,6 +87,8 @@
 		A942BC35B0439B885097EC68 /* LiveConversationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */; };
 		431FB5202B5B1F41C8D5C9A0 /* GroupedPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */; };
 		2907FB1A02FF55B87174E170 /* SoundWave.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D9E55A99B4F5131639E2D7B /* SoundWave.swift */; };
+		54F01B1753F93DAB67FDB718 /* LiveSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FAAA88B2AC84149A12E42FA /* LiveSocket.swift */; };
+		C35FD05159E261461D3F05A7 /* LiveTalkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B3CFB45F5FDC02186B6F706 /* LiveTalkTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -190,6 +192,8 @@
 		A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveConversationTests.swift"; sourceTree = "<group>"; };
 		C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GroupedPage.swift"; sourceTree = "<group>"; };
 		1D9E55A99B4F5131639E2D7B /* SoundWave.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoundWave.swift"; sourceTree = "<group>"; };
+		6FAAA88B2AC84149A12E42FA /* LiveSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveSocket.swift"; sourceTree = "<group>"; };
+		9B3CFB45F5FDC02186B6F706 /* LiveTalkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveTalkTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -386,6 +390,7 @@
 		34F9A72FA636E49AFC29C445 /* LanguageCoachAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				9B3CFB45F5FDC02186B6F706 /* LiveTalkTests.swift */,
 				A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */,
 				0EF150941D81634046F50ED6 /* CourseTests.swift */,
 				9D3201B35B736A8D4A935E8E /* CharacterDiffTests.swift */,
@@ -437,6 +442,7 @@
 		F990F92C437CB2DB499DD999 /* Live */ = {
 			isa = PBXGroup;
 			children = (
+				6FAAA88B2AC84149A12E42FA /* LiveSocket.swift */,
 				9CA1441A291CA0A51972F4C3 /* LiveScenario.swift */,
 				2AD0B3209EF354988093893E /* LiveMessages.swift */,
 				F8BC0E8E856ED718A4AFD6DC /* LiveConversationService.swift */,
@@ -585,6 +591,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				54F01B1753F93DAB67FDB718 /* LiveSocket.swift in Sources */,
 				2907FB1A02FF55B87174E170 /* SoundWave.swift in Sources */,
 				431FB5202B5B1F41C8D5C9A0 /* GroupedPage.swift in Sources */,
 				2B3E53E8E71803716497994F /* StoryView.swift in Sources */,
@@ -653,6 +660,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C35FD05159E261461D3F05A7 /* LiveTalkTests.swift in Sources */,
 				A942BC35B0439B885097EC68 /* LiveConversationTests.swift in Sources */,
 				E315F15E3EC0892C3BC0C92A /* CourseTests.swift in Sources */,
 				19B19BB3FAC4E022D7E993BF /* CharacterDiffTests.swift in Sources */,
