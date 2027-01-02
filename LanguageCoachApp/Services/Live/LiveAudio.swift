@@ -46,6 +46,7 @@ final class LiveAudio: @unchecked Sendable {
     private var generation = 0
     private var muted = false
     private var state: Status
+    private var voiceLevel = 0.0
 
     init(usesMicrophone: Bool = true, echoRemoval: Bool = true) {
         self.usesMicrophone = usesMicrophone
@@ -55,6 +56,11 @@ final class LiveAudio: @unchecked Sendable {
     var isMuted: Bool {
         get { lock.withLock { muted } }
         set { lock.withLock { muted = newValue } }
+    }
+
+    /// Loudness right now, from 0 to 1. The voice is measured where it is played, so a moving wave means it's audible.
+    var levels: (voice: Double, microphone: Double) {
+        lock.withLock { (waiting.isEmpty ? 0 : voiceLevel, muted ? 0 : state.level) }
     }
 
     var status: Status {
@@ -169,6 +175,11 @@ final class LiveAudio: @unchecked Sendable {
     /// Also used after a hardware change, when the formats may be different from before.
     private func connectAndStart() throws {
         engine.connect(player, to: engine.mainMixerNode, format: playFormat)
+        player.removeTap(onBus: 0)
+        player.installTap(onBus: 0, bufferSize: 1_200, format: nil) { [weak self] buffer, _ in
+            let level = Self.level(of: buffer)
+            self?.lock.withLock { self?.voiceLevel = level }
+        }
         if usesMicrophone { try listen() }
         engine.prepare()
         try engine.start()
@@ -266,6 +277,7 @@ final class LiveAudio: @unchecked Sendable {
 
     private func tearDown() {
         if usesMicrophone { engine.inputNode.removeTap(onBus: 0) }
+        player.removeTap(onBus: 0)
         player.stop()
         engine.stop()
     }

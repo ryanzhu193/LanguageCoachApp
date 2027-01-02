@@ -21,8 +21,6 @@ public final class LiveConversationService {
     public private(set) var modelInUse: String?
     /// Something the learner can act on, while the talk goes on.
     public private(set) var hint: String?
-    /// How loud the learner is, from 0 to 1.
-    public private(set) var level = 0.0
     /// What happened and when, without the key or anything that was said.
     public private(set) var details: [String] = []
     public var isMuted = false { didSet { audio?.isMuted = isMuted } }
@@ -42,8 +40,18 @@ public final class LiveConversationService {
     private var didReceiveAudio = false
     private var isSwitching = false
     private var messagesLogged = 0
+    @ObservationIgnored private var isSample = false
 
     public init(keychain: KeychainStore = .shared) { self.keychain = keychain }
+
+    /// Loudness right now, for the wave. Read it often: it isn't observed.
+    var soundLevel: Double {
+        #if DEBUG
+        if isSample { return 0.6 }
+        #endif
+        guard let levels = audio?.levels else { return 0 }
+        return phase == .speaking ? levels.voice : levels.microphone
+    }
 
     public var isActive: Bool { [.connecting, .listening, .speaking].contains(phase) }
 
@@ -54,7 +62,6 @@ public final class LiveConversationService {
         endingSoon = false
         isMuted = false
         hint = nil
-        level = 0
         details = []
         startedAt = Date()
         didReceiveAudio = false
@@ -174,7 +181,6 @@ public final class LiveConversationService {
                 seconds += 1
                 audio.checkHealth()
                 let status = audio.status
-                self.level = status.level
                 self.hint = Self.hint(for: status, seconds: seconds, didReceiveAudio: self.didReceiveAudio)
                 if seconds % 5 == 0 { self.log(Self.describe(status)) }
                 if !self.didReceiveAudio && seconds == 6, let socket = self.socket, let message = try? LiveMessages.turn(opening) {
@@ -333,6 +339,7 @@ public final class LiveConversationService {
     #if DEBUG
     /// Fills the screen for screenshots. No connection is made.
     func showSample(ended: Bool) {
+        isSample = true
         turns = [
             Turn(id: 0, isLearner: false, text: "Hallo! Was möchtest du?"),
             Turn(id: 1, isLearner: true, text: "Ich möchte ein Kaffee."),
@@ -343,7 +350,7 @@ public final class LiveConversationService {
             said: "Ich möchte ein Kaffee.", correct: "Ich möchte einen Kaffee.",
             reason: "Kaffee is a der word, so here it needs einen."
         )]
-        phase = ended ? .ended : .listening
+        phase = ended ? .ended : .speaking
     }
     #endif
 }

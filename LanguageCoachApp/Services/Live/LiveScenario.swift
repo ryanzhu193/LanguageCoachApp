@@ -28,6 +28,7 @@ public struct LiveScenario: Identifiable, Sendable {
     public let instructions: String
     public let opening: String
     public let voice: String
+    public let partner: String
     /// Things to get done in the conversation.
     public let tasks: [String]
     public let prompts: [Prompt]
@@ -46,7 +47,7 @@ public extension LiveScenario {
                 course: course, upTo: goal, style: style
             ),
             opening: "Begin the scene now with one short line.",
-            voice: voice(for: partner), tasks: [goal.speakingTask], prompts: []
+            voice: voice(for: partner), partner: partner, tasks: [goal.speakingTask], prompts: []
         )
     }
 
@@ -61,7 +62,7 @@ public extension LiveScenario {
                 course: course, upTo: unit.goals.last, style: style
             ),
             opening: "Begin the scene now with one short line.",
-            voice: voice(for: partner), tasks: unit.mission.goals, prompts: []
+            voice: voice(for: partner), partner: partner, tasks: unit.mission.goals, prompts: []
         )
     }
 
@@ -75,7 +76,7 @@ public extension LiveScenario {
                 course: course, upTo: latest, style: style
             ),
             opening: "Greet your flatmate with one short, easy line.",
-            voice: voice(for: "Lena"), tasks: [], prompts: []
+            voice: voice(for: "Lena"), partner: "Lena", tasks: [], prompts: []
         )
     }
 
@@ -101,7 +102,7 @@ public extension LiveScenario {
                 course: course, upTo: goals.last, style: .balanced
             ),
             opening: "Say hello in one short line and invite the learner to start.",
-            voice: voice(for: "Lena"), tasks: [], prompts: prompts
+            voice: voice(for: "Lena"), partner: "Lena", tasks: [], prompts: prompts
         )
     }
 

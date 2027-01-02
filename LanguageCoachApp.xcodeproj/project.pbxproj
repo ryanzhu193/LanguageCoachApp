@@ -86,6 +86,7 @@
 		E315F15E3EC0892C3BC0C92A /* CourseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF150941D81634046F50ED6 /* CourseTests.swift */; };
 		A942BC35B0439B885097EC68 /* LiveConversationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */; };
 		431FB5202B5B1F41C8D5C9A0 /* GroupedPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */; };
+		2907FB1A02FF55B87174E170 /* SoundWave.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D9E55A99B4F5131639E2D7B /* SoundWave.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -188,6 +189,7 @@
 		0EF150941D81634046F50ED6 /* CourseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CourseTests.swift"; sourceTree = "<group>"; };
 		A005B8D1950E6C002B3FB3B1 /* LiveConversationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveConversationTests.swift"; sourceTree = "<group>"; };
 		C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GroupedPage.swift"; sourceTree = "<group>"; };
+		1D9E55A99B4F5131639E2D7B /* SoundWave.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoundWave.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -336,6 +338,7 @@
 		7421BB14170A40C2A725DDAE /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				1D9E55A99B4F5131639E2D7B /* SoundWave.swift */,
 				C9CECF55BFB6D8CBEC4991E2 /* GroupedPage.swift */,
 				DA7BD8642F210035E818B90A /* CoachFeedbackCard.swift */,
 				62A62B936AEB3843BFB8FA94 /* QuotaMeterView.swift */,
@@ -582,6 +585,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2907FB1A02FF55B87174E170 /* SoundWave.swift in Sources */,
 				431FB5202B5B1F41C8D5C9A0 /* GroupedPage.swift in Sources */,
 				2B3E53E8E71803716497994F /* StoryView.swift in Sources */,
 				E8C101E72F24743C0F8E03BA /* MissionView.swift in Sources */,

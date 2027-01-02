@@ -117,14 +117,14 @@ struct LiveConversationView: View {
 
     private var controls: some View {
         VStack(spacing: 10) {
+            let isSpeaking = live.phase == .speaking
+            SoundWave(color: isSpeaking ? .purple : .accentColor) { live.soundLevel }
             Label(
-                live.isMuted ? "Microphone off" : live.phase == .speaking ? "Speaking. You can interrupt." : "Listening",
-                systemImage: live.phase == .speaking ? "waveform" : "ear"
+                isSpeaking ? "\(scenario.partner) is speaking" : live.isMuted ? "Microphone off" : "Listening to you",
+                systemImage: isSpeaking ? "speaker.wave.2.fill" : live.isMuted ? "mic.slash" : "ear"
             )
             .font(.subheadline)
-            ProgressView(value: live.isMuted ? 0 : live.level)
-                .frame(maxWidth: 220)
-                .accessibilityLabel("Microphone level")
+            .foregroundStyle(isSpeaking ? Color.purple : .primary)
             HStack {
                 Button { live.isMuted.toggle() } label: {
                     Label(live.isMuted ? "Unmute" : "Mute", systemImage: live.isMuted ? "mic.slash.fill" : "mic.fill")
