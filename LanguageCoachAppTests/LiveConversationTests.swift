@@ -23,6 +23,18 @@ final class LiveConversationTests: XCTestCase {
         XCTAssertEqual(input["audio"] as? [String: String], ["mimeType": "audio/pcm;rate=16000", "data": "AQI="])
     }
 
+    /// The partner only speaks first if this is marked as a finished turn.
+    func testOpeningIsAFinishedTurn() throws {
+        let content = try XCTUnwrap(object(LiveMessages.turn("Start"))["clientContent"] as? [String: Any])
+        XCTAssertEqual(content["turnComplete"] as? Bool, true)
+        XCTAssertEqual((content["turns"] as? [[String: Any]])?.first?["role"] as? String, "user")
+    }
+
+    func testProblemReportLeavesOutWhatWasSaid() {
+        let message = Data(#"{"serverContent": {"outputTranscription": {"text": "Geheim"}, "turnComplete": true}}"#.utf8)
+        XCTAssertEqual(LiveMessages.kinds(in: message), "serverContent(outputTranscription+turnComplete)")
+    }
+
     func testReadsServerMessages() {
         func events(_ json: String) -> [LiveEvent] { LiveMessages.events(from: Data(json.utf8)) }
         XCTAssertEqual(events(#"{"setupComplete": {}}"#), [.ready])

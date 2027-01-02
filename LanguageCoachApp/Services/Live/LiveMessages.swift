@@ -62,8 +62,12 @@ public enum LiveMessages {
         try encode(["realtimeInput": ["audio": ["mimeType": "audio/pcm;rate=16000", "data": pcm16k.base64EncodedString()]]])
     }
 
-    public static func text(_ text: String) throws -> Data {
-        try encode(["realtimeInput": ["text": text]])
+    /// A finished turn, which the partner answers straight away. Text sent as `realtimeInput` leaves Google to
+    /// guess when it is complete, so it isn't a reliable way to make the partner speak first.
+    public static func turn(_ text: String) throws -> Data {
+        let turn: [String: Any] = ["role": "user", "parts": [["text": text]]]
+        let content: [String: Any] = ["turns": [turn], "turnComplete": true]
+        return try encode(["clientContent": content])
     }
 
     public static func audioEnded() throws -> Data {
@@ -106,6 +110,13 @@ public enum LiveMessages {
         }
         if root["goAway"] != nil { events.append(.closingSoon) }
         return events
+    }
+
+    /// The kinds of thing in a message, without their content, for the problem report.
+    static func kinds(in data: Data) -> String {
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return "unreadable" }
+        let content = (root["serverContent"] as? [String: Any])?.keys.sorted().joined(separator: "+")
+        return root.keys.sorted().map { $0 == "serverContent" ? "serverContent(\(content ?? ""))" : $0 }.joined(separator: ", ")
     }
 
     private static func transcript(_ value: Any?) -> String? {

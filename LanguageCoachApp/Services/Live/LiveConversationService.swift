@@ -38,7 +38,10 @@ public final class LiveConversationService {
     private var startNewTurn = true
     private var monitor: Task<Void, Never>?
     private var startedAt = Date()
+    /// Something that can be heard, not just empty sound.
     private var didReceiveAudio = false
+    private var isSwitching = false
+    private var messagesLogged = 0
 
     public init(keychain: KeychainStore = .shared) { self.keychain = keychain }
 
@@ -55,6 +58,8 @@ public final class LiveConversationService {
         details = []
         startedAt = Date()
         didReceiveAudio = false
+        isSwitching = false
+        messagesLogged = 0
         phase = .connecting
         runner = Task { await run(scenario) }
     }
@@ -85,12 +90,19 @@ public final class LiveConversationService {
                 self.socket = socket
                 modelInUse = model
                 log("Connected to \(model)")
+                // Before the microphone starts, so background noise can't get in the way of the first line.
+                try await socket.send(.string(Self.string(LiveMessages.turn(scenario.opening))))
                 try startAudio(on: socket)
                 phase = .listening
-                watchSound()
-                try await socket.send(.string(Self.string(LiveMessages.text(scenario.opening))))
+                watchSound(opening: scenario.opening, canSwitch: model != candidates.last)
                 await listen(to: socket)
-                return
+                guard isSwitching, !Task.isCancelled else { return }
+                log("No voice from \(model), trying the next one")
+                isSwitching = false
+                disconnect()
+                turns = []
+                startNewTurn = true
+                phase = .connecting
             } catch let error as LiveError {
                 lastError = error
                 log("\(model): \(error.localizedDescription)")
@@ -153,7 +165,7 @@ public final class LiveConversationService {
     }
 
     /// Keeps the sound going, and says so when it isn't.
-    private func watchSound() {
+    private func watchSound(opening: String, canSwitch: Bool) {
         monitor = Task { [weak self] in
             var seconds = 0
             while !Task.isCancelled {
@@ -165,6 +177,16 @@ public final class LiveConversationService {
                 self.level = status.level
                 self.hint = Self.hint(for: status, seconds: seconds, didReceiveAudio: self.didReceiveAudio)
                 if seconds % 5 == 0 { self.log(Self.describe(status)) }
+                if !self.didReceiveAudio && seconds == 6, let socket = self.socket, let message = try? LiveMessages.turn(opening) {
+                    self.log("Asking for the first line again")
+                    socket.send(.string(Self.string(message))) { _ in }
+                }
+                // Some models have been reported to answer with text and silent audio.
+                if !self.didReceiveAudio && seconds >= 14 && canSwitch {
+                    self.isSwitching = true
+                    self.socket?.cancel(with: .normalClosure, reason: nil)
+                    return
+                }
             }
         }
     }
@@ -197,10 +219,15 @@ public final class LiveConversationService {
     private func listen(to socket: URLSessionWebSocketTask) async {
         do {
             while !Task.isCancelled {
-                for event in LiveMessages.events(from: Self.data(try await socket.receive())) { handle(event, socket) }
+                let data = Self.data(try await socket.receive())
+                if messagesLogged < 8 {
+                    messagesLogged += 1
+                    log("Google sent \(LiveMessages.kinds(in: data))")
+                }
+                for event in LiveMessages.events(from: data) { handle(event, socket) }
             }
         } catch {
-            guard isActive else { return }
+            guard isActive, !isSwitching else { return }
             // A talk that has already run keeps its transcript and corrections.
             if endingSoon {
                 close()
@@ -216,8 +243,10 @@ public final class LiveConversationService {
         switch event {
         case .ready: break
         case .audio(let data):
-            if !didReceiveAudio { log("First voice from Google") }
-            didReceiveAudio = true
+            if !didReceiveAudio, data.contains(where: { $0 != 0 }) {
+                log("First voice from Google")
+                didReceiveAudio = true
+            }
             audio?.play(data)
             phase = .speaking
         case .learnerText(let text): add(text, isLearner: true)
@@ -258,6 +287,12 @@ public final class LiveConversationService {
     }
 
     private func close() {
+        disconnect()
+        runner?.cancel()
+        runner = nil
+    }
+
+    private func disconnect() {
         monitor?.cancel()
         monitor = nil
         if let audio { log(Self.describe(audio.status)) }
@@ -266,8 +301,6 @@ public final class LiveConversationService {
         audio = nil
         socket?.cancel(with: .normalClosure, reason: nil)
         socket = nil
-        runner?.cancel()
-        runner = nil
     }
 
     // MARK: - Helpers
